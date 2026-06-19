@@ -4,53 +4,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Technical skills and expertise of Gunjan Singh Pawar, featuring deep knowledge in React.js, Next.js, Node.js, Express, MongoDB, and Tailwind CSS.">
-  <meta name="keywords" content="Gunjan Singh Pawar Skills, React Developer Skills, Node.js Expertise, Web Development Tech Stack">
+  <meta name="description"
+    content="Technical skills and expertise of Gunjan Singh Pawar, featuring deep knowledge in React.js, Next.js, Node.js, Express, MongoDB, and Tailwind CSS.">
+  <meta name="keywords"
+    content="Gunjan Singh Pawar Skills, React Developer Skills, Node.js Expertise, Web Development Tech Stack">
   <meta name="author" content="Gunjan Singh Pawar">
   <meta property="og:title" content="Skills | Gunjan Singh Pawar">
-  <meta property="og:description" content="Explore the tech stack and tools used by Gunjan Singh Pawar to build premium web applications.">
+  <meta property="og:description"
+    content="Explore the tech stack and tools used by Gunjan Singh Pawar to build premium web applications.">
   <meta property="og:type" content="website">
   <title>Skills | Gunjan Pawar</title>
   <link rel="icon" type="image/x-icon" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
   <style>
     .page-header {
       padding-top: 150px;
       padding-bottom: 50px;
     }
 
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-    }
-
-    .skill-card {
-      text-align: center;
-      padding: 3rem 2rem;
-    }
-
-    .skill-card i {
-      font-size: 4rem;
-      color: var(--accent-color);
-      margin-bottom: 1.5rem;
-    }
-
-    .skill-card h3 {
-      font-size: 1.2rem;
-      font-weight: 600;
-    }
-
-    @media (max-width: 992px) {
-      .skills-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
+    /* Responsive adjustments for modern skills grid are handled by auto-fill in style.css */
     @media (max-width: 768px) {
-      .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .skills-category-title {
+        font-size: 1.2rem;
+      }
+
+      .skills-marquee span {
+        font-size: 2rem;
       }
     }
   </style>
@@ -99,44 +80,101 @@
     <section class="page-header container fade-up">
       <h1 class="title-lg">Tech <span class="text-accent">Stack</span></h1>
       <p style="color: var(--text-secondary); max-width: 600px; margin: 1rem 0;">Technologies and tools I use to bring
-        ideas to life.</p>
+        ideas to life, from pixel-perfect frontends to robust backend architectures.</p>
     </section>
 
+    <!-- Infinite Scrolling Marquee -->
+    <div class="skills-marquee-container fade-up" style="animation-delay: 0.1s">
+      <div class="skills-marquee">
+        <span>React.js</span>
+        <span>Node.js</span>
+        <span>Next.js</span>
+        <span>MongoDB</span>
+        <span>TypeScript</span>
+        <span>TailwindCSS</span>
+        <span>PostgreSQL</span>
+        <span>Docker</span>
+        <!-- Duplicated for infinite scroll effect -->
+        <span>React.js</span>
+        <span>Node.js</span>
+        <span>Next.js</span>
+        <span>MongoDB</span>
+        <span>TypeScript</span>
+        <span>TailwindCSS</span>
+        <span>PostgreSQL</span>
+        <span>Docker</span>
+      </div>
+    </div>
+
     <section class="section container">
-      <div class="skills-grid">
-        <div class="skill-card glass-card fade-up">
-          <i class="fa-brands fa-react"></i>
-          <h3>React JS & Next.js</h3>
-        </div>
-        <div class="skill-card glass-card fade-up" style="animation-delay: 0.1s">
-          <i class="fa-brands fa-node"></i>
-          <h3>Node JS & Express</h3>
-        </div>
-        <div class="skill-card glass-card fade-up" style="animation-delay: 0.2s">
-          <i class="fa-solid fa-leaf"></i>
-          <h3>MongoDB</h3>
-        </div>
-        <div class="skill-card glass-card fade-up" style="animation-delay: 0.3s">
-          <i class="fa-brands fa-js"></i>
-          <h3>JavaScript / TS</h3>
-        </div>
-        <div class="skill-card glass-card fade-up" style="animation-delay: 0.4s">
-          <i class="fa-solid fa-database"></i>
-          <h3>PostgreSQL & Prisma</h3>
-        </div>
-        <div class="skill-card glass-card fade-up" style="animation-delay: 0.5s">
-          <i class="fa-solid fa-cloud"></i>
-          <h3>Supabase</h3>
-        </div>
-        <div class="skill-card glass-card fade-up" style="animation-delay: 0.6s">
-          <i class="fa-solid fa-wind"></i>
-          <h3>Tailwind CSS</h3>
-        </div>
-        <div class="skill-card glass-card fade-up" style="animation-delay: 0.7s">
-          <i class="fa-brands fa-git-alt"></i>
-          <h3>Git & Version Control</h3>
+
+      <!-- Category 1: Frontend -->
+      <div class="skills-category fade-up" style="animation-delay: 0.2s">
+        <h2 class="skills-category-title">
+          <i class="fa-solid fa-desktop"></i> Frontend Engineering
+        </h2>
+        <div class="skills-category-grid">
+          <div class="modern-skill-card" data-color="react">
+            <i class="fa-brands fa-react"></i>
+            <h3>React.js</h3>
+          </div>
+          <div class="modern-skill-card" data-color="next">
+            <i class="fa-brands fa-react"></i>
+            <h3>Next.js</h3>
+          </div>
+          <div class="modern-skill-card" data-color="ts">
+            <i class="fa-brands fa-js"></i>
+            <h3>TypeScript</h3>
+          </div>
+          <div class="modern-skill-card" data-color="tailwind">
+            <i class="fa-solid fa-wind"></i>
+            <h3>Tailwind CSS</h3>
+          </div>
         </div>
       </div>
+
+      <!-- Category 2: Backend -->
+      <div class="skills-category fade-up" style="animation-delay: 0.3s">
+        <h2 class="skills-category-title">
+          <i class="fa-solid fa-server"></i> Backend & Database
+        </h2>
+        <div class="skills-category-grid">
+          <div class="modern-skill-card" data-color="node">
+            <i class="fa-brands fa-node-js"></i>
+            <h3>Node.js & Express</h3>
+          </div>
+          <div class="modern-skill-card" data-color="mongo">
+            <i class="fa-solid fa-leaf"></i>
+            <h3>MongoDB</h3>
+          </div>
+          <div class="modern-skill-card" data-color="postgres">
+            <i class="fa-solid fa-database"></i>
+            <h3>PostgreSQL / Prisma</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 3: Tools -->
+      <div class="skills-category fade-up" style="animation-delay: 0.4s">
+        <h2 class="skills-category-title">
+          <i class="fa-solid fa-toolbox"></i> Tools & Platforms
+        </h2>
+        <div class="skills-category-grid">
+          <div class="modern-skill-card" data-color="git">
+            <i class="fa-brands fa-git-alt"></i>
+            <h3>Git & GitHub</h3>
+          </div>
+          <div class="modern-skill-card" data-color="docker">
+            <i class="fa-brands fa-docker"></i>
+            <h3>Docker</h3>
+          </div>
+          <div class="modern-skill-card" data-color="figma">
+            <i class="fa-brands fa-figma"></i>
+            <h3>Figma</h3>
+          </div>
+        </div>
+      </div>
+
     </section>
   </main>
 
@@ -144,8 +182,10 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="nav-logo">Gunjan Singh Pawar</div>
-        <p style="color: var(--text-secondary); margin-top: 1rem; max-width: 300px; font-size: 0.95rem; line-height: 1.6;">
-          Building scalable, high-performance digital experiences with modern web technologies. Transforming complex problems into elegant solutions.
+        <p
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 300px; font-size: 0.95rem; line-height: 1.6;">
+          Building scalable, high-performance digital experiences with modern web technologies. Transforming complex
+          problems into elegant solutions.
         </p>
       </div>
       <div class="footer-links-col">
@@ -173,10 +213,11 @@
         <h4>Socials</h4>
         <a href="https://github.com/gunjansinghpawar" target="_blank">GitHub</a>
         <a href="https://www.linkedin.com/in/gunjansinghpawar/" target="_blank">LinkedIn</a>
-        <a href="mailto:fyb138gunjan@gmail.com">Email</a>
+        <a href="mailto:gunjansinghpawar@gmail.com">Email</a>
       </div>
     </div>
-    <div class="footer-bottom" style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+    <div class="footer-bottom"
+      style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
       <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved.</p>
     </div>
   </footer>
@@ -185,8 +226,28 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/mobile-nav.js"></script>
   <script src="js/animations.js"></script>
+
+  <!-- Mobile Dock Navigation -->
+  <nav class="mobile-dock" id="mobileDock">
+    <a href="projects.html" class="dock-item" data-label="Work">
+      <i class="fa-solid fa-briefcase"></i>
+    </a>
+    <a href="skills.html" class="dock-item" data-label="Skills">
+      <i class="fa-solid fa-code"></i>
+    </a>
+    <a href="index.html" class="dock-explore" id="dockHome" aria-label="Home">
+      <i class="fa-solid fa-house"></i>
+    </a>
+    <a href="about.html" class="dock-item" data-label="About">
+      <i class="fa-solid fa-user"></i>
+    </a>
+    <a href="contact.html" class="dock-item" data-label="Contact">
+      <i class="fa-solid fa-envelope"></i>
+    </a>
+  </nav>
+
 </body>
 
 </html>
-

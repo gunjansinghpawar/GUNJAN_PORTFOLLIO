@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (cursor) {
     document.addEventListener('mousemove', (e) => {
+      // Don't track if touch device
+      if (window.matchMedia("(pointer: coarse)").matches) return;
       cursor.style.left = e.clientX + 'px';
       cursor.style.top = e.clientY + 'px';
     });
@@ -26,6 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (menuBtn && fsMenu) {
     menuBtn.addEventListener('click', () => {
+      // If menu button is hidden (mobile dock active), ignore clicks
+      if (window.getComputedStyle(menuBtn).display === 'none') return;
       isMenuOpen = !isMenuOpen;
       if (isMenuOpen) {
         fsMenu.classList.add('open');

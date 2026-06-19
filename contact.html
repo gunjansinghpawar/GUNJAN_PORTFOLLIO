@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Get in touch with Gunjan Singh Pawar for freelance web development projects or full-time software engineering opportunities.">
+  <meta name="description"
+    content="Get in touch with Gunjan Singh Pawar for freelance web development projects or full-time software engineering opportunities.">
   <meta name="keywords" content="Contact Gunjan Singh Pawar, Hire Web Developer India, Freelance React Developer">
   <meta name="author" content="Gunjan Singh Pawar">
   <meta property="og:title" content="Contact | Gunjan Singh Pawar">
@@ -14,44 +15,15 @@
   <link rel="icon" type="image/x-icon" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
   <style>
     .page-header {
       padding-top: 150px;
       padding-bottom: 50px;
     }
 
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 1.5rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      transition: border-color 0.3s ease;
-    }
-
-    .contact-form input:focus,
-    .contact-form textarea:focus {
-      outline: none;
-      border-color: var(--accent-color);
-    }
-
-    .contact-form button {
-      cursor: none;
-      align-self: flex-start;
-    }
-
-    .contact-info {
-      padding-left: 3rem;
+    .contact-form-container {
+      padding-right: 3rem;
     }
 
     .info-item {
@@ -75,9 +47,9 @@
     }
 
     @media (max-width: 992px) {
-      .contact-info {
-        padding-left: 0;
-        margin-top: 4rem;
+      .contact-form-container {
+        padding-right: 0;
+        margin-bottom: 4rem;
       }
     }
   </style>
@@ -123,51 +95,92 @@
 
   <main>
     <section class="page-header container fade-up">
-      <h1 class="title-lg">Let's <span class="text-accent">Talk</span></h1>
+      <h1 class="title-lg">Let's <span class="text-accent">Connect</span></h1>
+      <p style="color: var(--text-secondary); max-width: 600px; margin: 1rem 0;">I'm currently available for freelance
+        work and full-time opportunities. Let's build something amazing together.</p>
     </section>
 
     <section class="section container">
       <div class="grid">
-        <div style="grid-column: span 7;" class="fade-up">
-          <form action="https://formsubmit.co/fyb138gunjan@gmail.com" method="POST" class="contact-form">
-            <input type="text" name="name" id="name" placeholder="Your Name" required />
-            <input type="email" name="email" id="email" placeholder="Your Email" required />
-            <textarea name="Message" rows="6" id="Message" placeholder="Your Message" required></textarea>
-            <div class="magnetic-wrap">
-              <button type="submit" class="btn btn-primary">
-                Send Message <i class="fa-solid fa-arrow-right" style="margin-left: 10px;"></i>
+        <!-- Contact Form -->
+        <div style="grid-column: span 7;" class="contact-form-container fade-up">
+          <form action="https://formsubmit.co/gunjansinghpawar@gmail.com" method="POST" class="contact-form">
+            <div class="floating-form">
+              <input type="text" name="name" id="name" placeholder=" " required />
+              <label for="name">Your Name</label>
+            </div>
+            <div class="floating-form">
+              <input type="email" name="email" id="email" placeholder=" " required />
+              <label for="email">Your Email</label>
+            </div>
+            <div class="floating-form">
+              <textarea name="Message" rows="5" id="Message" placeholder=" " required></textarea>
+              <label for="Message">Your Message</label>
+            </div>
+
+            <!-- Honeypot for spam -->
+            <input type="text" name="_honey" style="display:none">
+            <!-- Next URL after submit -->
+            <input type="hidden" name="_next" value="https://gunjansinghpawar.com/contact.html">
+            <!-- Autoresponse -->
+            <input type="hidden" name="_autoresponse"
+              value="Thank you for reaching out! I have received your message and will get back to you shortly.">
+
+            <div class="magnetic-wrap" style="margin-top: 1rem;">
+              <button type="submit" class="btn btn-primary" style="cursor: none;">
+                Send Message <i class="fa-solid fa-paper-plane" style="margin-left: 10px;"></i>
               </button>
             </div>
           </form>
         </div>
 
-        <div style="grid-column: span 5;" class="contact-info fade-up" style="animation-delay: 0.2s">
-          <div class="info-item">
-            <i class="fa-solid fa-location-dot"></i>
+        <!-- Premium Contact Card -->
+        <div style="grid-column: span 5;" class="fade-up" style="animation-delay: 0.2s">
+          <div class="premium-contact-card">
             <div>
-              <h4>Address</h4>
-              <p>Amraiwadi, Ahmedabad, Gujarat, India, 380026</p>
+              <h3>Contact Details</h3>
+
+              <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <h4>Location</h4>
+                  <p>Ahmedabad, Gujarat, India</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <h4>Phone</h4>
+                  <p>+91 6356316676</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <h4>Email</h4>
+                  <p>gunjansinghpawar@gmail.com</p>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="info-item">
-            <i class="fa-solid fa-phone"></i>
-            <div>
-              <h4>Phone</h4>
-              <p>+91 6356316676</p>
-            </div>
-          </div>
-          <div class="info-item">
-            <i class="fa-solid fa-envelope"></i>
-            <div>
-              <h4>Email</h4>
-              <p>fyb138gunjan@gmail.com</p>
-            </div>
-          </div>
-          <div class="info-item">
-            <i class="fa-solid fa-globe"></i>
-            <div>
-              <h4>Website</h4>
-              <p>www.gunjansinghpawar.com</p>
+
+            <div class="contact-socials">
+              <a href="https://github.com/gunjansinghpawar" target="_blank" class="contact-social-btn"
+                aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/gunjansinghpawar/" target="_blank" class="contact-social-btn"
+                aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="https://www.instagram.com/gunjansinghpawar" target="_blank" class="contact-social-btn"
+                aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="mailto:gunjansinghpawar@gmail.com" class="contact-social-btn" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
             </div>
           </div>
         </div>
@@ -193,8 +206,28 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/mobile-nav.js"></script>
   <script src="js/animations.js"></script>
+
+  <!-- Mobile Dock Navigation -->
+  <nav class="mobile-dock" id="mobileDock">
+    <a href="projects.html" class="dock-item" data-label="Work">
+      <i class="fa-solid fa-briefcase"></i>
+    </a>
+    <a href="skills.html" class="dock-item" data-label="Skills">
+      <i class="fa-solid fa-code"></i>
+    </a>
+    <a href="index.html" class="dock-explore" id="dockHome" aria-label="Home">
+      <i class="fa-solid fa-house"></i>
+    </a>
+    <a href="about.html" class="dock-item" data-label="About">
+      <i class="fa-solid fa-user"></i>
+    </a>
+    <a href="contact.html" class="dock-item" data-label="Contact">
+      <i class="fa-solid fa-envelope"></i>
+    </a>
+  </nav>
+
 </body>
 
 </html>
-

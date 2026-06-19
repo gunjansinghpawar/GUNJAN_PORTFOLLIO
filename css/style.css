@@ -42,13 +42,18 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  cursor: none;
+  cursor: auto; /* Reverted default, handled in main media query if pointer: fine */
+}
+
+/* Custom cursor for desktops only */
+@media (pointer: fine) {
+  body { cursor: none; }
+  a, button, .magnetic-wrap { cursor: none; }
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  cursor: none;
 }
 
 ul {
@@ -207,7 +212,6 @@ h1, h2, h3, h4, h5, h6 {
   border: none;
   color: var(--text-primary);
   font-size: 1.5rem;
-  cursor: none;
   z-index: 1001;
 }
 
@@ -658,4 +662,235 @@ h1, h2, h3, h4, h5, h6 {
     left: -40px;
     right: auto;
   }
+}
+
+
+/* ==========================================================================
+   Redesign: Skills Page
+   ========================================================================== */
+
+/* Category Containers */
+.skills-category {
+  margin-bottom: 4rem;
+}
+
+.skills-category-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.skills-category-title i {
+  color: var(--accent-color);
+}
+
+.skills-category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Modern Skill Card */
+.modern-skill-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.modern-skill-card i {
+  font-size: 2.5rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+  color: var(--text-secondary);
+}
+
+.modern-skill-card h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+  z-index: 1;
+}
+
+/* Glow effects on hover */
+.modern-skill-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.modern-skill-card:hover i {
+  transform: scale(1.1);
+}
+
+.modern-skill-card[data-color="react"]:hover i { color: #61DAFB; }
+.modern-skill-card[data-color="next"]:hover i { color: #FFFFFF; }
+.modern-skill-card[data-color="node"]:hover i { color: #339933; }
+.modern-skill-card[data-color="mongo"]:hover i { color: #47A248; }
+.modern-skill-card[data-color="js"]:hover i { color: #F7DF1E; }
+.modern-skill-card[data-color="ts"]:hover i { color: #3178C6; }
+.modern-skill-card[data-color="postgres"]:hover i { color: #336791; }
+.modern-skill-card[data-color="tailwind"]:hover i { color: #06B6D4; }
+.modern-skill-card[data-color="git"]:hover i { color: #F05032; }
+.modern-skill-card[data-color="figma"]:hover i { color: #F24E1E; }
+.modern-skill-card[data-color="docker"]:hover i { color: #2496ED; }
+
+/* Infinite Marquee */
+.skills-marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 3rem 0;
+  margin: 2rem 0;
+  border-top: 1px dashed rgba(255,255,255,0.1);
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+  position: relative;
+}
+
+.skills-marquee-container::before,
+.skills-marquee-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 100%;
+  z-index: 2;
+}
+
+.skills-marquee-container::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-color), transparent);
+}
+
+.skills-marquee-container::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-color), transparent);
+}
+
+.skills-marquee {
+  display: inline-block;
+  animation: scrollMarquee 25s linear infinite;
+}
+
+.skills-marquee span {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+  text-transform: uppercase;
+  margin-right: 3rem;
+  transition: color 0.3s ease, -webkit-text-stroke 0.3s ease;
+}
+
+.skills-marquee span:hover {
+  color: var(--accent-color);
+  -webkit-text-stroke: 1px var(--accent-color);
+}
+
+@keyframes scrollMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   Redesign: Contact Page
+   ========================================================================== */
+
+/* Floating Label Form */
+.floating-form {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.floating-form input,
+.floating-form textarea {
+  width: 100%;
+  padding: 1rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-family: var(--font-body);
+  transition: border-color 0.3s ease;
+}
+
+.floating-form input:focus,
+.floating-form textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.floating-form label {
+  position: absolute;
+  top: 1rem;
+  left: 0;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.floating-form input:focus ~ label,
+.floating-form input:not(:placeholder-shown) ~ label,
+.floating-form textarea:focus ~ label,
+.floating-form textarea:not(:placeholder-shown) ~ label {
+  top: -1.2rem;
+  font-size: 0.85rem;
+  color: var(--accent-color);
+}
+
+/* Premium Contact Card */
+.premium-contact-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 3rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.premium-contact-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.contact-socials {
+  display: flex;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.contact-social-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.contact-social-btn:hover {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
 }

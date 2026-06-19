@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.gunjansinghpawar.com/sitemap.xml
+Sitemap: https://gunjansinghpawar.vercel.com/sitemap.xml

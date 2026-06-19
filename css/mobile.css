@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Mobile Overrides & Floating Dock Navigation
+   ========================================================================== */
+
+/* Only apply dock and overrides on mobile/tablet */
+@media (max-width: 1200px) {
+  
+  /* Reset Grid Column Spans that break mobile layout */
+  .grid > * {
+    grid-column: span 12 !important; /* Force full width on mobile */
+  }
+
+  /* Responsive Typography Overrides */
+  .title-xl { font-size: clamp(2.5rem, 6vw, 4rem) !important; }
+  .title-lg { font-size: clamp(2rem, 5vw, 3rem) !important; }
+  .title-md { font-size: clamp(1.2rem, 3vw, 2rem) !important; }
+
+  /* Navbar Logo sizing for small screens */
+  .nav-logo {
+    font-size: 1.2rem !important;
+  }
+
+  /* Ensure the very first section in main clears the fixed navbar */
+  main > *:first-child {
+    margin-top: 140px !important;
+  }
+
+  /* Except for the hero section on the home page which has min-height 100vh */
+  main > .hero:first-child {
+    margin-top: 0 !important;
+  }
+
+  /* Adjust section padding for mobile to give more space between sections */
+  .section {
+    padding-top: 8rem !important; /* Huge top padding */
+    padding-bottom: 4rem !important;
+    padding-left: 5% !important;
+    padding-right: 5% !important;
+  }
+  
+  /* Additional spacing for page headers */
+  .page-header {
+    padding-top: 220px !important;
+    padding-bottom: 60px !important;
+  }
+
+  /* Container adjustments */
+  .container {
+    padding: 0 5% !important;
+  }
+
+  /* Glass Card Mobile Tweaks */
+  .glass-card {
+    padding: 2rem !important;
+  }
+
+  /* Stats Grid Fixes */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2rem !important;
+    padding: 2rem 0 !important;
+  }
+
+  /* Process List Adjustments */
+  .process-list {
+    padding-left: 1.5rem !important;
+    margin-left: 1rem !important;
+  }
+
+  .process-item::before {
+    left: -2.1rem !important;
+  }
+
+  /* Hide Old Menu Button (Replaced by Dock) */
+  .menu-btn {
+    display: none !important;
+  }
+  
+  /* Hide Old Full Screen Menu */
+  .fs-menu {
+    display: none !important;
+  }
+
+  /* GitHub Graph Horizontally Scrollable */
+  .github-graph {
+    overflow-x: auto !important;
+    padding: 1rem !important;
+  }
+
+  /* Form Elements touch targets */
+  input, textarea, button {
+    font-size: 16px !important; /* Prevents iOS auto-zoom */
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  /* Fix magnetic wraps on mobile */
+  .magnetic-wrap {
+    width: 100%;
+    display: block;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* Hide custom cursor on touch devices to prevent tap issues */
+  @media (pointer: coarse) {
+    .custom-cursor {
+      display: none !important;
+    }
+    body {
+      cursor: auto !important;
+    }
+    a, button, input, textarea {
+      cursor: pointer !important;
+    }
+  }
+
+
+  /* ==========================================
+     Floating Orbital Dock Navigation
+     ========================================== */
+  
+  .mobile-dock {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    height: 70px;
+    background: rgba(17, 17, 17, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), bottom 0.4s ease;
+  }
+
+  /* Hide dock when scrolling down */
+  .mobile-dock.dock-hidden {
+    transform: translate(-50%, 150%);
+  }
+
+  .dock-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+    border-radius: 50%;
+  }
+
+  .dock-item i {
+    font-size: 1.2rem;
+    z-index: 2;
+  }
+
+  .dock-item::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: -15px;
+    font-size: 0.6rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    color: var(--accent-color);
+  }
+
+  .dock-item:active i,
+  .dock-item.active i {
+    color: var(--bg-color);
+  }
+
+  .dock-item.active::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 0 15px rgba(209, 255, 66, 0.4);
+  }
+
+  /* Explore Button (Center) */
+  .dock-explore {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: var(--bg-color);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transform: translateY(-20px);
+    box-shadow: 0 10px 20px rgba(209, 255, 66, 0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    z-index: 3;
+  }
+
+  .dock-explore:active {
+    transform: translateY(-15px) scale(0.95);
+  }
+  
+  /* Remove open state styles as it's now a simple link */
+}
