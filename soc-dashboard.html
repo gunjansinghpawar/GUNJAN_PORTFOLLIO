@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Educational SOC Simulation Dashboard by Gunjan Singh Pawar — client-side SIEM alert queue, 5 severity levels, status management, IOC lookup simulator, MITRE ATT&CK mapping, and exportable incident reports.">
+  <meta name="keywords"
+    content="SOC Dashboard Simulation, Educational SIEM Demo, IOC Lookup Simulator, Incident Classification, Gunjan Singh Pawar">
+  <meta name="author" content="Gunjan Singh Pawar">
+  <link rel="canonical" href="https://gunjansinghpawar.vercel.com/soc-dashboard.html">
+  <meta property="og:title" content="Educational SOC Simulation — Demonstration Data | Gunjan Singh Pawar">
+  <meta property="og:description"
+    content="Interactive client-side SOC triage console using synthetic logs and reserved documentation IPs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gunjansinghpawar.vercel.com/soc-dashboard.html">
+  <title>Educational SOC Simulation — Demonstration Data | Gunjan Singh Pawar</title>
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
+  <style>
+    .page-header {
+      padding-top: 145px;
+      padding-bottom: 24px;
+    }
+
+    .severity-informational {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #cbd5e1;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--cyber-cyan);
+      background: rgba(56, 189, 248, 0.07);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--cyber-emerald);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    .quiz-opt.incorrect {
+      border-color: var(--cyber-red);
+      background: rgba(248, 113, 113, 0.12);
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
+  <div class="custom-cursor"></div>
+  <div class="page-transition">
+    <div class="loader-text"><span>S</span><span>O</span><span>C</span> &nbsp;
+      <span>D</span><span>E</span><span>M</span><span>O</span></div>
+  </div>
+
+  <nav class="navbar flex-between" aria-label="Primary Navigation">
+    <a href="index.html" class="nav-logo">Gunjan Singh Pawar</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Engineering <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="services.html#fullstack"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-Stack
+            Development</a>
+          <a href="services.html#backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Engineering</a>
+          <a href="system-architecture.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System
+            Architecture</a>
+          <a href="application-security.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Application
+            Security</a>
+          <a href="skills.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technical Skills</a>
+          <a href="projects.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Engineering Projects</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Cybersecurity <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="cybersecurity.html" class="cyber-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Cybersecurity Overview</a>
+          <a href="soc-analyst.html" class="cyber-link"><i class="fa-solid fa-terminal" aria-hidden="true"></i> SOC Analyst
+            Portfolio</a>
+          <a href="security-projects.html" class="cyber-link"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Security Projects</a>
+          <a href="threat-intelligence.html" class="cyber-link"><i class="fa-solid fa-crosshairs"
+              aria-hidden="true"></i> Threat Intelligence</a>
+          <a href="digital-forensics.html" class="cyber-link"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
+            Digital Forensics</a>
+          <a href="malware-analysis.html" class="cyber-link"><i class="fa-solid fa-bug" aria-hidden="true"></i> Malware
+            Analysis</a>
+          <a href="osint.html" class="cyber-link"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> OSINT
+            Investigations</a>
+          <a href="security-research.html" class="cyber-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            Security Research</a>
+          <a href="security-labs.html" class="cyber-link"><i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Cybersecurity Labs</a>
+          <a href="soc-dashboard.html" class="cyber-link"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SOC
+            Dashboard Demo</a>
+          <a href="incident-reports.html" class="cyber-link"><i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            Incident Reports</a>
+        </div>
+      </div>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Technical Blog</a>
+          <a href="certifications.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</a>
+          <a href="security-roadmap.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Learning Roadmap</a>
+          <a href="technical-documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Technical
+            Documentation</a>
+          <a href="index.html#github-activity"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            Activity</a>
+          <a href="resume.html"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume</a>
+        </div>
+      </div>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="nav-icon-btn" data-open-search aria-label="Search site (Ctrl + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+  <div class="fs-menu" aria-label="Mobile Fullscreen Menu">
+    <div class="fs-menu-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <span class="fs-menu-group-label">Engineering</span>
+      <a href="projects.html">Engineering Projects</a>
+      <a href="system-architecture.html">System Architecture</a>
+      <a href="application-security.html">Application Security</a>
+      <a href="skills.html">Technical Skills</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <a href="services.html">Services</a>
+      <span class="fs-menu-group-label">Cybersecurity &amp; SOC</span>
+      <a href="cybersecurity.html">Cybersecurity Overview</a>
+      <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+      <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+      <a href="security-labs.html">Cybersecurity Labs</a>
+      <a href="security-projects.html">Security Projects</a>
+      <a href="threat-intelligence.html">Threat Intelligence</a>
+      <a href="digital-forensics.html">Digital Forensics</a>
+      <a href="malware-analysis.html">Malware Analysis</a>
+      <a href="osint.html">OSINT Investigations</a>
+      <a href="security-research.html">Security Research</a>
+      <a href="incident-reports.html">Incident Reports</a>
+      <span class="fs-menu-group-label">Resources &amp; Connect</span>
+      <a href="blog.html">Technical Blog</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="security-roadmap.html">Learning Roadmap</a>
+      <a href="technical-documentation.html">Technical Docs</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <main id="main-content" class="container" style="padding-bottom:4rem;">
+    <section class="page-header fade-up">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="cybersecurity.html">Cybersecurity</a> <span aria-hidden="true">/</span>
+        <span>SOC Dashboard Simulation</span>
+      </nav>
+      <div class="sim-banner" role="status">
+        <div>
+          <strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"
+              style="margin-right:8px;"></i>Educational SOC Simulation — Demonstration Data</strong>
+          <span style="margin-left:0.5rem; font-size:0.9rem;">Uses synthetic logs, fictional entities, and reserved RFC
+            5737 / RFC 1918 documentation IPs—never connected to live monitoring infrastructure.</span>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" id="export-all-btn" class="btn btn-outline btn-sm">Export Report (JSON)</button>
+          <button type="button" id="reset-sim-btn" class="btn btn-cyber btn-sm">Reset Simulation</button>
+        </div>
+      </div>
+      <h1 class="title-lg">Interactive <span style="color:var(--cyber-cyan);">SOC Triage Console</span></h1>
+    </section>
+
+    <section id="soc-kpis" class="soc-kpi-grid"></section>
+
+    <section class="soc-charts-grid">
+      <div class="soc-panel">
+        <h2 style="font-size:1.08rem; text-transform:none; margin-bottom:1.1rem; color:var(--cyber-cyan);">
+          Authentication Events (Success vs Failed — Synthetic)</h2>
+        <div id="auth-chart-mount"></div>
+      </div>
+      <div class="soc-panel">
+        <h2 style="font-size:1.08rem; text-transform:none; margin-bottom:1.1rem; color:var(--cyber-cyan);">IOC Lookup
+          Simulation (Reserved Demo Indicators)</h2>
+        <div style="display:flex; gap:0.6rem; margin-bottom:0.85rem;">
+          <input type="text" id="ioc-input" class="soc-input" value="203.0.113.45"
+            placeholder="Try 203.0.113.45, 198.51.100.78, or auth-sync-portal.example.invalid"
+            aria-label="Indicator to look up">
+          <button type="button" id="ioc-lookup-btn" class="btn btn-cyber btn-sm">Lookup</button>
+        </div>
+        <div id="ioc-result"
+          style="font-size:0.86rem; color:var(--text-secondary); padding:0.85rem; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border-color);">
+        </div>
+      </div>
+    </section>
+
+    <section class="soc-panel">
+      <div class="flex-between" style="flex-wrap:wrap; gap:1rem; margin-bottom:1.15rem;">
+        <h2 style="font-size:1.2rem; text-transform:none;">Simulated Alert Management Queue</h2>
+        <span id="queue-count" style="font-size:0.85rem; color:var(--text-secondary);"></span>
+      </div>
+
+      <div class="soc-controls" style="grid-template-columns: 1.4fr repeat(4, 1fr);">
+        <div>
+          <label for="f-search"
+            style="display:block; font-size:0.75rem; color:var(--text-secondary); margin-bottom:0.35rem;">Search Alerts
+            / IP / MITRE</label>
+          <input type="search" id="f-search" class="soc-input" placeholder="Search SIM-2026, IP, DNS...">
+        </div>
+        <div>
+          <label for="f-severity"
+            style="display:block; font-size:0.75rem; color:var(--text-secondary); margin-bottom:0.35rem;">Severity</label>
+          <select id="f-severity" class="soc-select">
+            <option value="all">All Severities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+            <option value="Informational">Informational</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-category"
+            style="display:block; font-size:0.75rem; color:var(--text-secondary); margin-bottom:0.35rem;">Event
+            Type</label>
+          <select id="f-category" class="soc-select">
+            <option value="all">All Types</option>
+            <option value="Authentication">Authentication</option>
+            <option value="AppSec">AppSec</option>
+            <option value="Network">Network</option>
+            <option value="Endpoint">Endpoint</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-status"
+            style="display:block; font-size:0.75rem; color:var(--text-secondary); margin-bottom:0.35rem;">Status</label>
+          <select id="f-status" class="soc-select">
+            <option value="all">All Statuses</option>
+            <option value="New">New</option>
+            <option value="Investigating">Investigating</option>
+            <option value="Escalated">Escalated</option>
+            <option value="Resolved">Resolved</option>
+            <option value="False Positive">False Positive</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-time"
+            style="display:block; font-size:0.75rem; color:var(--text-secondary); margin-bottom:0.35rem;">Timeframe</label>
+          <select id="f-time" class="soc-select">
+            <option value="all">All Timeframes</option>
+            <option value="24h">Last 24 Hours</option>
+            <option value="7d">Last 7 Days</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="soc-table" aria-label="Simulated Security Incident Queue">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Timestamp (UTC)</th>
+              <th>Alert Title</th>
+              <th>Type</th>
+              <th>Severity</th>
+              <th>Source IP</th>
+              <th>MITRE</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="soc-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="soc-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="flex-between" style="margin-bottom:1.15rem; gap:1rem;">
+        <span class="status-pill status-planned">Simulation Incident Investigation Panel</span>
+        <button type="button" id="close-drawer-btn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <div id="drawer-content"></div>
+    </div>
+  </div>
+
+  <footer class="footer container fade-up">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Gunjan Singh Pawar</div>
+        <p
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 320px; font-size: 0.94rem; line-height: 1.6;">
+          Full-Stack Developer | Cybersecurity &amp; SOC Analyst Track. Building secure systems and defending digital
+          infrastructure from Ahmedabad, India.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Engineering</h4>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="system-architecture.html">System Architecture</a>
+        <a href="application-security.html">Application Security</a>
+        <a href="skills.html">Skills Matrix</a>
+        <a href="services.html">Services</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Cybersecurity</h4>
+        <a href="cybersecurity.html">Cybersecurity Overview</a>
+        <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+        <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+        <a href="security-labs.html">Investigation Labs</a>
+        <a href="security-projects.html">Security Projects</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Research &amp; Docs</h4>
+        <a href="threat-intelligence.html">Threat Intelligence</a>
+        <a href="digital-forensics.html">Digital Forensics</a>
+        <a href="malware-analysis.html">Malware Analysis</a>
+        <a href="osint.html">30 Days of OSINT</a>
+        <a href="security-research.html">Research Hub</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Profile &amp; Connect</h4>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="resume.html">Resume PDF</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom"
+      style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved. Static client-side site with zero exposed credentials.</p>
+    </div>
+  </footer>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
+    </a>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
+    </a>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
+    </a>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="data/soc-simulation.js" defer></script>
+  <script src="data/articles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sim = window.SOC_SIMULATION_DATA;
+      if (!sim) return;
+
+      const NOTES_KEY = 'gunjan_soc_demo_notes_v2';
+      const STATUS_KEY = 'gunjan_soc_demo_status_v2';
+      let savedNotes = {};
+      let savedStatus = {};
+      try {
+        savedNotes = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}');
+        savedStatus = JSON.parse(localStorage.getItem(STATUS_KEY) || '{}');
+      } catch (_) { }
+
+      const getStatus = (inc) => savedStatus[inc.id] || inc.status;
+      const sevClass = (s) => `severity-${String(s).toLowerCase()}`;
+
+      const renderKPIs = () => {
+        const activeCount = sim.incidents.filter((i) => !['Resolved', 'False Positive'].includes(getStatus(i))).length;
+        const highCrit = sim.incidents.filter((i) => i.severity === 'Critical' || i.severity === 'High').length;
+        document.getElementById('soc-kpis').innerHTML = `
+          <div class="soc-kpi-card"><div style="font-size:0.78rem; color:var(--text-secondary);">Active Queue (Sim)</div><div class="soc-kpi-val">${activeCount}</div><div style="font-size:0.8rem; color:var(--cyber-cyan);">New / Investigating / Escalated</div></div>
+          <div class="soc-kpi-card"><div style="font-size:0.78rem; color:var(--text-secondary);">High &amp; Critical</div><div class="soc-kpi-val" style="color:#fca5a5;">${highCrit}</div><div style="font-size:0.8rem; color:var(--text-secondary);">Priority Triage</div></div>
+          <div class="soc-kpi-card"><div style="font-size:0.78rem; color:var(--text-secondary);">Simulated Rate</div><div class="soc-kpi-val">${window.escapeHtml(sim.kpis.eventsPerMin)}</div><div style="font-size:0.8rem; color:var(--text-secondary);">Events / min</div></div>
+          <div class="soc-kpi-card"><div style="font-size:0.78rem; color:var(--text-secondary);">Demo Triage Target</div><div class="soc-kpi-val" style="color:var(--accent-color);">${window.escapeHtml(sim.kpis.meanTriageTarget)}</div><div style="font-size:0.8rem; color:var(--text-secondary);">Tier 1 Benchmark</div></div>
+        `;
+      };
+
+      document.getElementById('auth-chart-mount').innerHTML = sim.authMetrics.map((m) => `
+        <div class="bar-chart-row">
+          <span style="color:var(--text-secondary);">${window.escapeHtml(m.label)}</span>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, m.success * 1.4)}%; background:var(--cyber-emerald);"></div></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, m.failed * 2.2)}%; background:var(--cyber-red);"></div></div>
+          </div>
+          <span style="font-size:0.78rem; color:var(--text-secondary);">${m.success}/${m.failed}</span>
+        </div>
+      `).join('');
+
+      const runIocLookup = () => {
+        const key = (document.getElementById('ioc-input').value || '').trim();
+        const hit = sim.iocDirectory[key];
+        const out = document.getElementById('ioc-result');
+        if (hit) {
+          out.innerHTML = `
+            <div><strong style="color:var(--cyber-cyan);">${window.escapeHtml(key)}</strong> (${window.escapeHtml(hit.type)})</div>
+            <div style="margin:0.35rem 0;">${window.escapeHtml(hit.reputation)} • ${window.escapeHtml(hit.asn)}</div>
+            <div class="tech-badges">${hit.tags.map((t) => `<span class="badge">${window.escapeHtml(t)}</span>`).join('')}</div>
+          `;
+        } else {
+          out.textContent = 'No synthetic match found. Try documentation-safe indicators: 203.0.113.45, 198.51.100.78, 192.0.2.114, 172.16.8.42, or auth-sync-portal.example.invalid.';
+        }
+      };
+      document.getElementById('ioc-lookup-btn').addEventListener('click', runIocLookup);
+      runIocLookup();
+
+      const tbody = document.getElementById('soc-table-body');
+      const drawer = document.getElementById('soc-drawer');
+      const drawerContent = document.getElementById('drawer-content');
+      const closeDrawer = () => drawer.classList.remove('open');
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+      const downloadFile = (filename, content, mime) => {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      };
+
+      const openIncident = (id) => {
+        const inc = sim.incidents.find((x) => x.id === id);
+        if (!inc) return;
+        const noteVal = savedNotes[inc.id] !== undefined ? savedNotes[inc.id] : inc.notes;
+        const curStatus = getStatus(inc);
+
+        drawerContent.innerHTML = `
+          <div style="font-family:monospace; font-size:0.82rem; color:var(--cyber-cyan); margin-bottom:0.35rem;">${window.escapeHtml(inc.id)} • ${window.escapeHtml(inc.timestamp)}</div>
+          <h2 id="drawer-title" style="font-size:1.3rem; text-transform:none; margin-bottom:0.9rem;">${window.escapeHtml(inc.title)}</h2>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; margin-bottom:1.1rem;">
+            <span class="status-pill ${sevClass(inc.severity)}">${window.escapeHtml(inc.severity)}</span>
+            <label for="drawer-status" style="font-size:0.8rem; color:var(--text-secondary);">Incident Status:</label>
+            <select id="drawer-status" class="soc-select" style="width:auto; padding:0.35rem 0.7rem;">
+              ${['New', 'Investigating', 'Escalated', 'Resolved', 'False Positive'].map((st) => `<option value="${st}" ${st === curStatus ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+
+          <div style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:1rem; line-height:1.7;">
+            <div><strong>Source IP (Safe Demo):</strong> <code>${window.escapeHtml(inc.sourceIp)}</code></div>
+            <div><strong>Target Asset:</strong> <code>${window.escapeHtml(inc.targetAsset)}</code></div>
+            <div><strong>MITRE Mapping:</strong> ${window.escapeHtml(inc.mitreTactic)} — ${window.escapeHtml(inc.mitreTechnique)}</div>
+          </div>
+
+          <h3 style="font-size:0.92rem; color:var(--cyber-cyan); margin-bottom:0.4rem;">Evidence Logs</h3>
+          <pre style="background:#06080b; border:1px solid var(--border-color); border-radius:10px; padding:0.85rem; font-size:0.78rem; color:#cbd5e1; overflow-x:auto; margin-bottom:1rem;">${window.escapeHtml(inc.evidenceLogs.join('\n'))}</pre>
+
+          <h3 style="font-size:0.92rem; color:var(--cyber-cyan); margin-bottom:0.4rem;">Detection Rule Example</h3>
+          <pre style="background:#06080b; border:1px solid var(--border-color); border-radius:10px; padding:0.85rem; font-size:0.78rem; color:#cbd5e1; overflow-x:auto; margin-bottom:1rem;">${window.escapeHtml(inc.detectionRule)}</pre>
+
+          <h3 style="font-size:0.92rem; color:var(--cyber-cyan); margin-bottom:0.4rem;">Incident Classification Exercise</h3>
+          <p style="font-size:0.88rem; margin-bottom:0.65rem;">${window.escapeHtml(inc.quizQuestion)}</p>
+          <div>${inc.quizOptions.map((o, i) => `<button type="button" class="quiz-opt" data-qidx="${i}">${window.escapeHtml(o.label)}</button>`).join('')}</div>
+          <p id="quiz-feedback" style="font-size:0.85rem; margin-bottom:1rem; min-height:1.1rem;"></p>
+
+          <label for="analyst-notes" style="display:block; font-size:0.88rem; color:var(--cyber-cyan); margin-bottom:0.4rem; font-weight:600;">Analyst Investigation Notes</label>
+          <textarea id="analyst-notes" rows="3" class="soc-input" style="margin-bottom:0.75rem;">${window.escapeHtml(noteVal)}</textarea>
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+            <button type="button" id="save-notes-btn" class="btn btn-cyber btn-sm">Save Notes</button>
+            <button type="button" id="export-md-btn" class="btn btn-outline btn-sm">Export Incident Report (.md)</button>
+            <span id="notes-saved-msg" style="font-size:0.8rem; color:var(--cyber-emerald);"></span>
+          </div>
+        `;
+
+        document.getElementById('drawer-status').addEventListener('change', (e) => {
+          savedStatus[inc.id] = e.target.value;
+          try { localStorage.setItem(STATUS_KEY, JSON.stringify(savedStatus)); } catch (_) { }
+          renderKPIs();
+          renderTable();
+        });
+
+        drawerContent.querySelectorAll('.quiz-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const opt = inc.quizOptions[Number(btn.dataset.qidx)];
+            drawerContent.querySelectorAll('.quiz-opt').forEach((b) => b.classList.remove('correct', 'incorrect'));
+            btn.classList.add(opt.correct ? 'correct' : 'incorrect');
+            const fb = document.getElementById('quiz-feedback');
+            fb.style.color = opt.correct ? 'var(--cyber-emerald)' : '#fca5a5';
+            fb.textContent = opt.feedback;
+          });
+        });
+
+        document.getElementById('save-notes-btn').addEventListener('click', () => {
+          savedNotes[inc.id] = document.getElementById('analyst-notes').value;
+          try { localStorage.setItem(NOTES_KEY, JSON.stringify(savedNotes)); } catch (_) { }
+          document.getElementById('notes-saved-msg').textContent = 'Saved locally.';
+        });
+
+        document.getElementById('export-md-btn').addEventListener('click', () => {
+          const md = `# Simulated SOC Incident Report: ${inc.id}\n- **Notice**: Educational SOC Simulation — Demonstration Data\n- **Title**: ${inc.title}\n- **Timestamp**: ${inc.timestamp}\n- **Severity**: ${inc.severity}\n- **Status**: ${getStatus(inc)}\n- **Source IP**: ${inc.sourceIp}\n- **Target**: ${inc.targetAsset}\n- **MITRE**: ${inc.mitreTactic} (${inc.mitreTechnique})\n\n## Evidence\n\`\`\`\n${inc.evidenceLogs.join('\n')}\n\`\`\`\n\n## Analyst Notes\n${document.getElementById('analyst-notes').value}\n`;
+          downloadFile(`${inc.id}-report.md`, md, 'text/markdown;charset=utf-8');
+        });
+
+        drawer.classList.add('open');
+      };
+
+      const renderTable = () => {
+        const q = (document.getElementById('f-search').value || '').trim().toLowerCase();
+        const sev = document.getElementById('f-severity').value;
+        const cat = document.getElementById('f-category').value;
+        const st = document.getElementById('f-status').value;
+        const tf = document.getElementById('f-time').value;
+
+        const filtered = sim.incidents.filter((i) => {
+          const curSt = getStatus(i);
+          if (sev !== 'all' && i.severity !== sev) return false;
+          if (cat !== 'all' && i.category !== cat) return false;
+          if (st !== 'all' && curSt !== st) return false;
+          if (tf !== 'all' && i.timeframe !== tf) return false;
+          if (q && !`${i.id} ${i.title} ${i.sourceIp} ${i.mitreTechnique}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById('queue-count').textContent = `Showing ${filtered.length} of ${sim.incidents.length} simulated alerts`;
+        tbody.innerHTML = filtered.map((i) => {
+          const curSt = getStatus(i);
+          return `
+            <tr data-inc-id="${window.escapeHtml(i.id)}" tabindex="0">
+              <td><code>${window.escapeHtml(i.id)}</code></td>
+              <td>${window.escapeHtml(i.timestamp)}</td>
+              <td>${window.escapeHtml(i.title)}</td>
+              <td>${window.escapeHtml(i.category)}</td>
+              <td><span class="status-pill ${sevClass(i.severity)}">${window.escapeHtml(i.severity)}</span></td>
+              <td><code>${window.escapeHtml(i.sourceIp)}</code></td>
+              <td>${window.escapeHtml(i.mitreTactic)}</td>
+              <td><span class="status-pill status-private">${window.escapeHtml(curSt)}</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr').forEach((row) => {
+          row.addEventListener('click', () => openIncident(row.dataset.incId));
+          row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIncident(row.dataset.incId); } });
+        });
+      };
+
+      document.getElementById('f-search').addEventListener('input', renderTable);
+      ['f-severity', 'f-category', 'f-status', 'f-time'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', renderTable);
+      });
+
+      document.getElementById('export-all-btn').addEventListener('click', () => {
+        const payload = sim.incidents.map((i) => ({
+          ...i,
+          status: getStatus(i),
+          analystNotes: savedNotes[i.id] !== undefined ? savedNotes[i.id] : i.notes
+        }));
+        downloadFile('soc-simulation-export.json', JSON.stringify({ notice: sim.disclaimer, incidents: payload }, null, 2), 'application/json');
+      });
+
+      document.getElementById('reset-sim-btn').addEventListener('click', () => {
+        savedNotes = {};
+        savedStatus = {};
+        try {
+          localStorage.removeItem(NOTES_KEY);
+          localStorage.removeItem(STATUS_KEY);
+        } catch (_) { }
+        document.getElementById('f-search').value = '';
+        ['f-severity', 'f-category', 'f-status', 'f-time'].forEach((id) => { document.getElementById(id).value = 'all'; });
+        closeDrawer();
+        renderKPIs();
+        renderTable();
+      });
+
+      renderKPIs();
+      renderTable();
+    });
+  </script>
+</body>
+
+</html>

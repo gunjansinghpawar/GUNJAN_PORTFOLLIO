@@ -5,35 +5,91 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Welcome to the award-winning portfolio of Gunjan Singh Pawar, a top-tier Full Stack Developer. Discover my expertise in React.js, Next.js, Node.js, Express, MongoDB, PostgreSQL, and Prisma. Let's build scalable digital experiences together.">
+    content="Explore Gunjan Singh Pawar's professional portfolio featuring full-stack development, enterprise SaaS platforms, secure application engineering, cybersecurity projects, SOC investigation labs, and technical research.">
   <meta name="keywords"
-    content="Gunjan Singh Pawar, Gunjan Pawar, Full Stack Developer, Frontend Developer, Backend Developer, React.js Expert, Next.js Developer, Node.js Developer, MERN Stack Developer, Software Engineer, Web Development, UI/UX Designer, India, Web Design, Freelance Web Developer, Hire Developer, JavaScript, TypeScript, Tailwind CSS">
+    content="Gunjan Singh Pawar, Full-Stack Developer Ahmedabad, Backend Developer Ahmedabad, Cybersecurity Portfolio India, SOC Analyst Portfolio, Security Operations, Application Security, MERN Stack Developer, Next.js Developer, Secure Software Engineering, Cybersecurity Research">
   <meta name="author" content="Gunjan Singh Pawar">
-  <meta property="og:title" content="Gunjan Singh Pawar | Premium Full Stack Portfolio">
+  <link rel="canonical" href="https://gunjansinghpawar.vercel.com/">
+  <meta property="og:title" content="Gunjan Singh Pawar | Full-Stack Developer, Cybersecurity &amp; SOC Analyst">
   <meta property="og:description"
-    content="Discover the award-winning portfolio of Gunjan Singh Pawar. Exploring React.js, Next.js, Node.js, and modern MERN architecture. Hire me for scalable web applications.">
+    content="Building Secure Systems. Engineering Scalable Solutions. Defending Digital Infrastructure.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gunjansinghpawar.vercel.com/">
-  <meta property="og:image" content="https://gunjansinghpawar.vercel.com/IMG-20240306-WA0087.jpg">
+  <meta property="og:image" content="https://gunjansinghpawar.vercel.com/myphoto.png">
   <meta property="og:site_name" content="Gunjan Singh Pawar Portfolio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gunjan Singh Pawar | Premium Full Stack Portfolio">
+  <meta name="twitter:title" content="Gunjan Singh Pawar | Full-Stack Developer, Cybersecurity &amp; SOC Analyst">
   <meta name="twitter:description"
-    content="Discover the award-winning portfolio of Gunjan Singh Pawar. Exploring React.js, Next.js, Node.js, and modern MERN architecture.">
-  <meta name="twitter:image" content="https://gunjansinghpawar.vercel.com/IMG-20240306-WA0087.jpg">
-  <title>Gunjan Singh Pawar | Premium Full Stack Portfolio </title>
-  <link rel="icon" type="image/x-icon" href="LOGO.SVG.svg">
+    content="Building Secure Systems. Engineering Scalable Solutions. Defending Digital Infrastructure.">
+  <meta name="twitter:image" content="https://gunjansinghpawar.vercel.com/myphoto.png">
+  <title>Gunjan Singh Pawar | Full-Stack Developer, Cybersecurity &amp; SOC Analyst</title>
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Gunjan Singh Pawar Portfolio",
+        "url": "https://gunjansinghpawar.vercel.com/"
+      },
+      {
+        "@type": "Person",
+        "name": "Gunjan Singh Pawar",
+        "url": "https://gunjansinghpawar.vercel.com/",
+        "image": "https://gunjansinghpawar.vercel.com/myphoto.png",
+        "jobTitle": "Full-Stack Developer | Cybersecurity & SOC Analyst Track",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ahmedabad",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Sardar Vallabhbhai Global University (SVGU)"
+        },
+        "sameAs": [
+          "https://github.com/gunjansinghpawar",
+          "https://www.linkedin.com/in/gunjansinghpawar/"
+        ],
+        "knowsAbout": [
+          "Full-Stack Development",
+          "Next.js",
+          "TypeScript",
+          "Node.js",
+          "PostgreSQL",
+          "Prisma",
+          "MongoDB",
+          "Application Security",
+          "Security Operations",
+          "Digital Forensics"
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
-    /* Home Specific Styles */
     .hero {
       min-height: 100vh;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       position: relative;
-      padding-top: 100px;
+      padding-top: 118px;
+      padding-bottom: 4.5rem;
+      overflow-x: clip;
+    }
+
+    .hero-network-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
     }
 
     .hero-content {
@@ -42,33 +98,105 @@
       width: 100%;
     }
 
+    .hero-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
     .hero-title {
       overflow: hidden;
-      margin: 1rem 0;
-      line-height: 1;
+      margin: 0.4rem 0 0.85rem;
+      line-height: 1.02;
     }
 
     .hero-title span {
       display: inline-block;
     }
 
+    .hero-role-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 2.2vw, 1.55rem);
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 1rem;
+    }
+
+    .role-rotator {
+      color: var(--cyber-cyan);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.45);
+      padding-bottom: 2px;
+      transition: opacity 0.25s ease;
+    }
+
+    .hero-tagline {
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.9rem;
+    }
+
     .hero-subtitle {
-      max-width: 650px;
-      margin: 2rem 0 3rem;
-      font-size: 1.3rem;
+      max-width: 820px;
+      margin: 0 0 2rem;
+      font-size: 1.05rem;
       color: var(--text-secondary);
-      font-weight: 300;
-      line-height: 1.6;
+      line-height: 1.75;
     }
 
     .hero-buttons {
       display: flex;
-      gap: 1.5rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
+      margin-bottom: 2.75rem;
+    }
+
+    .dual-career-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .career-pillar-card {
+      background: rgba(14, 16, 22, 0.84);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 1.85rem;
+    }
+
+    .career-pillar-card.cyber {
+      border-color: rgba(56, 189, 248, 0.28);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.06), rgba(14, 16, 22, 0.9));
+    }
+
+    .pillar-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 1rem;
+      margin-top: 1rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .pillar-list li::before {
+      content: '▹ ';
+      color: var(--accent-color);
+    }
+
+    .career-pillar-card.cyber .pillar-list li::before {
+      color: var(--cyber-cyan);
     }
 
     .section-title {
-      margin-bottom: 4rem;
+      margin-bottom: 3rem;
       text-align: center;
     }
 
@@ -76,136 +204,56 @@
       text-align: left;
     }
 
-    /* Skills Cards */
-    .skills-category {
-      margin-bottom: 3rem;
-    }
-
-    .skills-category-title {
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
-      color: var(--text-primary);
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 0.5rem;
-    }
-
-    /* Projects Grid */
-    .project-card {
-      display: block;
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      aspect-ratio: 16/9;
-      margin-bottom: 3rem;
-    }
-
-    .project-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .project-card:hover img {
-      transform: scale(1.05);
-    }
-
-    .project-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 3rem;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .project-card:hover .project-overlay {
-      opacity: 1;
-    }
-
-    .project-overlay h3 {
-      font-size: 2.5rem;
-      transform: translateY(20px);
-      transition: transform 0.4s ease;
-    }
-
-    .project-overlay p {
-      color: var(--text-secondary);
-      transform: translateY(20px);
-      transition: transform 0.4s ease;
-      transition-delay: 0.1s;
-      margin-bottom: 1.5rem;
-      max-width: 600px;
-    }
-
-    .project-card:hover .project-overlay h3,
-    .project-card:hover .project-overlay p {
-      transform: translateY(0);
-    }
-
-    /* Why Work With Me Grid */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
+      gap: 1.5rem;
     }
 
     .feature-card {
-      padding: 2rem;
+      padding: 1.85rem;
       border-top: 1px solid var(--border-color);
+      background: rgba(17, 17, 19, 0.6);
+      border-radius: 14px;
     }
 
     .feature-card h4 {
-      font-size: 1.2rem;
+      font-size: 1.05rem;
       color: var(--accent-color);
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
     }
 
-    /* Resume CTA */
     .resume-cta {
-      background: linear-gradient(135deg, rgba(209, 255, 66, 0.1), rgba(25, 25, 25, 0.8));
-      border-radius: 30px;
-      padding: 6rem 4rem;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(209, 255, 66, 0.08), rgba(20, 22, 28, 0.9));
+      border-radius: 26px;
+      padding: 4.5rem 3rem;
       text-align: center;
-      border: 1px solid rgba(209, 255, 66, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     @media (max-width: 992px) {
+
+      .dual-career-grid,
       .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .project-overlay {
-        opacity: 1;
-        padding: 2rem;
-      }
-
-      .project-overlay h3,
-      .project-overlay p {
-        transform: translateY(0);
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 576px) {
-      .features-grid {
+      .pillar-list {
         grid-template-columns: 1fr;
       }
 
       .resume-cta {
-        padding: 4rem 2rem;
+        padding: 3rem 1.5rem;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="particles-bg"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
   <div class="custom-cursor"></div>
   <div class="page-transition">
     <div class="loader-text" style="font-size: 2rem; letter-spacing: 5px; text-align: center;">
@@ -215,449 +263,406 @@
     </div>
   </div>
 
-  <nav class="navbar flex-between">
+  <nav class="navbar flex-between" aria-label="Primary Navigation">
     <a href="index.html" class="nav-logo">Gunjan Singh Pawar</a>
     <div class="nav-links">
       <a href="index.html" class="active">Home</a>
       <a href="about.html">About</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Engineering <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="services.html#fullstack"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-Stack
+            Development</a>
+          <a href="services.html#backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Engineering</a>
+          <a href="system-architecture.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System
+            Architecture</a>
+          <a href="application-security.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Application
+            Security</a>
+          <a href="skills.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technical Skills</a>
+          <a href="projects.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Engineering Projects</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Cybersecurity <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="cybersecurity.html" class="cyber-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Cybersecurity Overview</a>
+          <a href="soc-analyst.html" class="cyber-link"><i class="fa-solid fa-terminal" aria-hidden="true"></i> SOC Analyst
+            Portfolio</a>
+          <a href="security-projects.html" class="cyber-link"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Security Projects</a>
+          <a href="threat-intelligence.html" class="cyber-link"><i class="fa-solid fa-crosshairs"
+              aria-hidden="true"></i> Threat Intelligence</a>
+          <a href="digital-forensics.html" class="cyber-link"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
+            Digital Forensics</a>
+          <a href="malware-analysis.html" class="cyber-link"><i class="fa-solid fa-bug" aria-hidden="true"></i> Malware
+            Analysis</a>
+          <a href="osint.html" class="cyber-link"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> OSINT
+            Investigations</a>
+          <a href="security-research.html" class="cyber-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            Security Research</a>
+          <a href="security-labs.html" class="cyber-link"><i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Cybersecurity Labs</a>
+          <a href="soc-dashboard.html" class="cyber-link"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SOC
+            Dashboard Demo</a>
+          <a href="incident-reports.html" class="cyber-link"><i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            Incident Reports</a>
+        </div>
+      </div>
       <a href="projects.html">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="special.html">Journey</a>
       <a href="experience.html">Experience</a>
-      <a href="services.html">Services</a>
+      <a href="education.html">Education</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Technical Blog</a>
+          <a href="certifications.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</a>
+          <a href="security-roadmap.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Learning Roadmap</a>
+          <a href="technical-documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Technical
+            Documentation</a>
+          <a href="index.html#github-activity"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            Activity</a>
+          <a href="resume.html"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume</a>
+        </div>
+      </div>
       <a href="contact.html">Contact</a>
     </div>
-    <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+    <div class="nav-actions">
+      <button type="button" class="nav-icon-btn" data-open-search aria-label="Search site (Ctrl + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
   </nav>
 
-  <div class="fs-menu">
+  <div class="fs-menu" aria-label="Mobile Fullscreen Menu">
     <div class="fs-menu-links">
       <a href="index.html" class="active">Home</a>
       <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="special.html">Journey</a>
+      <span class="fs-menu-group-label">Engineering</span>
+      <a href="projects.html">Engineering Projects</a>
+      <a href="system-architecture.html">System Architecture</a>
+      <a href="application-security.html">Application Security</a>
+      <a href="skills.html">Technical Skills</a>
       <a href="experience.html">Experience</a>
       <a href="education.html">Education</a>
-      <a href="certifications.html">Certifications</a>
       <a href="services.html">Services</a>
-      <a href="blog.html">Blog</a>
+      <span class="fs-menu-group-label">Cybersecurity &amp; SOC</span>
+      <a href="cybersecurity.html">Cybersecurity Overview</a>
+      <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+      <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+      <a href="security-labs.html">Cybersecurity Labs</a>
+      <a href="security-projects.html">Security Projects</a>
+      <a href="threat-intelligence.html">Threat Intelligence</a>
+      <a href="digital-forensics.html">Digital Forensics</a>
+      <a href="malware-analysis.html">Malware Analysis</a>
+      <a href="osint.html">OSINT Investigations</a>
+      <a href="security-research.html">Security Research</a>
+      <a href="incident-reports.html">Incident Reports</a>
+      <span class="fs-menu-group-label">Resources &amp; Connect</span>
+      <a href="blog.html">Technical Blog</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="security-roadmap.html">Learning Roadmap</a>
+      <a href="technical-documentation.html">Technical Docs</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </div>
   </div>
 
-  <main>
+  <main id="main-content">
     <!-- 1. Hero Section -->
     <section class="hero container">
+      <svg class="hero-network-bg" viewBox="0 0 1200 700" aria-hidden="true">
+        <g stroke="rgba(56,189,248,0.16)" stroke-width="1">
+          <line x1="180" y1="140" x2="460" y2="220" />
+          <line x1="460" y1="220" x2="780" y2="150" />
+          <line x1="780" y1="150" x2="1040" y2="260" />
+          <line x1="460" y1="220" x2="620" y2="430" />
+          <line x1="780" y1="150" x2="900" y2="460" />
+          <line x1="620" y1="430" x2="900" y2="460" />
+        </g>
+        <g fill="rgba(56,189,248,0.38)">
+          <circle cx="180" cy="140" r="4" />
+          <circle cx="460" cy="220" r="5" />
+          <circle cx="780" cy="150" r="4" />
+          <circle cx="1040" cy="260" r="5" />
+          <circle cx="620" cy="430" r="4" />
+          <circle cx="900" cy="460" r="5" />
+        </g>
+      </svg>
+
       <div class="hero-content">
+        <div class="hero-eyebrow fade-up">
+          <span class="status-pill status-featured"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            Ahmedabad, Gujarat, India</span>
+          <span class="cyber-badge"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MCA Pursuing •
+            Long-Term Goal: PhD in Cybersecurity</span>
+        </div>
+
         <h1 class="title-xl hero-title">
-          <span>Building</span> <span>Scalable</span><br>
-          <span class="text-accent">Digital</span> <span>Experiences.</span>
+          <span>Gunjan</span> <span>Singh</span> <span class="text-accent">Pawar</span>
         </h1>
+
+        <div class="hero-role-bar fade-up">
+          <span>Full-Stack Developer</span>
+          <span class="text-accent">|</span>
+          <span>Cybersecurity &amp; SOC Analyst</span>
+          <span class="text-accent">•</span>
+          <span id="role-rotator" class="role-rotator" aria-live="polite">Full-Stack Developer</span>
+        </div>
+
+        <p class="hero-tagline fade-up">Building Secure Systems. Engineering Scalable Solutions. Defending Digital
+          Infrastructure.</p>
+
         <p class="hero-subtitle fade-up">
-          Full Stack Developer specializing in React.js, Next.js, Node.js and modern web architectures. Transforming
-          complex problems into elegant, maintainable solutions.
+          I am a Full-Stack Developer with practical experience in building scalable web applications, enterprise
+          platforms, REST APIs, and database-driven systems. Alongside software engineering, I am developing specialized
+          expertise in cybersecurity, security operations, threat detection, digital forensics, and incident response.
+          My objective is to bridge the gap between application development and defensive security by building reliable,
+          secure, and resilient digital systems.
         </p>
+
         <div class="hero-buttons fade-up">
-          <div class="magnetic-wrap"><a href="projects.html" class="btn btn-primary">View Projects</a></div>
-          <div class="magnetic-wrap"><a href="GunjanSinghDwijendraSinghPawarResume.pdf" class="btn btn-outline"
-              download>Download
-              Resume</a></div>
-          <div class="magnetic-wrap"><a href="contact.html" class="btn btn-outline" style="border: none;">Contact Me <i
-                class="fa-solid fa-arrow-right" style="margin-left:8px;"></i></a></div>
+          <a href="projects.html" class="btn btn-primary btn-sm">Explore My Projects</a>
+          <a href="cybersecurity.html" class="btn btn-cyber btn-sm">Explore Cybersecurity</a>
+          <a href="soc-analyst.html" class="btn btn-outline btn-sm">View SOC Portfolio</a>
+          <a href="GunjanSinghDwijendraSinghPawarResume.pdf" class="btn btn-outline btn-sm" download>Download Resume</a>
+          <a href="contact.html" class="btn btn-outline btn-sm">Contact Me</a>
+        </div>
+
+        <div class="dual-career-grid fade-up">
+          <article class="career-pillar-card">
+            <div class="flex-between" style="gap:0.65rem; flex-wrap:wrap; align-items:flex-start;">
+              <h2 style="font-size:1.25rem; text-transform:none;"><i class="fa-solid fa-code text-accent"
+                  aria-hidden="true" style="margin-right:8px;"></i>Software Engineering</h2>
+              <span class="status-pill status-completed" style="white-space:nowrap;">Production Roles</span>
+            </div>
+            <ul class="pillar-list">
+              <li>Enterprise applications</li>
+              <li>Multi-tenant SaaS architecture</li>
+              <li>REST API development</li>
+              <li>Database architecture</li>
+              <li>Full-stack development</li>
+              <li>Secure authentication</li>
+              <li>Business automation</li>
+            </ul>
+          </article>
+
+          <article class="career-pillar-card cyber">
+            <div class="flex-between" style="gap:0.65rem; flex-wrap:wrap; align-items:flex-start;">
+              <h2 style="font-size:1.25rem; text-transform:none;"><i class="fa-solid fa-shield-halved"
+                  style="color:var(--cyber-cyan); margin-right:8px;" aria-hidden="true"></i>Cybersecurity &amp; Security
+                Operations</h2>
+              <span class="status-pill status-learning" style="white-space:nowrap;">Active Track</span>
+            </div>
+            <ul class="pillar-list">
+              <li>Security monitoring</li>
+              <li>Threat detection</li>
+              <li>Incident investigation</li>
+              <li>Log analysis</li>
+              <li>Threat intelligence</li>
+              <li>Digital forensics</li>
+              <li>Application security</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 2. Statistics Section -->
-    <section class="section container fade-up">
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-number"><span class="counter-val" data-target="10">0</span>+</div>
-          <div class="stat-text">Reusable Components</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number"><span class="counter-val" data-target="15">0</span>+</div>
-          <div class="stat-text">REST APIs Integrated</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number"><span class="counter-val" data-target="3">0</span>+</div>
-          <div class="stat-text">Professional Experiences</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number"><span class="counter-val" data-target="100">0</span>%</div>
-          <div class="stat-text">Responsive Applications</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" style="font-size:2.5rem; line-height:3rem;"><i class="fa-solid fa-bolt"></i></div>
-          <div class="stat-text">Fast Loading Optimized</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. About Preview -->
+    <!-- 2. Profile Overview -->
     <section class="section container">
       <div class="grid" style="align-items: center;">
         <div style="grid-column: span 5;" class="fade-up">
           <div
-            style="border-radius: 20px; overflow: hidden; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
-            <img src="IMG-20240306-WA0087.jpg" alt="Gunjan Singh Pawar"
-              style="width: 100%; height: auto; transform: scale(1.05);">
+            style="border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 20px 45px rgba(0,0,0,0.45);">
+            <img src="myphoto.png" alt="Gunjan Singh Pawar professional portrait" loading="lazy"
+              style="width: 100%; height: auto; object-fit: cover;">
           </div>
         </div>
         <div style="grid-column: 7 / span 6;" class="fade-up">
-          <h2 class="title-lg" style="margin-bottom: 2rem;">Engineer &<br><span class="text-accent">Problem
-              Solver.</span></h2>
-          <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
-            My passion for full stack development is driven by a deep desire to build scalable, high-performance
-            systems. With extensive experience across the MERN stack, I focus on clean architecture and robust database
-            design.
+          <span class="status-pill status-featured" style="margin-bottom: 1rem;">Engineering + Defensive Security</span>
+          <h2 class="title-lg" style="margin-bottom: 1.35rem;">Bridging Systems &amp;<br><span
+              class="text-accent">Defensive Security.</span></h2>
+          <p style="font-size: 1.06rem; color: var(--text-secondary); margin-bottom: 1.15rem; line-height: 1.75;">
+            After completing my BCA at Sardar Vallabhbhai Global University (SVGU, CGPA 7.35/10.0) and working across
+            full-stack engineering roles at Codnestx, ApnaWebX, and Codage Habitation, I am currently pursuing my Master
+            of Computer Applications (MCA) at Shree Swaminarayan Gadi Institute of Technology (SSGIT, GTU).
           </p>
-          <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem;">
-            Whether it's designing complex REST APIs, implementing JWT authentication, or crafting pixel-perfect React
-            interfaces, I approach every challenge with a problem-solving mindset aimed at delivering absolute
-            excellence.
+          <p style="font-size: 1.06rem; color: var(--text-secondary); margin-bottom: 1.75rem; line-height: 1.75;">
+            My long-term objective is a <strong>PhD in Cybersecurity</strong>. I treat software engineering and
+            defensive security as complementary disciplines—applying knowledge of APIs, authentication, databases, and
+            server behavior to build secure apps and investigate threats systematically.
           </p>
-          <div class="magnetic-wrap"><a href="about.html" class="btn btn-outline">Read Full Story</a></div>
+          <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+            <a href="about.html" class="btn btn-outline btn-sm">Full Biography</a>
+            <a href="projects.html" class="btn btn-primary btn-sm">Explore My Projects</a>
+            <a href="security-roadmap.html" class="btn btn-cyber btn-sm">PhD &amp; Security Roadmap</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Featured Skills -->
+    <!-- 3. Featured Engineering Projects -->
+    <section class="section container">
+      <div class="flex-between fade-up" style="margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="status-pill status-featured" style="margin-bottom: 0.75rem;">Verified Codebase Case
+            Studies</span>
+          <h2 class="title-lg">Featured <span class="text-accent">Engineering Projects</span></h2>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="system-architecture.html" class="btn btn-outline btn-sm">Architecture Diagrams</a>
+          <a href="projects.html" class="btn btn-primary btn-sm">All 18 Projects</a>
+        </div>
+      </div>
+      <div id="home-featured-projects" class="projects-showcase-grid"></div>
+    </section>
+
+    <!-- 4. Interactive Cybersecurity Hub Preview -->
     <section class="section container fade-up">
-      <h2 class="title-lg section-title">Core <span class="text-accent">Arsenal</span></h2>
-      <div class="grid">
-        <div style="grid-column: span 6;" class="skills-category">
-          <h3 class="skills-category-title">Frontend</h3>
-          <div class="tech-badges">
-            <span class="badge">React.js</span> <span class="badge">Next.js</span> <span class="badge">JavaScript</span>
-            <span class="badge">TypeScript</span> <span class="badge">Redux Toolkit</span> <span class="badge">Tailwind
-              CSS</span>
-            <span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">Framer Motion</span>
-          </div>
-        </div>
-        <div style="grid-column: span 6;" class="skills-category">
-          <h3 class="skills-category-title">Backend</h3>
-          <div class="tech-badges">
-            <span class="badge">Node.js</span> <span class="badge">Express.js</span> <span class="badge">REST
-              APIs</span>
-            <span class="badge">GraphQL</span> <span class="badge">JWT Auth</span> <span class="badge">WebSockets</span>
-          </div>
-        </div>
-        <div style="grid-column: span 6;" class="skills-category">
-          <h3 class="skills-category-title">Database & ORMs</h3>
-          <div class="tech-badges">
-            <span class="badge">MongoDB</span> <span class="badge">PostgreSQL</span> <span class="badge">Prisma</span>
-            <span class="badge">Supabase</span> <span class="badge">Mongoose</span>
-          </div>
-        </div>
-        <div style="grid-column: span 6;" class="skills-category">
-          <h3 class="skills-category-title">Tools & Cloud</h3>
-          <div class="tech-badges">
-            <span class="badge">Git & GitHub</span> <span class="badge">Firebase</span> <span
-              class="badge">Docker</span>
-            <span class="badge">Vercel</span> <span class="badge">Postman</span> <span class="badge">Cloudinary</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4.5. Tech Marquee -->
-    <div class="marquee-container fade-up">
-      <div class="marquee-content">
-        <span class="marquee-item"><i class="fa-brands fa-react"></i> React.js</span>
-        <span class="marquee-item"><i class="fa-brands fa-node-js"></i> Node.js</span>
-        <span class="marquee-item"><i class="fa-brands fa-js"></i> TypeScript</span>
-        <span class="marquee-item"><i class="fa-solid fa-leaf"></i> MongoDB</span>
-        <span class="marquee-item"><i class="fa-solid fa-database"></i> PostgreSQL</span>
-        <span class="marquee-item"><i class="fa-brands fa-css3-alt"></i> Tailwind CSS</span>
-        <span class="marquee-item"><i class="fa-brands fa-github"></i> GitHub</span>
-        <span class="marquee-item"><i class="fa-brands fa-docker"></i> Docker</span>
-      </div>
-      <div class="marquee-content" aria-hidden="true">
-        <span class="marquee-item"><i class="fa-brands fa-react"></i> React.js</span>
-        <span class="marquee-item"><i class="fa-brands fa-node-js"></i> Node.js</span>
-        <span class="marquee-item"><i class="fa-brands fa-js"></i> TypeScript</span>
-        <span class="marquee-item"><i class="fa-solid fa-leaf"></i> MongoDB</span>
-        <span class="marquee-item"><i class="fa-solid fa-database"></i> PostgreSQL</span>
-        <span class="marquee-item"><i class="fa-brands fa-css3-alt"></i> Tailwind CSS</span>
-        <span class="marquee-item"><i class="fa-brands fa-github"></i> GitHub</span>
-        <span class="marquee-item"><i class="fa-brands fa-docker"></i> Docker</span>
-      </div>
-    </div>
-
-    <!-- 5. Services Section -->
-    <section class="section container">
-      <div class="section-title left fade-up">
-        <h2 class="title-lg">Technical <span class="text-accent">Offerings</span></h2>
-      </div>
-      <div class="grid stagger-container">
-        <div style="grid-column: span 4;" class="glass-card">
-          <i class="fa-solid fa-code" style="font-size:2rem; color:var(--accent-color); margin-bottom:1rem;"></i>
-          <h3 style="margin-bottom:1rem;">Frontend Development</h3>
-          <p style="color:var(--text-secondary);">Pixel-perfect, responsive UI implementation using React.js and
-            Next.js.</p>
-        </div>
-        <div style="grid-column: span 4;" class="glass-card">
-          <i class="fa-solid fa-server" style="font-size:2rem; color:var(--accent-color); margin-bottom:1rem;"></i>
-          <h3 style="margin-bottom:1rem;">Backend Development</h3>
-          <p style="color:var(--text-secondary);">Scalable Node.js architectures and secure REST API development.</p>
-        </div>
-        <div style="grid-column: span 4;" class="glass-card">
-          <i class="fa-solid fa-shield-halved"
-            style="font-size:2rem; color:var(--accent-color); margin-bottom:1rem;"></i>
-          <h3 style="margin-bottom:1rem;">Authentication Systems</h3>
-          <p style="color:var(--text-secondary);">Implementing robust JWT Auth and Role-Based Access Control (RBAC).</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Experience Timeline -->
-    <section class="section container">
-      <div class="grid">
-        <div style="grid-column: span 5;" class="fade-up">
-          <h2 class="title-lg">Professional<br><span class="text-accent">Trajectory</span></h2>
-        </div>
-        <div style="grid-column: 7 / span 6;" class="fade-up">
-          <div class="process-list" style="margin:0; border-color:var(--border-color);">
-            <div class="process-item" style="margin-bottom:3rem;">
-              <h3 style="font-size:1.5rem; color:var(--text-primary);">Codnestx</h3>
-              <p style="color:var(--accent-color); font-weight:600; margin-bottom:0.5rem;">Full Stack Developer | Nov
-                2025 – Present</p>
-              <p style="color:var(--text-secondary);">Leading core feature development, optimizing backend queries, and
-                deploying scalable microservices.</p>
+      <div class="cyber-hero-panel">
+        <div class="grid" style="align-items:center;">
+          <div style="grid-column: span 7;">
+            <span class="cyber-badge" style="margin-bottom:1rem;">Interactive Blue Team &amp; Research Hub</span>
+            <h2 class="title-lg" style="margin-bottom:1rem;">Cybersecurity &amp; <span
+                style="color:var(--cyber-cyan);">SOC Portfolio</span></h2>
+            <p style="color:var(--text-secondary); line-height:1.75; margin-bottom:1.5rem;">
+              Explore an interactive client-side SOC triage dashboard, 10 guided incident investigation labs, threat
+              intelligence enrichment, digital forensics, Android APK static analysis concepts, and the 30 Days of OSINT
+              series.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <a href="soc-dashboard.html" class="btn btn-cyber btn-sm">Launch SOC Dashboard Demo</a>
+              <a href="security-labs.html" class="btn btn-primary btn-sm">10 Investigation Labs</a>
+              <a href="osint.html" class="btn btn-outline btn-sm">30 Days of OSINT</a>
+              <a href="incident-reports.html" class="btn btn-outline btn-sm">Incident Reports</a>
             </div>
-            <div class="process-item" style="margin-bottom:3rem;">
-              <h3 style="font-size:1.5rem; color:var(--text-primary);">ApnaWebX</h3>
-              <p style="color:var(--accent-color); font-weight:600; margin-bottom:0.5rem;">Full Stack Developer | Jun
+          </div>
+          <div style="grid-column: 8 / span 5;">
+            <div class="terminal-card">
+              <div class="terminal-header">
+                <div class="terminal-dots"><span></span><span></span><span></span></div>
+                <span>identity_profile.json</span>
+              </div>
+              <div class="terminal-body">
+                <div><span class="terminal-prompt">$</span> cat gunjan_profile.json</div>
+                <div>{</div>
+                <div>&nbsp;&nbsp;<span class="terminal-cyan">"role"</span>: "Full-Stack Dev | Cybersecurity &amp; SOC",
+                </div>
+                <div>&nbsp;&nbsp;<span class="terminal-cyan">"education"</span>: "MCA (SSGIT/GTU) | BCA (SVGU)",</div>
+                <div>&nbsp;&nbsp;<span class="terminal-cyan">"appsec"</span>: "Prisma Isolation, RBAC, SSRF/XSS",</div>
+                <div>&nbsp;&nbsp;<span class="terminal-cyan">"soc_track"</span>: "Triage, SIEM, ATT&amp;CK, OSINT",
+                </div>
+                <div>&nbsp;&nbsp;<span class="terminal-cyan">"goal"</span>: "PhD in Cybersecurity"</div>
+                <div>}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Experience & Education Snapshot -->
+    <section class="section container fade-up">
+      <div class="grid">
+        <div style="grid-column: span 6;">
+          <div class="flex-between" style="margin-bottom:1.5rem;">
+            <h2 class="title-md">Software Engineering <span class="text-accent">Experience</span></h2>
+            <a href="experience.html" class="read-more">Timeline</a>
+          </div>
+          <div class="process-list" style="margin:0; border-color:var(--border-color);">
+            <div class="process-item" style="margin-bottom:2rem;">
+              <h3 style="font-size:1.3rem;">Codnestx</h3>
+              <p style="color:var(--accent-color); font-weight:600; margin-bottom:0.35rem;">Full Stack Developer | Nov
+                2025 – Present</p>
+              <p style="color:var(--text-secondary); font-size:0.95rem;">Full-stack React, Next.js, Node.js, and MongoDB
+                applications, REST APIs, and authentication.</p>
+            </div>
+            <div class="process-item" style="margin-bottom:2rem;">
+              <h3 style="font-size:1.3rem;">ApnaWebX</h3>
+              <p style="color:var(--accent-color); font-weight:600; margin-bottom:0.35rem;">Full Stack Developer | Jun
                 2025 – Nov 2025</p>
-              <p style="color:var(--text-secondary);">Delivered custom web solutions, integrated third-party APIs, and
-                managed database migrations.</p>
+              <p style="color:var(--text-secondary); font-size:0.95rem;">Custom full-stack builds, JWT/RBAC, MongoDB
+                optimization, and cloud/payment integrations.</p>
             </div>
             <div class="process-item">
-              <h3 style="font-size:1.5rem; color:var(--text-primary);">Codage Habitation</h3>
-              <p style="color:var(--accent-color); font-weight:600; margin-bottom:0.5rem;">Full Stack Intern | Feb 2025
-                – Jun 2025</p>
-              <p style="color:var(--text-secondary);">Assisted in MERN stack development and implemented responsive UI
-                components.</p>
+              <h3 style="font-size:1.3rem;">Codage Habitation</h3>
+              <p style="color:var(--accent-color); font-weight:600; margin-bottom:0.35rem;">Full Stack Developer Intern
+                | Feb 2025 – Jun 2025</p>
+              <p style="color:var(--text-secondary); font-size:0.95rem;">MERN UI components, REST API integration,
+                debugging, and Agile Git workflows.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="grid-column: 7 / span 6;">
+          <div class="flex-between" style="margin-bottom:1.5rem;">
+            <h2 class="title-md">Academic <span class="text-accent">Qualifications</span></h2>
+            <a href="education.html" class="read-more">Details</a>
+          </div>
+          <div class="glass-card" style="padding:2rem; display:flex; flex-direction:column; gap:1.35rem;">
+            <div>
+              <span class="status-pill status-progress" style="margin-bottom:0.5rem;">Currently Pursuing</span>
+              <h3 style="font-size:1.2rem; text-transform:none;">Master of Computer Applications (MCA)</h3>
+              <p style="color:var(--accent-color); font-size:0.95rem; margin:0.25rem 0;">Shree Swaminarayan Gadi
+                Institute of Technology (SSGIT) — GTU</p>
+              <p style="color:var(--text-secondary); font-size:0.92rem;">Advanced software engineering, databases,
+                system design, and independent cybersecurity research.</p>
+            </div>
+            <div style="border-top:1px solid var(--border-color); padding-top:1.25rem;">
+              <span class="status-pill status-completed" style="margin-bottom:0.5rem;">Graduated • June 2023 – March
+                2026</span>
+              <h3 style="font-size:1.2rem; text-transform:none;">Bachelor of Computer Applications (BCA)</h3>
+              <p style="color:var(--accent-color); font-size:0.95rem; margin:0.25rem 0;">Sardar Vallabhbhai Global
+                University (SVGU), Ahmedabad</p>
+              <p style="color:var(--text-secondary); font-size:0.92rem;">CGPA: <strong>7.35 / 10.0</strong> • Final-Year
+                Project: <strong>Medico Healthbot AI</strong></p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Featured Projects -->
-    <section class="section container">
-      <div class="section-title left fade-up">
-        <h2 class="title-lg">Selected <span class="text-accent">Works</span></h2>
-      </div>
-
-      <!-- Project 1 -->
-      <div class="project-card fade-up">
-        <img src="netflix.png" alt="Gunjan Elite Store">
-        <div class="project-overlay">
-          <div class="tech-badges" style="margin-bottom:1rem;">
-            <span class="badge">Next.js</span><span class="badge">React.js</span><span class="badge">Tailwind CSS</span>
-          </div>
-          <h3>Gunjan Elite Store</h3>
-          <p>A high-performance E-commerce platform featuring a shopping cart, advanced category filtering, and robust
-            wishlist management.</p>
-          <div style="display:flex; gap:1rem;">
-            <a href="#" class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size:0.8rem;">Live Demo</a>
-            <a href="#" class="btn btn-outline" style="padding: 0.5rem 1.5rem; font-size:0.8rem;"><i
-                class="fa-brands fa-github"></i> Source</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 2 -->
-      <div class="project-card fade-up">
-        <img src="library.png" alt="Medico AI">
-        <div class="project-overlay">
-          <div class="tech-badges" style="margin-bottom:1rem;">
-            <span class="badge">MERN</span><span class="badge">JWT Auth</span><span class="badge">AI Integration</span>
-          </div>
-          <h3>Medico AI</h3>
-          <p>An intelligent AI healthcare assistant utilizing secure APIs, session management, and robust user
-            authentication.</p>
-          <div style="display:flex; gap:1rem;">
-            <a href="#" class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size:0.8rem;">Live Demo</a>
-            <a href="#" class="btn btn-outline" style="padding: 0.5rem 1.5rem; font-size:0.8rem;"><i
-                class="fa-brands fa-github"></i> Source</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 3 -->
-      <div class="project-card fade-up">
-        <img src="djtoursandtravels.png" alt="Gunjan Academy">
-        <div class="project-overlay">
-          <div class="tech-badges" style="margin-bottom:1rem;">
-            <span class="badge">React</span><span class="badge">Node.js</span><span class="badge">Optimized</span>
-          </div>
-          <h3>Gunjan Academy</h3>
-          <p>A comprehensive educational platform featuring course management, code splitting, and highly reusable
-            components.</p>
-          <div style="display:flex; gap:1rem;">
-            <a href="#" class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size:0.8rem;">Live Demo</a>
-            <a href="#" class="btn btn-outline" style="padding: 0.5rem 1.5rem; font-size:0.8rem;"><i
-                class="fa-brands fa-github"></i> Source</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex-center fade-up" style="margin-top:2rem;">
-        <div class="magnetic-wrap"><a href="projects.html" class="btn btn-outline">View All Projects</a></div>
-      </div>
-    </section>
-
-    <!-- 8. Why Work With Me -->
-    <section class="section container fade-up">
-      <div class="section-title">
-        <h2 class="title-lg">The <span class="text-accent">Difference</span></h2>
-      </div>
-      <div class="features-grid stagger-container">
-        <div class="feature-card">
-          <h4>Clean Architecture</h4>
-          <p style="color:var(--text-secondary); font-size:0.9rem;">Writing code that scales elegantly without incurring
-            technical debt.</p>
-        </div>
-        <div class="feature-card">
-          <h4>Maintainable Code</h4>
-          <p style="color:var(--text-secondary); font-size:0.9rem;">Documented, modular, and easy for any team to adopt.
-          </p>
-        </div>
-        <div class="feature-card">
-          <h4>Performance Tuning</h4>
-          <p style="color:var(--text-secondary); font-size:0.9rem;">Obsessive optimization for lightning-fast load
-            times.</p>
-        </div>
-        <div class="feature-card">
-          <h4>Problem Solving</h4>
-          <p style="color:var(--text-secondary); font-size:0.9rem;">Approaching complex bugs with systematic, analytical
-            thinking.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9 & 10. Certifications & Education Preview -->
-    <section class="section container fade-up">
-      <div class="grid">
-        <div style="grid-column: span 6;">
-          <h2 class="title-md" style="margin-bottom: 2rem;">Education</h2>
-          <div class="glass-card" style="padding:2rem;">
-            <h3 style="color:var(--text-primary); font-size:1.2rem;">Bachelor of Computer Applications</h3>
-            <p style="color:var(--accent-color); margin-bottom:1rem;">Sardar Vallabhbhai Global University</p>
-            <p style="color:var(--text-secondary);">Expected Graduation 2026<br>CGPA: 7.35/9.0</p>
-          </div>
-        </div>
-        <div style="grid-column: span 6;">
-          <h2 class="title-md" style="margin-bottom: 2rem;">Top Certifications</h2>
-          <div class="glass-card" style="padding:2rem;">
-            <ul style="color:var(--text-secondary); line-height:2;">
-              <li><i class="fa-solid fa-check text-accent" style="margin-right:10px;"></i>Full Stack Web Development
-              </li>
-              <li><i class="fa-solid fa-check text-accent" style="margin-right:10px;"></i>React.js Development</li>
-              <li><i class="fa-solid fa-check text-accent" style="margin-right:10px;"></i>MERN Stack Architecture</li>
-            </ul>
-            <a href="certifications.html"
-              style="color:var(--text-primary); border-bottom:1px solid var(--accent-color); display:inline-block; margin-top:1rem;">View
-              All</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 11. Development Process -->
-    <section class="section container fade-up">
+    <!-- 6. GitHub Activity -->
+    <section id="github-activity" class="section container fade-up">
       <div class="section-title left">
-        <h2 class="title-lg">Engineering <span class="text-accent">Process</span></h2>
+        <h2 class="title-lg">GitHub <span class="text-accent">Activity</span></h2>
+        <p style="color:var(--text-secondary);">Cached public repositories from <a
+            href="https://github.com/gunjansinghpawar" target="_blank" rel="noopener noreferrer"
+            style="color:var(--accent-color); text-decoration:underline;">github.com/gunjansinghpawar</a> with static
+          fallback.</p>
       </div>
-      <div class="process-list stagger-container">
-        <div class="process-item">
-          <h3 style="color:var(--text-primary);">1. Research & Planning</h3>
-        </div>
-        <div class="process-item">
-          <h3 style="color:var(--text-primary);">2. System Design</h3>
-        </div>
-        <div class="process-item">
-          <h3 style="color:var(--text-primary);">3. Iterative Development</h3>
-        </div>
-        <div class="process-item">
-          <h3 style="color:var(--text-primary);">4. Rigorous Testing</h3>
-        </div>
-        <div class="process-item">
-          <h3 style="color:var(--text-primary);">5. Deployment & Maintenance</h3>
-        </div>
-      </div>
+      <div id="github-activity-mount"></div>
     </section>
 
-    <!-- 12. Blog Preview -->
-    <section class="section container fade-up">
-      <div class="flex-between" style="margin-bottom:3rem;">
-        <h2 class="title-lg">Latest <span class="text-accent">Insights</span></h2>
-        <a href="blog.html" class="btn btn-outline" style="padding:0.5rem 1.5rem;">Read Blog</a>
-      </div>
-      <div class="grid stagger-container">
-        <div style="grid-column: span 4;" class="glass-card" style="padding:2rem;">
-          <p style="color:var(--accent-color); font-size:0.8rem; margin-bottom:1rem;">REACT</p>
-          <h3 style="margin-bottom:1rem; font-size:1.2rem;">React Performance Optimization</h3>
-          <p style="color:var(--text-secondary); font-size:0.9rem;">Techniques to reduce re-renders and speed up UI.</p>
-        </div>
-        <div style="grid-column: span 4;" class="glass-card" style="padding:2rem;">
-          <p style="color:var(--accent-color); font-size:0.8rem; margin-bottom:1rem;">BACKEND</p>
-          <h3 style="margin-bottom:1rem; font-size:1.2rem;">JWT Authentication Explained</h3>
-          <p style="color:var(--text-secondary); font-size:0.9rem;">Securing your Node.js REST APIs properly.</p>
-        </div>
-        <div style="grid-column: span 4;" class="glass-card" style="padding:2rem;">
-          <p style="color:var(--accent-color); font-size:0.8rem; margin-bottom:1rem;">DATABASE</p>
-          <h3 style="margin-bottom:1rem; font-size:1.2rem;">MongoDB Schema Design</h3>
-          <p style="color:var(--text-secondary); font-size:0.9rem;">Building scalable NoSQL structures for production.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13. GitHub Activity -->
-    <section class="section container fade-up">
-      <div class="section-title left">
-        <h2 class="title-lg">Open Source <span class="text-accent">Activity</span></h2>
-        <p style="color:var(--text-secondary);">Continuous integration, continuous learning.</p>
-      </div>
-      <div class="github-graph">
-        <!-- 52 columns of 7 days. Generated via JS for visual effect -->
-        <script>
-          for (let i = 0; i < 52; i++) {
-            document.write('<div class="graph-col">');
-            for (let j = 0; j < 7; j++) {
-              let level = Math.floor(Math.random() * 5); // 0 to 4
-              document.write('<div class="graph-cell ' + (level > 0 ? 'level-' + level : '') + '"></div>');
-            }
-            document.write('</div>');
-          }
-        </script>
-      </div>
-    </section>
-
-    <!-- 14 & 16. Resume & Final CTA -->
+    <!-- 7. CTA -->
     <section class="section container fade-up">
       <div class="resume-cta">
-        <h2 class="title-lg" style="margin-bottom: 2rem;">Let's Build Something <span
-            class="text-accent">Amazing.</span></h2>
-        <p style="font-size:1.2rem; color:var(--text-secondary); max-width:600px; margin:0 auto 3rem;">
-          Interested in working together? Download my resume to explore my technical expertise in depth, or reach out
-          directly to start a conversation.
+        <h2 class="title-lg" style="margin-bottom: 1.25rem;">Build Resilient Systems. <span class="text-accent">Defend
+            Infrastructure.</span></h2>
+        <p style="font-size:1.08rem; color:var(--text-secondary); max-width:680px; margin:0 auto 2.25rem;">
+          Available for Full-Stack Developer, Backend Engineer, Application Security, and Junior SOC Analyst
+          opportunities.
         </p>
-        <div class="hero-buttons flex-center">
-          <div class="magnetic-wrap"><a href="contact.html" class="btn btn-primary">Hire Me</a></div>
-          <div class="magnetic-wrap"><a href="contact.html" class="btn btn-outline">Contact Me</a></div>
-          <div class="magnetic-wrap"><a href="resume.html" class="btn btn-outline" style="border:none;">View Resume <i
-                class="fa-solid fa-arrow-right" style="margin-left:8px;"></i></a></div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.9rem; justify-content:center;">
+          <a href="projects.html" class="btn btn-primary">Explore Projects</a>
+          <a href="resume.html" class="btn btn-outline">Preview &amp; Download Resume</a>
+          <a href="contact.html" class="btn btn-cyber">Contact Me</a>
         </div>
       </div>
     </section>
-
   </main>
 
   <footer class="footer container fade-up">
@@ -665,83 +670,157 @@
       <div class="footer-brand">
         <div class="nav-logo">Gunjan Singh Pawar</div>
         <p
-          style="color: var(--text-secondary); margin-top: 1rem; max-width: 300px; font-size: 0.95rem; line-height: 1.6;">
-          Building scalable, high-performance digital experiences with modern web technologies. Transforming complex
-          problems into elegant solutions.
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 320px; font-size: 0.94rem; line-height: 1.6;">
+          Full-Stack Developer | Cybersecurity &amp; SOC Analyst Track. Building secure systems and defending digital
+          infrastructure from Ahmedabad, India.
         </p>
       </div>
       <div class="footer-links-col">
-        <h4>Navigation</h4>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Me</a>
-        <a href="projects.html">Projects</a>
-        <a href="skills.html">Skills</a>
-        <a href="special.html">Journey</a>
-      </div>
-      <div class="footer-links-col">
-        <h4>Experience</h4>
-        <a href="experience.html">Work Experience</a>
-        <a href="education.html">Education</a>
-        <a href="certifications.html">Certifications</a>
-        <a href="resume.html">Resume</a>
-      </div>
-      <div class="footer-links-col">
-        <h4>Connect</h4>
-        <a href="contact.html">Contact</a>
+        <h4>Engineering</h4>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="system-architecture.html">System Architecture</a>
+        <a href="application-security.html">Application Security</a>
+        <a href="skills.html">Skills Matrix</a>
         <a href="services.html">Services</a>
-        <a href="blog.html">Blog</a>
       </div>
       <div class="footer-links-col">
-        <h4>Socials</h4>
-        <a href="https://github.com/gunjansinghpawar" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/gunjansinghpawar/" target="_blank">LinkedIn</a>
-        <a href="mailto:gunjansinghpawar@gmail.com">Email</a>
+        <h4>Cybersecurity</h4>
+        <a href="cybersecurity.html">Cybersecurity Overview</a>
+        <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+        <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+        <a href="security-labs.html">Investigation Labs</a>
+        <a href="security-projects.html">Security Projects</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Research &amp; Docs</h4>
+        <a href="threat-intelligence.html">Threat Intelligence</a>
+        <a href="digital-forensics.html">Digital Forensics</a>
+        <a href="malware-analysis.html">Malware Analysis</a>
+        <a href="osint.html">30 Days of OSINT</a>
+        <a href="security-research.html">Research Hub</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Profile &amp; Connect</h4>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="resume.html">Resume PDF</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
     <div class="footer-bottom"
       style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
-      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved.</p>
+      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved. Static client-side site with zero exposed credentials.</p>
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/mobile-nav.js"></script>
-  <script src="js/animations.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Delay hero animation to let page transition finish
-      setTimeout(() => {
-        gsap.fromTo('.hero-title span',
-          { y: 100, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power4.out' }
-        );
-      }, 1500);
-    });
-  </script>
-
-  <!-- Mobile Dock Navigation -->
-  <nav class="mobile-dock" id="mobileDock">
-    <a href="projects.html" class="dock-item" data-label="Work">
-      <i class="fa-solid fa-briefcase"></i>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
     </a>
-    <a href="skills.html" class="dock-item" data-label="Skills">
-      <i class="fa-solid fa-code"></i>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
     </a>
-    <a href="index.html" class="dock-explore" id="dockHome" aria-label="Home">
-      <i class="fa-solid fa-house"></i>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
     </a>
-    <a href="about.html" class="dock-item" data-label="About">
-      <i class="fa-solid fa-user"></i>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
     </a>
-    <a href="contact.html" class="dock-item" data-label="Contact">
-      <i class="fa-solid fa-envelope"></i>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
     </a>
   </nav>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="data/projects.js" defer></script>
+  <script src="data/articles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/github.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setTimeout(() => {
+          gsap.fromTo('.hero-title span', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, stagger: 0.09, ease: 'power4.out' });
+        }, 650);
+      }
 
+      // Animated professional titles
+      const roles = [
+        'Full-Stack Developer',
+        'Backend Developer',
+        'Cybersecurity Practitioner',
+        'SOC Analyst Track',
+        'Security Researcher',
+        'Defensive Security Enthusiast',
+        'Secure Application Developer'
+      ];
+      const rotEl = document.getElementById('role-rotator');
+      if (rotEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let idx = 0;
+        setInterval(() => {
+          idx = (idx + 1) % roles.length;
+          rotEl.style.opacity = '0';
+          setTimeout(() => {
+            rotEl.textContent = roles[idx];
+            rotEl.style.opacity = '1';
+          }, 220);
+        }, 2800);
+      }
+
+      const mount = document.getElementById('home-featured-projects');
+      if (mount && Array.isArray(window.PORTFOLIO_PROJECTS)) {
+        const engFeatured = window.PORTFOLIO_PROJECTS.filter((p) => p.featured && p.filterGroup !== 'cybersecurity').slice(0, 5);
+        const netshield = window.PORTFOLIO_PROJECTS.find((p) => p.id === 'netshield-x');
+        const featuredList = netshield ? [...engFeatured, netshield] : engFeatured;
+        mount.innerHTML = featuredList.map((p, idx) => {
+          const isWideSpotlight = idx === 0 || p.id === 'netshield-x';
+          const isCyber = p.filterGroup === 'cybersecurity';
+          const statusClass = p.status === 'In Progress' ? 'status-progress' : 'status-completed';
+          const badges = p.techStack.slice(0, isCyber ? 6 : 5).map((t) => `<span class="badge">${window.escapeHtml(t)}</span>`).join('');
+          const repoBtn = p.githubUrl
+            ? `<a href="${window.escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true" style="margin-right:6px;"></i>GitHub</a>`
+            : `<span class="status-pill status-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> ${window.escapeHtml(p.visibility)}</span>`;
+          const demoBtn = p.liveUrl
+            ? `<a href="${window.escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Live Demo</a>`
+            : '';
+
+          return `
+            <article class="eng-card ${isWideSpotlight ? 'featured-priority' : ''}" ${isCyber ? 'style="border-color: rgba(56, 189, 248, 0.35);"' : ''}>
+              <div class="eng-card-media">
+                <img src="${window.escapeHtml(p.thumbnail)}" alt="${window.escapeHtml(p.shortTitle)} preview" loading="lazy">
+                <div class="eng-card-badges-top">
+                  <span class="status-pill ${isCyber ? 'status-learning' : 'status-featured'}">${isCyber ? 'Featured Cybersecurity Lab' : idx === 0 ? 'Flagship Priority' : 'Featured'}</span>
+                  <span class="status-pill ${statusClass}">${window.escapeHtml(p.statusLabel || p.status)}</span>
+                </div>
+              </div>
+              <div class="eng-card-body">
+                <div class="eng-card-category" ${isCyber ? 'style="color:var(--cyber-cyan);"' : ''}>${window.escapeHtml(p.category)}</div>
+                <h3 class="eng-card-title">${window.escapeHtml(p.title)}</h3>
+                <p class="eng-card-desc">${window.escapeHtml(p.summary)}</p>
+                <div class="tech-badges">${badges}</div>
+                <div class="eng-card-actions">
+                  <a href="project-detail.html?id=${encodeURIComponent(p.id)}" class="btn ${isCyber ? 'btn-cyber' : 'btn-primary'} btn-sm">View Case Study</a>
+                  ${repoBtn}
+                  ${demoBtn}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    });
+  </script>
 </body>
 
 </html>

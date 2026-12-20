@@ -1,71 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
   <title>404 - Page Not Found | Gunjan Singh Pawar</title>
-  <link rel="icon" type="image/x-icon" href="LOGO.SVG.svg">
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
   <style>
     .not-found {
-      height: 100vh;
+      min-height: 85vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
+      padding: 6rem 5%;
     }
+
     .not-found h1 {
-      font-size: 10rem;
+      font-size: clamp(5rem, 16vw, 10rem);
       line-height: 1;
       color: var(--accent-color);
       margin-bottom: 1rem;
     }
   </style>
 </head>
+
 <body>
-  <div class="particles-bg"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
   <div class="custom-cursor"></div>
-  
-  <main class="not-found container">
-    <h1 class="title-xl fade-up">404</h1>
-    <h2 class="title-md fade-up" style="animation-delay: 0.1s; margin-bottom: 2rem;">Page Not Found</h2>
-    <p class="fade-up" style="color: var(--text-secondary); margin-bottom: 3rem; max-width: 500px; animation-delay: 0.2s;">
-      The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+
+  <main id="main-content" class="not-found container">
+    <span class="cyber-badge" style="margin-bottom:1.25rem;">HTTP 404 • Route Not Found</span>
+    <h1 class="title-xl">404</h1>
+    <h2 class="title-md" style="margin-bottom: 1.5rem;">Page Not Found</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 2.5rem; max-width: 520px;">
+      The page you requested could not be found. Return to the main portfolio, browse engineering case studies, or explore the cybersecurity &amp; SOC track.
     </p>
-    <div class="magnetic-wrap fade-up" style="animation-delay: 0.3s">
-      <a href="index.html" class="btn btn-primary">Return Home <i class="fa-solid fa-arrow-right" style="margin-left: 10px;"></i></a>
+    <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;">
+      <a href="index.html" class="btn btn-primary">Return Home <i class="fa-solid fa-arrow-right" aria-hidden="true" style="margin-left: 10px;"></i></a>
+      <a href="projects.html" class="btn btn-outline">Projects</a>
+      <a href="cybersecurity.html" class="btn btn-cyber">Cybersecurity</a>
     </div>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/mobile-nav.js"></script>
-
-<!-- Mobile Dock Navigation -->
-  <nav class="mobile-dock" id="mobileDock">
-    <a href="projects.html" class="dock-item" data-label="Work">
-      <i class="fa-solid fa-briefcase"></i>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
     </a>
-    <a href="skills.html" class="dock-item" data-label="Skills">
-      <i class="fa-solid fa-code"></i>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
     </a>
-    <a href="index.html" class="dock-explore" id="dockHome" aria-label="Home">
-      <i class="fa-solid fa-house"></i>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
     </a>
-    <a href="about.html" class="dock-item" data-label="About">
-      <i class="fa-solid fa-user"></i>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
     </a>
-    <a href="contact.html" class="dock-item" data-label="Contact">
-      <i class="fa-solid fa-envelope"></i>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
     </a>
   </nav>
 
-
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
 </body>
+
 </html>
-
-

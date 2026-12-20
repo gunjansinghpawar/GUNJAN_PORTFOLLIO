@@ -5,19 +5,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Learn more about Gunjan Singh Pawar, a passionate Full Stack Developer with deep expertise in React.js, Node.js, and scalable web architectures.">
+    content="About Gunjan Singh Pawar — Full-Stack Developer, Cybersecurity Practitioner & SOC Analyst Track based in Ahmedabad, India. Pursuing MCA (SSGIT/GTU), BCA (SVGU), aiming for a PhD in Cybersecurity.">
   <meta name="keywords"
-    content="Gunjan Singh Pawar About, Software Engineer Profile, MERN Stack Developer, Frontend Engineer, React.js Expert">
+    content="Gunjan Singh Pawar About, Full-Stack Developer Ahmedabad, Cybersecurity Portfolio India, MCA SSGIT, BCA SVGU, PhD Cybersecurity">
   <meta name="author" content="Gunjan Singh Pawar">
+  <link rel="canonical" href="https://gunjansinghpawar.vercel.com/about.html">
   <meta property="og:title" content="About | Gunjan Singh Pawar">
-  <meta property="og:description" content="Discover the journey and engineering philosophy of Gunjan Singh Pawar.">
+  <meta property="og:description"
+    content="Building Secure Systems. Engineering Scalable Solutions. Defending Digital Infrastructure.">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://gunjansinghpawar.vercel.com/about.html">
+  <meta property="og:image" content="https://gunjansinghpawar.vercel.com/myphoto.png">
   <title>About | Gunjan Singh Pawar</title>
-  <link rel="icon" type="image/x-icon" href="LOGO.SVG.svg">
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
   <style>
     .about-section {
       padding-top: 150px;
@@ -27,121 +31,223 @@
       position: relative;
       border-radius: 20px;
       overflow: hidden;
+      border: 1px solid var(--border-color);
     }
 
     .about-image img {
       width: 100%;
       height: auto;
-      transform: scale(1.1);
-      transition: transform 0.5s ease;
-    }
-
-    .about-image:hover img {
-      transform: scale(1.05);
     }
 
     .about-stats {
       display: flex;
-      gap: 3rem;
-      margin-top: 3rem;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-color);
     }
 
     .stat-item h3 {
-      font-size: 3rem;
+      font-size: 1.85rem;
       color: var(--accent-color);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.25rem;
     }
 
     .stat-item p {
       color: var(--text-secondary);
       text-transform: uppercase;
       letter-spacing: 1px;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
     }
   </style>
 </head>
 
 <body>
-  <div class="particles-bg"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
   <div class="custom-cursor"></div>
   <div class="page-transition">
     <div class="loader-text"><span>A</span><span>B</span><span>O</span><span>U</span><span>T</span></div>
   </div>
 
-  <nav class="navbar flex-between">
+  <nav class="navbar flex-between" aria-label="Primary Navigation">
     <a href="index.html" class="nav-logo">Gunjan Singh Pawar</a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="about.html" class="active">About</a>
+      <a href="about.html">About</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Engineering <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="services.html#fullstack"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-Stack
+            Development</a>
+          <a href="services.html#backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Engineering</a>
+          <a href="system-architecture.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System
+            Architecture</a>
+          <a href="application-security.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Application
+            Security</a>
+          <a href="skills.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technical Skills</a>
+          <a href="projects.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Engineering Projects</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Cybersecurity <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="cybersecurity.html" class="cyber-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Cybersecurity Overview</a>
+          <a href="soc-analyst.html" class="cyber-link"><i class="fa-solid fa-terminal" aria-hidden="true"></i> SOC Analyst
+            Portfolio</a>
+          <a href="security-projects.html" class="cyber-link"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Security Projects</a>
+          <a href="threat-intelligence.html" class="cyber-link"><i class="fa-solid fa-crosshairs"
+              aria-hidden="true"></i> Threat Intelligence</a>
+          <a href="digital-forensics.html" class="cyber-link"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
+            Digital Forensics</a>
+          <a href="malware-analysis.html" class="cyber-link"><i class="fa-solid fa-bug" aria-hidden="true"></i> Malware
+            Analysis</a>
+          <a href="osint.html" class="cyber-link"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> OSINT
+            Investigations</a>
+          <a href="security-research.html" class="cyber-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            Security Research</a>
+          <a href="security-labs.html" class="cyber-link"><i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Cybersecurity Labs</a>
+          <a href="soc-dashboard.html" class="cyber-link"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SOC
+            Dashboard Demo</a>
+          <a href="incident-reports.html" class="cyber-link"><i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            Incident Reports</a>
+        </div>
+      </div>
       <a href="projects.html">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="special.html">Journey</a>
-      <a href="experience.html">Experience</a>
-      <a href="services.html">Services</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
-  </nav>
-
-  <div class="fs-menu">
-    <div class="fs-menu-links">
-      <a href="index.html">Home</a>
-      <a href="about.html" class="active">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="special.html">Journey</a>
       <a href="experience.html">Experience</a>
       <a href="education.html">Education</a>
-      <a href="certifications.html">Certifications</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Technical Blog</a>
+          <a href="certifications.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</a>
+          <a href="security-roadmap.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Learning Roadmap</a>
+          <a href="technical-documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Technical
+            Documentation</a>
+          <a href="index.html#github-activity"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            Activity</a>
+          <a href="resume.html"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume</a>
+        </div>
+      </div>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="nav-icon-btn" data-open-search aria-label="Search site (Ctrl + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+  <div class="fs-menu" aria-label="Mobile Fullscreen Menu">
+    <div class="fs-menu-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <span class="fs-menu-group-label">Engineering</span>
+      <a href="projects.html">Engineering Projects</a>
+      <a href="system-architecture.html">System Architecture</a>
+      <a href="application-security.html">Application Security</a>
+      <a href="skills.html">Technical Skills</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
       <a href="services.html">Services</a>
-      <a href="blog.html">Blog</a>
+      <span class="fs-menu-group-label">Cybersecurity &amp; SOC</span>
+      <a href="cybersecurity.html">Cybersecurity Overview</a>
+      <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+      <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+      <a href="security-labs.html">Cybersecurity Labs</a>
+      <a href="security-projects.html">Security Projects</a>
+      <a href="threat-intelligence.html">Threat Intelligence</a>
+      <a href="digital-forensics.html">Digital Forensics</a>
+      <a href="malware-analysis.html">Malware Analysis</a>
+      <a href="osint.html">OSINT Investigations</a>
+      <a href="security-research.html">Security Research</a>
+      <a href="incident-reports.html">Incident Reports</a>
+      <span class="fs-menu-group-label">Resources &amp; Connect</span>
+      <a href="blog.html">Technical Blog</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="security-roadmap.html">Learning Roadmap</a>
+      <a href="technical-documentation.html">Technical Docs</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </div>
   </div>
 
-  <main>
+  <main id="main-content">
     <section class="section container about-section">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>About</span>
+      </nav>
       <div class="grid">
         <div style="grid-column: span 5;" class="fade-up">
           <div class="about-image">
-            <img src="IMG-20240306-WA0087.jpg" alt="Gunjan Singh Pawar" class="parallax-img">
+            <img src="myphoto.png" alt="Gunjan Singh Pawar portrait">
+          </div>
+          <div class="glass-card" style="padding: 1.75rem; margin-top: 1.5rem;">
+            <span class="cyber-badge" style="margin-bottom:0.85rem;">Long-Term Academic Goal</span>
+            <p style="color:var(--text-secondary); font-size:0.95rem; line-height:1.7;">
+              Working toward a <strong>PhD in Cybersecurity</strong>—uniting practical full-stack systems engineering
+              with defensive security research, threat detection, and digital forensics.
+            </p>
           </div>
         </div>
         <div style="grid-column: 7 / span 6;" class="fade-up">
-          <h1 class="title-lg" style="margin-bottom: 2rem;">Driven by <span class="text-accent">Curiosity</span><br>and
-            Code.</h1>
-          <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.8;">
-            "I am a passionate Full Stack Developer specializing in React and Node.js, driven by an insatiable curiosity
-            for how complex systems operate under the hood. My mission is to engineer dynamic, user-friendly, and highly
-            scalable web applications that solve real-world problems efficiently."
+          <span class="status-pill status-featured" style="margin-bottom: 1rem;">Ahmedabad, Gujarat, India</span>
+          <h1 class="title-lg" style="margin-bottom: 1.4rem;">Full-Stack Developer | <span
+              class="text-accent">Cybersecurity &amp; SOC Analyst</span></h1>
+          <p style="font-size: 1.08rem; color: var(--text-secondary); margin-bottom: 1.2rem; line-height: 1.8;">
+            I am a Full-Stack Developer with practical experience in building scalable web applications, enterprise
+            platforms, REST APIs, and database-driven systems. Alongside software engineering, I am developing
+            specialized expertise in cybersecurity, security operations, threat detection, digital forensics, and
+            incident response. My objective is to bridge the gap between application development and defensive security
+            by building reliable, secure, and resilient digital systems.
           </p>
-          <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.8;">
-            My journey into software engineering began with simple HTML layouts, but quickly evolved into a deep
-            fascination with robust backend architectures and state-driven frontend frameworks. Currently pursuing my
-            Bachelor of Computer Applications at SVGU, I balance rigorous academic theory with hands-on, professional
-            development.
+          <p style="font-size: 1.08rem; color: var(--text-secondary); margin-bottom: 1.2rem; line-height: 1.8;">
+            My engineering work covers multi-tenant SaaS platforms (CommerceX), recruitment CRM workflows (Trusted HR
+            Consultancy), ERP dashboards (Brainstax), event platforms (Eventlo on PostgreSQL &amp; Prisma), and AI
+            health information assistants (Medico AI).
           </p>
-          <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
-            I believe in the power of clean code, agile methodologies, and pixel-perfect design. Whether I am
-            architecting secure REST APIs, optimizing MongoDB queries for performance, or crafting immersive interfaces
-            with GSAP and Tailwind, my goal remains the same: <strong>delivering absolute excellence without
-              compromising on speed or security.</strong>
+          <p style="font-size: 1.08rem; color: var(--text-secondary); margin-bottom: 1.75rem; line-height: 1.8;">
+            After graduating with a BCA from Sardar Vallabhbhai Global University (SVGU, CGPA 7.35/10.0), I am currently
+            pursuing my MCA at Shree Swaminarayan Gadi Institute of Technology (SSGIT, GTU). Independent cybersecurity
+            study and lab simulations are kept distinct from my paid full-stack software roles.
           </p>
 
           <div class="about-stats">
             <div class="stat-item">
-              <h3>10+</h3>
-              <p>Projects Completed</p>
+              <h3>MCA</h3>
+              <p>SSGIT (GTU) — Pursuing</p>
             </div>
             <div class="stat-item">
-              <h3>2+</h3>
-              <p>Years Learning</p>
+              <h3>7.35</h3>
+              <p>BCA CGPA / 10.0 (SVGU)</p>
+            </div>
+            <div class="stat-item">
+              <h3>PhD</h3>
+              <p>Cybersecurity Goal</p>
             </div>
           </div>
 
-          <div class="magnetic-wrap" style="margin-top: 3rem;">
-            <a href="GunjanSinghDwijendraSinghPawarResume.pdf" class="btn btn-primary" download>Download CV</a>
+          <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top: 2.25rem;">
+            <a href="projects.html" class="btn btn-primary btn-sm">Explore My Projects</a>
+            <a href="cybersecurity.html" class="btn btn-cyber btn-sm">Explore Cybersecurity</a>
+            <a href="GunjanSinghDwijendraSinghPawarResume.pdf" class="btn btn-outline btn-sm" download>Download
+              Resume</a>
           </div>
         </div>
       </div>
@@ -153,72 +259,80 @@
       <div class="footer-brand">
         <div class="nav-logo">Gunjan Singh Pawar</div>
         <p
-          style="color: var(--text-secondary); margin-top: 1rem; max-width: 300px; font-size: 0.95rem; line-height: 1.6;">
-          Building scalable, high-performance digital experiences with modern web technologies. Transforming complex
-          problems into elegant solutions.
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 320px; font-size: 0.94rem; line-height: 1.6;">
+          Full-Stack Developer | Cybersecurity &amp; SOC Analyst Track. Building secure systems and defending digital
+          infrastructure from Ahmedabad, India.
         </p>
       </div>
       <div class="footer-links-col">
-        <h4>Navigation</h4>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Me</a>
-        <a href="projects.html">Projects</a>
-        <a href="skills.html">Skills</a>
-        <a href="special.html">Journey</a>
-      </div>
-      <div class="footer-links-col">
-        <h4>Experience</h4>
-        <a href="experience.html">Work Experience</a>
-        <a href="education.html">Education</a>
-        <a href="certifications.html">Certifications</a>
-        <a href="resume.html">Resume</a>
-      </div>
-      <div class="footer-links-col">
-        <h4>Connect</h4>
-        <a href="contact.html">Contact</a>
+        <h4>Engineering</h4>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="system-architecture.html">System Architecture</a>
+        <a href="application-security.html">Application Security</a>
+        <a href="skills.html">Skills Matrix</a>
         <a href="services.html">Services</a>
-        <a href="blog.html">Blog</a>
       </div>
       <div class="footer-links-col">
-        <h4>Socials</h4>
-        <a href="https://github.com/gunjansinghpawar" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/gunjansinghpawar/" target="_blank">LinkedIn</a>
-        <a href="mailto:gunjansinghpawar@gmail.com">Email</a>
+        <h4>Cybersecurity</h4>
+        <a href="cybersecurity.html">Cybersecurity Overview</a>
+        <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+        <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+        <a href="security-labs.html">Investigation Labs</a>
+        <a href="security-projects.html">Security Projects</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Research &amp; Docs</h4>
+        <a href="threat-intelligence.html">Threat Intelligence</a>
+        <a href="digital-forensics.html">Digital Forensics</a>
+        <a href="malware-analysis.html">Malware Analysis</a>
+        <a href="osint.html">30 Days of OSINT</a>
+        <a href="security-research.html">Research Hub</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Profile &amp; Connect</h4>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="resume.html">Resume PDF</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
     <div class="footer-bottom"
       style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
-      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved.</p>
+      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved. Static client-side site with zero exposed credentials.</p>
     </div>
   </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/mobile-nav.js"></script>
-  <script src="js/animations.js"></script>
-
-  <!-- Mobile Dock Navigation -->
-  <nav class="mobile-dock" id="mobileDock">
-    <a href="projects.html" class="dock-item" data-label="Work">
-      <i class="fa-solid fa-briefcase"></i>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
     </a>
-    <a href="skills.html" class="dock-item" data-label="Skills">
-      <i class="fa-solid fa-code"></i>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
     </a>
-    <a href="index.html" class="dock-explore" id="dockHome" aria-label="Home">
-      <i class="fa-solid fa-house"></i>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
     </a>
-    <a href="about.html" class="dock-item" data-label="About">
-      <i class="fa-solid fa-user"></i>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
     </a>
-    <a href="contact.html" class="dock-item" data-label="Contact">
-      <i class="fa-solid fa-envelope"></i>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
     </a>
   </nav>
 
-
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="data/articles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
 </body>
 
 </html>

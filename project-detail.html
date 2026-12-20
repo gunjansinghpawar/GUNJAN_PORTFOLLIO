@@ -4,170 +4,748 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Detailed overview of full-stack projects built by Gunjan Singh Pawar.">
-  <meta name="keywords" content="Gunjan Singh Pawar Portfolio, Project Case Study, Full Stack Web App">
+  <meta name="description"
+    content="Advanced engineering and security case study by Gunjan Singh Pawar covering system architecture, database design, authentication workflow, testing evidence, and security controls.">
+  <meta name="keywords"
+    content="Gunjan Singh Pawar Case Study, Software Architecture, Security Engineering, NETSHIELD X, Python Cybersecurity Project, Network Security Portfolio, WireGuard Project, VPN Engineering, CommerceX, Trusted HR, Brainstax, Medico AI, Eventlo">
   <meta name="author" content="Gunjan Singh Pawar">
-  <meta property="og:title" content="Project Details | Gunjan Singh Pawar">
-  <meta property="og:description" content="In-depth look at the architecture and features of my latest web application.">
+  <link rel="canonical" href="https://gunjansinghpawar.vercel.com/project-detail.html">
+  <meta property="og:title" content="Project Case Study | Gunjan Singh Pawar">
+  <meta property="og:description" content="Detailed software engineering and security case study.">
   <meta property="og:type" content="article">
-  <title>Project Details | Gunjan Pawar</title>
-  <link rel="icon" type="image/x-icon" href="LOGO.SVG.svg">
+  <meta property="og:url" content="https://gunjansinghpawar.vercel.com/project-detail.html">
+  <title>Project Case Study | Gunjan Singh Pawar</title>
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
   <style>
     .project-hero {
-      padding-top: 150px;
-      padding-bottom: 50px;
+      padding-top: 145px;
+      padding-bottom: 30px;
     }
 
     .project-header-img {
       width: 100%;
-      height: 60vh;
+      max-height: 520px;
       object-fit: cover;
+      object-position: top center;
       border-radius: 20px;
-      margin-top: 2rem;
+      margin-top: 1rem;
+      border: 1px solid var(--border-color);
     }
 
     .project-meta {
-      display: flex;
-      gap: 3rem;
-      margin: 3rem 0;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      border-radius: 18px;
+      background: rgba(17, 17, 20, 0.75);
+      border: 1px solid var(--border-color);
     }
 
     .meta-item h4 {
-      font-size: 0.85rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.35rem;
+      letter-spacing: 1px;
     }
 
     .meta-item p {
-      font-size: 1.1rem;
+      font-size: 0.98rem;
       font-weight: 500;
-    }
-
-    .project-content p {
-      font-size: 1.2rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.5rem;
-      max-width: 800px;
+      color: var(--text-primary);
     }
   </style>
 </head>
 
 <body>
-  <div class="particles-bg"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
   <div class="custom-cursor"></div>
   <div class="page-transition">
-    <div class="loader-text">
-      <span>P</span><span>R</span><span>O</span><span>J</span><span>E</span><span>C</span><span>T</span>
-    </div>
+    <div class="loader-text"><span>C</span><span>A</span><span>S</span><span>E</span> &nbsp;
+      <span>S</span><span>T</span><span>U</span><span>D</span><span>Y</span></div>
   </div>
 
-  <nav class="navbar flex-between">
+  <nav class="navbar flex-between" aria-label="Primary Navigation">
     <a href="index.html" class="nav-logo">Gunjan Singh Pawar</a>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="projects.html" class="active">Projects</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Engineering <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="services.html#fullstack"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-Stack
+            Development</a>
+          <a href="services.html#backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Engineering</a>
+          <a href="system-architecture.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System
+            Architecture</a>
+          <a href="application-security.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Application
+            Security</a>
+          <a href="skills.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technical Skills</a>
+          <a href="projects.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Engineering Projects</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Cybersecurity <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="cybersecurity.html" class="cyber-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Cybersecurity Overview</a>
+          <a href="soc-analyst.html" class="cyber-link"><i class="fa-solid fa-terminal" aria-hidden="true"></i> SOC Analyst
+            Portfolio</a>
+          <a href="security-projects.html" class="cyber-link"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Security Projects</a>
+          <a href="threat-intelligence.html" class="cyber-link"><i class="fa-solid fa-crosshairs"
+              aria-hidden="true"></i> Threat Intelligence</a>
+          <a href="digital-forensics.html" class="cyber-link"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
+            Digital Forensics</a>
+          <a href="malware-analysis.html" class="cyber-link"><i class="fa-solid fa-bug" aria-hidden="true"></i> Malware
+            Analysis</a>
+          <a href="osint.html" class="cyber-link"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> OSINT
+            Investigations</a>
+          <a href="security-research.html" class="cyber-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            Security Research</a>
+          <a href="security-labs.html" class="cyber-link"><i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Cybersecurity Labs</a>
+          <a href="soc-dashboard.html" class="cyber-link"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SOC
+            Dashboard Demo</a>
+          <a href="incident-reports.html" class="cyber-link"><i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            Incident Reports</a>
+        </div>
+      </div>
+      <a href="projects.html">Projects</a>
       <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Technical Blog</a>
+          <a href="certifications.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</a>
+          <a href="security-roadmap.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Learning Roadmap</a>
+          <a href="technical-documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Technical
+            Documentation</a>
+          <a href="index.html#github-activity"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            Activity</a>
+          <a href="resume.html"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume</a>
+        </div>
+      </div>
       <a href="contact.html">Contact</a>
     </div>
-    <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+    <div class="nav-actions">
+      <button type="button" class="nav-icon-btn" data-open-search aria-label="Search site (Ctrl + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
   </nav>
-
-  <div class="fs-menu">
+  <div class="fs-menu" aria-label="Mobile Fullscreen Menu">
     <div class="fs-menu-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="projects.html" class="active">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="special.html">Journey</a>
+      <span class="fs-menu-group-label">Engineering</span>
+      <a href="projects.html">Engineering Projects</a>
+      <a href="system-architecture.html">System Architecture</a>
+      <a href="application-security.html">Application Security</a>
+      <a href="skills.html">Technical Skills</a>
       <a href="experience.html">Experience</a>
       <a href="education.html">Education</a>
-      <a href="certifications.html">Certifications</a>
       <a href="services.html">Services</a>
-      <a href="blog.html">Blog</a>
+      <span class="fs-menu-group-label">Cybersecurity &amp; SOC</span>
+      <a href="cybersecurity.html">Cybersecurity Overview</a>
+      <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+      <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+      <a href="security-labs.html">Cybersecurity Labs</a>
+      <a href="security-projects.html">Security Projects</a>
+      <a href="threat-intelligence.html">Threat Intelligence</a>
+      <a href="digital-forensics.html">Digital Forensics</a>
+      <a href="malware-analysis.html">Malware Analysis</a>
+      <a href="osint.html">OSINT Investigations</a>
+      <a href="security-research.html">Security Research</a>
+      <a href="incident-reports.html">Incident Reports</a>
+      <span class="fs-menu-group-label">Resources &amp; Connect</span>
+      <a href="blog.html">Technical Blog</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="security-roadmap.html">Learning Roadmap</a>
+      <a href="technical-documentation.html">Technical Docs</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </div>
   </div>
 
-  <main>
-    <section class="project-hero container fade-up">
-      <h1 class="title-lg" id="project-title">Project Overview</h1>
-      <img src="netflix.png" alt="Project Banner" class="project-header-img" id="project-img">
-
-      <div class="project-meta">
-        <div class="meta-item">
-          <h4>Role</h4>
-          <p>Full Stack Developer</p>
-        </div>
-        <div class="meta-item">
-          <h4>Tech Stack</h4>
-          <p>React, Node.js</p>
-        </div>
-        <div class="meta-item">
-          <h4>Year</h4>
-          <p>2025</p>
-        </div>
+  <main id="main-content">
+    <article class="project-hero container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="projects.html">Projects</a> <span aria-hidden="true">/</span>
+        <span id="crumb-title">Case Study</span>
+      </nav>
+      <div id="case-study-mount">
+        <h1 class="title-lg">Project Technical Case Study</h1>
+        <p style="color:var(--text-secondary); margin-top:0.75rem;">Loading case study details...</p>
       </div>
+    </article>
 
-      <div class="project-content">
-        <h3 class="title-md" style="margin-bottom: 1.5rem;">Overview</h3>
-        <p id="project-desc">
-          An immersive digital experience pushing the boundaries of web performance.
-        </p>
-        <div class="magnetic-wrap" style="margin-top: 2rem;">
-          <a href="#" class="btn btn-primary" id="repo-btn">View Repository</a>
-        </div>
+    <section class="section container" style="padding-top: 1.5rem;">
+      <div class="flex-between" style="margin-bottom:1.75rem; flex-wrap:wrap; gap:1rem;">
+        <h2 class="title-md">Related <span class="text-accent">Projects</span></h2>
+        <a href="projects.html" class="btn btn-outline btn-sm">All Projects</a>
       </div>
+      <div id="related-projects-mount" class="projects-showcase-grid"></div>
     </section>
   </main>
 
   <footer class="footer container fade-up">
-    <div class="footer-content">
-      <div class="nav-logo">Gunjan Singh Pawar</div>
-      <div class="footer-links">
-        <a href="https://github.com/gunjansinghpawar" class="magnetic-wrap" target="_blank">Github</a>
-        <a href="https://www.linkedin.com/in/gunjansinghpawar/" class="magnetic-wrap" target="_blank">LinkedIn</a>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Gunjan Singh Pawar</div>
+        <p
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 320px; font-size: 0.94rem; line-height: 1.6;">
+          Full-Stack Developer | Cybersecurity &amp; SOC Analyst Track. Building secure systems and defending digital
+          infrastructure from Ahmedabad, India.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Engineering</h4>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="system-architecture.html">System Architecture</a>
+        <a href="application-security.html">Application Security</a>
+        <a href="skills.html">Skills Matrix</a>
+        <a href="services.html">Services</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Cybersecurity</h4>
+        <a href="cybersecurity.html">Cybersecurity Overview</a>
+        <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+        <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+        <a href="security-labs.html">Investigation Labs</a>
+        <a href="security-projects.html">Security Projects</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Research &amp; Docs</h4>
+        <a href="threat-intelligence.html">Threat Intelligence</a>
+        <a href="digital-forensics.html">Digital Forensics</a>
+        <a href="malware-analysis.html">Malware Analysis</a>
+        <a href="osint.html">30 Days of OSINT</a>
+        <a href="security-research.html">Research Hub</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Profile &amp; Connect</h4>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="resume.html">Resume PDF</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved.</p>
+    <div class="footer-bottom"
+      style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved. Static client-side site with zero exposed credentials.</p>
     </div>
   </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/mobile-nav.js"></script>
-  <script src="js/animations.js"></script>
-
-<!-- Mobile Dock Navigation -->
-  <nav class="mobile-dock" id="mobileDock">
-    <a href="projects.html" class="dock-item" data-label="Work">
-      <i class="fa-solid fa-briefcase"></i>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
     </a>
-    <a href="skills.html" class="dock-item" data-label="Skills">
-      <i class="fa-solid fa-code"></i>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
     </a>
-    <a href="index.html" class="dock-explore" id="dockHome" aria-label="Home">
-      <i class="fa-solid fa-house"></i>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
     </a>
-    <a href="about.html" class="dock-item" data-label="About">
-      <i class="fa-solid fa-user"></i>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
     </a>
-    <a href="contact.html" class="dock-item" data-label="Contact">
-      <i class="fa-solid fa-envelope"></i>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
     </a>
   </nav>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="data/projects.js" defer></script>
+  <script src="data/articles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+      if (!projects.length) return;
 
+      const params = new URLSearchParams(window.location.search);
+      const requestedId = (params.get('id') || 'commercex').toLowerCase();
+      let currentIndex = projects.findIndex(
+        (p) => p.id.toLowerCase() === requestedId || (p.legacyIds && p.legacyIds.includes(requestedId))
+      );
+      if (currentIndex === -1) currentIndex = 0;
+
+      const project = projects[currentIndex];
+      const prevProject = projects[(currentIndex - 1 + projects.length) % projects.length];
+      const nextProject = projects[(currentIndex + 1) % projects.length];
+
+      // Dynamic SEO & Schema.org SoftwareSourceCode metadata
+      if (project.id === 'netshield-x') {
+        document.title = 'NETSHIELD X | Python VPN & Network Security Project — Gunjan Singh Pawar';
+        const descEl = document.querySelector('meta[name="description"]');
+        if (descEl) descEl.setAttribute('content', 'Explore NETSHIELD X, a Python and PySide6 cybersecurity project featuring WireGuard engineering, VPN management, proxy routing, traffic monitoring, and network privacy diagnostics.');
+        const kwEl = document.querySelector('meta[name="keywords"]');
+        if (kwEl) kwEl.setAttribute('content', 'NETSHIELD X, Python Cybersecurity Project, Network Security Portfolio, WireGuard Project, VPN Engineering, Python Desktop Application, Network Privacy Diagnostics, Cybersecurity Engineering, Gunjan Singh Pawar');
+        const canonEl = document.querySelector('link[rel="canonical"]');
+        if (canonEl) canonEl.setAttribute('href', 'https://gunjansinghpawar.vercel.com/project-detail.html?id=netshield-x');
+        const ld = document.createElement('script');
+        ld.type = 'application/ld+json';
+        ld.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareSourceCode',
+          name: 'NETSHIELD X',
+          description: project.summary,
+          programmingLanguage: 'Python',
+          runtimePlatform: 'Python 3.12+ / PySide6 Qt6 Desktop',
+          author: { '@type': 'Person', name: 'Gunjan Singh Pawar' },
+          dateCreated: '2026',
+          codeSampleType: 'Private Repository (gunjansinghpawar/Netsheild-X — access restricted)'
+        });
+        document.head.appendChild(ld);
+      } else {
+        document.title = `${project.shortTitle} Case Study | Gunjan Singh Pawar`;
+      }
+      const crumb = document.getElementById('crumb-title');
+      if (crumb) crumb.textContent = project.shortTitle;
+
+      const statusClass = project.status === 'In Progress' ? 'status-progress' : project.status === 'Archived' ? 'status-archived' : 'status-completed';
+      const statusDisplay = project.statusLabel || project.status;
+      const renderList = (arr) => (arr || []).map((item) => `<li>${window.escapeHtml(item)}</li>`).join('');
+      const stackHtml = (project.techStack || []).map((t) => `<span class="badge">${window.escapeHtml(t)}</span>`).join('');
+
+      const groupedStackHtml = Array.isArray(project.groupedTechStack) && project.groupedTechStack.length
+        ? `<div class="case-grid" style="margin-top:1.15rem;">${project.groupedTechStack.map((grp) => `
+            <div class="glass-card" style="grid-column: span 6; padding:1.15rem;">
+              <h4 style="color:var(--cyber-cyan); font-size:0.88rem; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:0.6rem;">${window.escapeHtml(grp.group)}</h4>
+              <div class="tech-badges">${grp.items.map((it) => `<span class="badge">${window.escapeHtml(it)}</span>`).join('')}</div>
+            </div>
+          `).join('')}</div>`
+        : '';
+
+      const featureCardsHtml = Array.isArray(project.technicalFeatureCards) && project.technicalFeatureCards.length
+        ? `<section id="sec-features" class="case-section">
+            <h2><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Verified Core Engineering Modules</h2>
+            <div class="case-grid" style="margin-top:1rem;">${project.technicalFeatureCards.map((fc) => `
+              <article class="glass-card" style="grid-column: span 6; padding:1.35rem; display:flex; flex-direction:column; gap:0.65rem;">
+                <h3 style="color:var(--cyber-cyan); font-size:1.08rem; text-transform:none;">${window.escapeHtml(fc.title)}</h3>
+                <div style="font-family:monospace; font-size:0.78rem; color:var(--accent-color);">${window.escapeHtml(fc.modules)}</div>
+                <ul class="case-list">${renderList(fc.highlights)}</ul>
+              </article>
+            `).join('')}</div>
+          </section>`
+        : '';
+
+      const archDiagramHtml = Array.isArray(project.architectureNodes) && project.architectureNodes.length
+        ? `<div class="arch-diagram">${project.architectureNodes.map((n) => `
+            <div class="arch-node">
+              <div class="arch-node-label">${window.escapeHtml(n.label)}</div>
+              <div class="arch-node-title">${window.escapeHtml(n.title)}</div>
+              <div class="arch-node-desc">${window.escapeHtml(n.desc)}</div>
+            </div>
+          `).join('')}</div>`
+        : '';
+
+      const archFlowsHtml = Array.isArray(project.architectureFlows) && project.architectureFlows.length
+        ? `<div class="case-grid" style="margin-top:1.35rem;">${project.architectureFlows.map((fl) => `
+            <div class="glass-card" style="grid-column: span 6; padding:1.25rem;">
+              <h3 style="color:var(--cyber-cyan); font-size:0.95rem; text-transform:none; margin-bottom:0.75rem;">${window.escapeHtml(fl.title)}</h3>
+              <ol style="display:flex; flex-direction:column; gap:0.45rem; padding-left:1.15rem; margin:0; color:var(--text-secondary); font-size:0.88rem; line-height:1.5;">
+                ${fl.steps.map((s) => `<li>${window.escapeHtml(s)}</li>`).join('')}
+              </ol>
+            </div>
+          `).join('')}</div>`
+        : '';
+
+      const cryptoGuiHtml = (project.cryptographyOverview || project.desktopGuiArchitecture)
+        ? `<div class="case-grid" style="margin-top:1.15rem;">
+            ${project.cryptographyOverview ? `<div style="grid-column: span 6;"><h3 style="color:var(--cyber-cyan); font-size:1rem; margin-bottom:0.45rem;">Cryptography Implementation Overview</h3><p style="color:var(--text-secondary); line-height:1.7;">${window.escapeHtml(project.cryptographyOverview)}</p></div>` : ''}
+            ${project.desktopGuiArchitecture ? `<div style="grid-column: span 6;"><h3 style="color:var(--cyber-cyan); font-size:1rem; margin-bottom:0.45rem;">Desktop GUI &amp; Event Bus Architecture</h3><p style="color:var(--text-secondary); line-height:1.7;">${window.escapeHtml(project.desktopGuiArchitecture)}</p></div>` : ''}
+          </div>`
+        : '';
+
+      const codeExcerptHtml = project.safeCodeExcerpt
+        ? `<div class="code-wrap" style="margin-top:1.25rem;">
+            <div class="flex-between" style="margin-bottom:0.45rem; gap:0.5rem; flex-wrap:wrap;">
+              <span style="font-size:0.8rem; color:var(--cyber-cyan); font-family:monospace;">Verified Sanitized Implementation Excerpt (No Real Keys)</span>
+              <button type="button" class="copy-code-btn">Copy Excerpt</button>
+            </div>
+            <pre style="background:rgba(10,12,18,0.92); color:#cbd5e1; border:1px solid var(--border-color); border-radius:12px; padding:1rem; overflow-x:auto; font-size:0.82rem; line-height:1.55;"><code>${window.escapeHtml(project.safeCodeExcerpt)}</code></pre>
+          </div>`
+        : '';
+
+      const testBreakdownHtml = project.testEvidenceBreakdown
+        ? `<div class="glass-card" style="padding:1.25rem; margin:1rem 0;">
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; margin-bottom:0.85rem;">
+              <span class="status-pill status-completed">Command: ${window.escapeHtml(project.testEvidenceBreakdown.command)}</span>
+              <span class="status-pill status-featured">${project.testEvidenceBreakdown.passed} / ${project.testEvidenceBreakdown.collected} Passed (${window.escapeHtml(project.testEvidenceBreakdown.duration)})</span>
+            </div>
+            <div class="case-grid">
+              <div style="grid-column: span 6;">
+                <h4 style="color:var(--cyber-emerald); font-size:0.9rem; margin-bottom:0.4rem;">Tested Unit Modules</h4>
+                <ul class="case-list">${renderList(project.testEvidenceBreakdown.testedModules)}</ul>
+              </div>
+              <div style="grid-column: span 6;">
+                <h4 style="color:var(--cyber-amber); font-size:0.9rem; margin-bottom:0.4rem;">Integration &amp; OS Testing Gaps</h4>
+                <ul class="case-list">${renderList(project.testEvidenceBreakdown.gaps)}</ul>
+              </div>
+            </div>
+          </div>`
+        : '';
+
+      const interactiveDemosHtml = project.interactiveDemos
+        ? `<section id="sec-demos" class="case-section">
+            <div class="sim-banner" style="margin-bottom:1.15rem;">
+              <i class="fa-solid fa-flask" aria-hidden="true"></i>
+              <span><strong>Educational Simulation — Synthetic Data:</strong> Client-side conceptual explorers modeled from NETSHIELD X modules. No real VPN tunnels, private keys, or live traffic are routed from this webpage.</span>
+            </div>
+            <h2><i class="fa-solid fa-sliders" aria-hidden="true"></i> Interactive Cybersecurity Demonstrations</h2>
+            <div class="filter-bar" style="justify-content:flex-start; margin:1rem 0;" role="tablist" aria-label="NETSHIELD X Interactive Explorers">
+              <button type="button" class="filter-btn cyber active" data-ns-tab="wg">WireGuard Topology</button>
+              <button type="button" class="filter-btn cyber" data-ns-tab="lifecycle">VPN Lifecycle</button>
+              <button type="button" class="filter-btn cyber" data-ns-tab="privacy">Privacy Diagnostics</button>
+              <button type="button" class="filter-btn cyber" data-ns-tab="proxy">Proxy Routing</button>
+            </div>
+            <div id="ns-demo-stage" class="glass-card" style="padding:1.35rem;" aria-live="polite"></div>
+          </section>`
+        : '';
+
+      const secEng = project.securityEngineering || {};
+      const repoAction = project.githubUrl
+        ? `<a href="${window.escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="fa-brands fa-github" aria-hidden="true" style="margin-right:8px;"></i>GitHub Repository</a>`
+        : `<span class="status-pill status-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> ${window.escapeHtml(project.repoNote || project.visibility)}</span>`;
+      const secondaryRepoAction = project.secondaryGithubUrl
+        ? `<a href="${window.escapeHtml(project.secondaryGithubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true" style="margin-right:8px;"></i>Backend Repository</a>`
+        : '';
+      const demoAction = project.liveUrl
+        ? `<a href="${window.escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="margin-right:8px;"></i>Live Demo</a>`
+        : '';
+
+      document.getElementById('case-study-mount').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; margin-bottom:1rem;">
+          ${project.featured ? '<span class="status-pill status-featured">Featured Case Study</span>' : ''}
+          <span class="status-pill ${statusClass}">${window.escapeHtml(statusDisplay)}</span>
+          <span class="status-pill status-private">${window.escapeHtml(project.visibility)}</span>
+          <span class="status-pill status-progress">${window.escapeHtml(project.visualType || 'Visual')}</span>
+        </div>
+
+        <h1 class="title-lg">${window.escapeHtml(project.title)}</h1>
+        <p style="font-size:1.1rem; color:var(--text-secondary); margin-top:0.85rem; max-width:860px; line-height:1.7;">
+          <strong>Executive Summary:</strong> ${window.escapeHtml(project.executiveSummary || project.summary)}
+        </p>
+
+        <nav class="toc-bar" aria-label="Case Study Table of Contents" style="margin-top:1.5rem;">
+          <a href="#sec-overview">Overview &amp; Problem</a>
+          <a href="#sec-architecture">System Architecture</a>
+          ${project.technicalFeatureCards ? '<a href="#sec-features">Verified Modules</a>' : ''}
+          <a href="#sec-stack">Tech Stack &amp; API</a>
+          <a href="#sec-security">Security Engineering</a>
+          ${project.interactiveDemos ? '<a href="#sec-demos">Interactive Explorers</a>' : ''}
+          <a href="#sec-challenges">Challenges &amp; Decisions</a>
+          <a href="#sec-testing">Testing &amp; Limitations</a>
+          <a href="#sec-links">Links &amp; Navigation</a>
+        </nav>
+
+        <div style="position:relative;">
+          <span class="status-pill status-private" style="margin-bottom:0.5rem;">Visual Asset Type: ${window.escapeHtml(project.visualType || 'Project Visual')}</span>
+          <img src="${window.escapeHtml(project.thumbnail)}" alt="${window.escapeHtml(project.shortTitle)} ${window.escapeHtml(project.visualType || 'banner')}" class="project-header-img">
+        </div>
+
+        <div class="project-meta">
+          <div class="meta-item"><h4>Category</h4><p>${window.escapeHtml(project.category)}</p></div>
+          <div class="meta-item"><h4>Role</h4><p>${window.escapeHtml(project.role)}</p></div>
+          <div class="meta-item"><h4>Timeline</h4><p>${window.escapeHtml(project.year)}</p></div>
+          <div class="meta-item"><h4>Repository Visibility</h4><p>${window.escapeHtml(project.privateRepoDisplay || project.visibility)}</p></div>
+        </div>
+
+        <section id="sec-overview" class="case-section">
+          <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Project Overview &amp; Contribution</h2>
+          <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:1rem;">${window.escapeHtml(project.overview)}</p>
+          <p style="color:var(--text-primary); line-height:1.75;"><strong>My Contribution:</strong> ${window.escapeHtml(project.contribution || project.role)}</p>
+        </section>
+
+        <div class="case-grid">
+          <section class="case-section" style="grid-column: span 6;">
+            <h2><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Problem Statement</h2>
+            <p style="color:var(--text-secondary); line-height:1.8;">${window.escapeHtml(project.problem)}</p>
+          </section>
+          <section class="case-section" style="grid-column: span 6;">
+            <h2><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Project Objectives</h2>
+            <ul class="case-list">${renderList(project.goals)}</ul>
+          </section>
+        </div>
+
+        <section id="sec-architecture" class="case-section">
+          <h2><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System Architecture &amp; Diagrams</h2>
+          <p style="color:var(--text-secondary); line-height:1.8;">${window.escapeHtml(project.architecture)}</p>
+          ${archDiagramHtml}
+          ${archFlowsHtml}
+        </section>
+
+        ${featureCardsHtml}
+
+        <details class="case-details" open id="sec-stack">
+          <summary>Subsystems, Cryptography, Desktop GUI &amp; Data Persistence</summary>
+          <div class="case-details-body">
+            <div class="case-grid">
+              <div style="grid-column: span 6;">
+                <h3 style="color:var(--accent-color); font-size:1rem; margin-bottom:0.4rem;">UI / Client Subsystem</h3>
+                <p style="margin-bottom:1rem;">${window.escapeHtml(project.frontendArchitecture || 'Component-based frontend UI.')}</p>
+                <h3 style="color:var(--accent-color); font-size:1rem; margin-bottom:0.4rem;">Core Engine / Backend Layer</h3>
+                <p>${window.escapeHtml(project.backendArchitecture || 'Modular backend service layer.')}</p>
+              </div>
+              <div style="grid-column: span 6;">
+                <h3 style="color:var(--accent-color); font-size:1rem; margin-bottom:0.4rem;">Database &amp; Local Storage</h3>
+                <p style="margin-bottom:1rem;">${window.escapeHtml(project.dataArchitecture)}</p>
+                <h3 style="color:var(--accent-color); font-size:1rem; margin-bottom:0.4rem;">Internal / API Interfaces</h3>
+                <p>${window.escapeHtml(project.apiStructure || 'RESTful endpoint structure.')}</p>
+              </div>
+            </div>
+            ${cryptoGuiHtml}
+            <div style="margin-top:1.25rem;">
+              <h3 style="color:var(--accent-color); font-size:1rem; margin-bottom:0.65rem;">Verified Technology Stack</h3>
+              <div class="tech-badges">${stackHtml}</div>
+              ${groupedStackHtml}
+            </div>
+          </div>
+        </details>
+
+        <details class="case-details" open id="sec-security">
+          <summary>Security Engineering Decisions &amp; Key Handling</summary>
+          <div class="case-details-body">
+            <p style="margin-bottom:1.15rem;"><strong style="color:var(--text-primary);">Authentication &amp; Secret Hygiene:</strong> ${window.escapeHtml(project.authWorkflow || project.security)}</p>
+            <div class="case-grid">
+              <div style="grid-column: span 4;">
+                <h3 style="color:var(--cyber-emerald); font-size:0.95rem; margin-bottom:0.5rem;">Implemented Controls</h3>
+                <ul class="case-list">${renderList(secEng.implementedControls || [project.security])}</ul>
+              </div>
+              <div style="grid-column: span 4;">
+                <h3 style="color:var(--cyber-cyan); font-size:0.95rem; margin-bottom:0.5rem;">Tested / Verified Controls</h3>
+                <ul class="case-list">${renderList(secEng.testedControls || [project.testing])}</ul>
+              </div>
+              <div style="grid-column: span 4;">
+                <h3 style="color:var(--cyber-amber); font-size:0.95rem; margin-bottom:0.5rem;">Proposed Improvements</h3>
+                <ul class="case-list">${renderList(secEng.proposedImprovements || project.futureImprovements)}</ul>
+              </div>
+            </div>
+            ${codeExcerptHtml}
+          </div>
+        </details>
+
+        ${interactiveDemosHtml}
+
+        <details class="case-details" id="sec-challenges">
+          <summary>Core Features, Engineering Challenges &amp; Technical Decisions</summary>
+          <div class="case-details-body">
+            <h3 style="color:var(--accent-color); font-size:1rem; margin-bottom:0.5rem;">Core Implemented Features</h3>
+            <ul class="case-list" style="margin-bottom:1.25rem;">${renderList(project.modules)}</ul>
+            <div class="case-grid">
+              <div style="grid-column: span 6;">
+                <h3 style="color:var(--accent-color); font-size:1rem; margin-bottom:0.5rem;">Engineering Challenges</h3>
+                <ul class="case-list">${renderList(project.challenges)}</ul>
+              </div>
+              <div style="grid-column: span 6;">
+                <h3 style="color:var(--accent-color); font-size:1rem; margin-bottom:0.5rem;">Technical Decisions</h3>
+                <ul class="case-list">${renderList(project.decisions)}</ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="case-details" open id="sec-testing">
+          <summary>Testing Evidence, Platform Dependencies &amp; Future Improvements</summary>
+          <div class="case-details-body">
+            <p style="margin-bottom:0.9rem;"><strong style="color:var(--text-primary);">Testing Evidence:</strong> ${window.escapeHtml(project.testing)}</p>
+            ${testBreakdownHtml}
+            ${project.platformLimitations ? `<p style="margin-bottom:0.9rem;"><strong style="color:var(--text-primary);">Platform Dependencies &amp; Scope Boundaries:</strong> ${window.escapeHtml(project.platformLimitations)}</p>` : ''}
+            <p style="margin-bottom:1.1rem;"><strong style="color:var(--text-primary);">Known Limitations:</strong> ${window.escapeHtml(project.limitations || 'Documented per repository visibility.')}</p>
+            <h3 style="color:var(--accent-color); font-size:1rem; margin-bottom:0.5rem;">Future Improvements</h3>
+            <ul class="case-list">${renderList(project.futureImprovements)}</ul>
+          </div>
+        </details>
+
+        ${Array.isArray(project.screenshots) && project.screenshots.length > 1 ? `
+        <section class="case-section">
+          <h2><i class="fa-solid fa-images" aria-hidden="true"></i> Project Screenshots &amp; Visual Architecture</h2>
+          <div class="case-grid" style="margin-top:1rem;">
+            ${project.screenshots.map((shot) => {
+              const isSvg = shot.toLowerCase().endsWith('.svg');
+              return `
+                <figure class="glass-card" style="grid-column: span 6; padding:1rem; margin:0;">
+                  <img src="${window.escapeHtml(shot)}" alt="${window.escapeHtml(project.shortTitle)} ${isSvg ? 'architecture illustration' : 'screenshot'}" style="width:100%; border-radius:10px; border:1px solid var(--border-color); object-fit:cover; object-position:top center;" loading="lazy">
+                  <figcaption style="margin-top:0.6rem; font-size:0.8rem; color:var(--text-secondary);">${isSvg ? 'Conceptual Architecture Illustration' : 'Verified Application Screenshot'} (${window.escapeHtml(shot)})</figcaption>
+                </figure>
+              `;
+            }).join('')}
+          </div>
+        </section>` : ''}
+
+        <section id="sec-links" class="case-section">
+          <h2><i class="fa-solid fa-link" aria-hidden="true"></i> Repository, Demo &amp; Case Study Navigation</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center; margin-bottom:1.75rem;">
+            ${repoAction}
+            ${secondaryRepoAction}
+            ${demoAction}
+            <button type="button" class="btn btn-outline btn-sm" data-copy-text="${window.escapeHtml(window.location.href)}">Copy Case Study URL</button>
+          </div>
+          <div class="flex-between" style="flex-wrap:wrap; gap:1rem; padding-top:1.25rem; border-top:1px solid var(--border-color);">
+            <a href="project-detail.html?id=${encodeURIComponent(prevProject.id)}" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left" aria-hidden="true" style="margin-right:8px;"></i>Prev: ${window.escapeHtml(prevProject.shortTitle)}</a>
+            <a href="project-detail.html?id=${encodeURIComponent(nextProject.id)}" class="btn btn-outline btn-sm">Next: ${window.escapeHtml(nextProject.shortTitle)} <i class="fa-solid fa-arrow-right" aria-hidden="true" style="margin-left:8px;"></i></a>
+          </div>
+        </section>
+      `;
+
+      // Interactive NETSHIELD X Educational Explorers
+      if (project.interactiveDemos) {
+        const stage = document.getElementById('ns-demo-stage');
+        const renderNsDemo = (tab) => {
+          if (!stage) return;
+          if (tab === 'wg') {
+            const peers = [
+              { id: 'peer1', name: 'Peer 1 • Workstation Client', pub: 'xTIBA5r...p8Dg= (Masked Demo Key)', allowed: '10.192.122.2/32, 10.192.124.0/24', role: 'Full & Office Subnet Route' },
+              { id: 'peer2', name: 'Peer 2 • Branch Gateway', pub: 'TrMvSoP...XX0= (Masked Demo Key)', allowed: '10.192.122.3/32, 192.168.10.0/24', role: 'Site-to-Site Mesh Subnet' },
+              { id: 'peer3', name: 'Peer 3 • Mobile QR Node', pub: 'gN65BkI...z6EA= (Masked Demo Key)', allowed: '10.192.122.4/32', role: 'Single Host Mobile Tunnel (QR Enrolled)' }
+            ];
+            stage.innerHTML = `
+              <h3 style="color:var(--cyber-cyan); margin-bottom:0.5rem;">WireGuard Peer Topology Explorer (Synthetic RFC 1918 / Doc Data)</h3>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem;">Inspect how <code>WireGuardConfig</code> models central server <code>10.192.122.1/24 (UDP 51820)</code> CryptoKey Routing across authorized peers:</p>
+              <div class="case-grid">
+                ${peers.map((pr) => `
+                  <div class="arch-node" style="grid-column: span 4;">
+                    <div class="arch-node-label">${window.escapeHtml(pr.role)}</div>
+                    <div class="arch-node-title">${window.escapeHtml(pr.name)}</div>
+                    <div class="arch-node-desc"><strong>PublicKey:</strong> <code>${window.escapeHtml(pr.pub)}</code><br><strong>AllowedIPs:</strong> <code>${window.escapeHtml(pr.allowed)}</code></div>
+                  </div>
+                `).join('')}
+              </div>`;
+          } else if (tab === 'lifecycle') {
+            const steps = [
+              { s: 'Disconnected', d: 'No active tunnel; ConnectionManager.state.connection_type = DIRECT (or PROXY).' },
+              { s: 'Configuring', d: 'utils/validators.py checks .conf/.ovpn directives and checks OS binary/admin permissions.' },
+              { s: 'Connecting', d: 'TunnelManager dispatches WireGuardManager or OpenVPNManager subprocess and emits signals.' },
+              { s: 'Connected', d: 'check_vpn_health() scores handshake age (<180s healthy) & Rx/Tx byte movement.' },
+              { s: 'Disconnecting', d: 'Teardown completes cleanly; if Kill Switch is armed, ConnectionManager.disconnect_proxy() pauses app routing.' }
+            ];
+            stage.innerHTML = `
+              <h3 style="color:var(--cyber-cyan); margin-bottom:0.75rem;">VPN Connection Lifecycle Simulator</h3>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+                ${steps.map((st, i) => `<button type="button" class="filter-btn cyber ${i === 0 ? 'active' : ''}" data-lc-idx="${i}">${window.escapeHtml(st.s)}</button>`).join('')}
+              </div>
+              <div id="ns-lc-detail" style="padding:1rem; border-radius:12px; border:1px solid var(--border-color); background:rgba(56,189,248,0.06); color:var(--text-primary);">${window.escapeHtml(steps[0].d)}</div>`;
+            stage.querySelectorAll('[data-lc-idx]').forEach((b) => {
+              b.addEventListener('click', () => {
+                stage.querySelectorAll('[data-lc-idx]').forEach((x) => x.classList.remove('active'));
+                b.classList.add('active');
+                document.getElementById('ns-lc-detail').textContent = steps[Number(b.dataset.lcIdx)].d;
+              });
+            });
+          } else if (tab === 'privacy') {
+            stage.innerHTML = `
+              <h3 style="color:var(--cyber-cyan); margin-bottom:0.65rem;">Privacy Diagnostics &amp; Score Explorer (Educational Assessment)</h3>
+              <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+                <label><input type="checkbox" id="ns-chk-vpn" checked> VPN Tunnel Active</label>
+                <label><input type="checkbox" id="ns-chk-dns"> Simulated DNS Leak</label>
+                <label><input type="checkbox" id="ns-chk-v6"> IPv6 Unrouted Bypass</label>
+                <label><input type="checkbox" id="ns-chk-rtc"> WebRTC STUN Exposed</label>
+              </div>
+              <div id="ns-priv-out" style="padding:1rem; border-radius:12px; border:1px solid var(--border-color);"></div>`;
+            const recalc = () => {
+              const vpn = document.getElementById('ns-chk-vpn').checked;
+              const dns = document.getElementById('ns-chk-dns').checked;
+              const v6 = document.getElementById('ns-chk-v6').checked;
+              const rtc = document.getElementById('ns-chk-rtc').checked;
+              let sc = vpn ? 82 : 42;
+              if (!dns) sc += 8; else sc -= 24;
+              if (!v6) sc += 5; else sc -= 12;
+              if (!rtc) sc += 5; else sc -= 10;
+              sc = Math.max(0, Math.min(100, sc));
+              document.getElementById('ns-priv-out').innerHTML = `
+                <strong style="color:${sc >= 75 ? 'var(--cyber-emerald)' : 'var(--cyber-amber)'};">Educational Diagnostic Score: ${sc} / 100</strong>
+                <p style="color:var(--text-secondary); font-size:0.86rem; margin-top:0.4rem;">Matches <code>security/privacy_score.py</code> disclaimer: assesses observable state only and does NOT guarantee anonymity or complete privacy.</p>`;
+            };
+            stage.querySelectorAll('input[type="checkbox"]').forEach((c) => c.addEventListener('change', recalc));
+            recalc();
+          } else if (tab === 'proxy') {
+            const nodes = [
+              { addr: '198.51.100.10:1080', proto: 'SOCKS5', lat: 48, score: 94, state: 'ACTIVE' },
+              { addr: '203.0.113.25:8080', proto: 'HTTPS', lat: 112, score: 84, state: 'ACTIVE' },
+              { addr: '192.0.2.44:3128', proto: 'HTTP', lat: 490, score: 42, state: 'COOLDOWN' }
+            ];
+            stage.innerHTML = `
+              <h3 style="color:var(--cyber-cyan); margin-bottom:0.65rem;">ProxyRotator Policy Selector (RFC 5737 Documentation IPs)</h3>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+                <button type="button" class="filter-btn cyber active" data-rot="latency">Latency-Based</button>
+                <button type="button" class="filter-btn cyber" data-rot="health">Health-Score Based</button>
+                <button type="button" class="filter-btn cyber" data-rot="failure">Failure Fallback</button>
+              </div>
+              <div id="ns-rot-out" style="color:var(--text-secondary); font-size:0.9rem;"></div>`;
+            const updateRot = (mode) => {
+              const picked = mode === 'failure' ? nodes[1] : nodes[0];
+              document.getElementById('ns-rot-out').innerHTML = `Selected <code>${picked.proto}://${picked.addr}</code> (Latency: ${picked.lat}ms, Quality Score: ${picked.score}/100, Pool State: ${picked.state}). Cooldown node <code>192.0.2.44:3128</code> excluded.`;
+            };
+            stage.querySelectorAll('[data-rot]').forEach((b) => {
+              b.addEventListener('click', () => {
+                stage.querySelectorAll('[data-rot]').forEach((x) => x.classList.remove('active'));
+                b.classList.add('active');
+                updateRot(b.dataset.rot);
+              });
+            });
+            updateRot('latency');
+          }
+        };
+        renderNsDemo('wg');
+        document.querySelectorAll('[data-ns-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-ns-tab]').forEach((x) => x.classList.remove('active'));
+            btn.classList.add('active');
+            renderNsDemo(btn.dataset.nsTab);
+          });
+        });
+      }
+
+      const relatedMount = document.getElementById('related-projects-mount');
+      if (relatedMount) {
+        const related = projects.filter((p) => p.id !== project.id && (p.filterGroup === project.filterGroup || p.featured)).slice(0, 2);
+        relatedMount.innerHTML = related.map((r) => `
+          <article class="eng-card">
+            <div class="eng-card-media"><img src="${window.escapeHtml(r.thumbnail)}" alt="${window.escapeHtml(r.shortTitle)}" loading="lazy"></div>
+            <div class="eng-card-body">
+              <div class="eng-card-category">${window.escapeHtml(r.category)}</div>
+              <h3 class="eng-card-title">${window.escapeHtml(r.title)}</h3>
+              <p class="eng-card-desc">${window.escapeHtml(r.summary)}</p>
+              <div class="eng-card-actions"><a href="project-detail.html?id=${encodeURIComponent(r.id)}" class="btn btn-primary btn-sm">View Case Study</a></div>
+            </div>
+          </article>
+        `).join('');
+      }
+    });
+  </script>
 </body>
 
 </html>
-

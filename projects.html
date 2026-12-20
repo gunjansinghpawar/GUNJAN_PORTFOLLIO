@@ -5,308 +5,497 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Explore the portfolio of Gunjan Singh Pawar. View full-stack applications, React UI clones, and scalable MERN projects including Gunjan Elite Store and Medico AI.">
+    content="Engineering projects portfolio of Gunjan Singh Pawar — CommerceX Multi-Tenant SaaS, Trusted HR Consultancy, Brainstax ERP, Medico AI, Eventlo (PostgreSQL/Prisma), and full-stack case studies.">
   <meta name="keywords"
-    content="Gunjan Singh Pawar Projects, React Projects, Node.js Projects, Full Stack Portfolio, Web Developer Portfolio">
+    content="Gunjan Singh Pawar Projects, CommerceX, Brainstax, Medico AI, Eventlo, Trusted HR Consultancy, Full-Stack Case Studies">
   <meta name="author" content="Gunjan Singh Pawar">
-  <meta property="og:title" content="Projects | Gunjan Singh Pawar">
-  <meta property="og:description" content="View top-tier full-stack applications built by Gunjan Singh Pawar.">
+  <link rel="canonical" href="https://gunjansinghpawar.vercel.com/projects.html">
+  <meta property="og:title" content="Engineering Projects | Gunjan Singh Pawar">
+  <meta property="og:description"
+    content="Filterable engineering portfolio with technology filters, comparison tool, and security engineering case studies.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gunjansinghpawar.vercel.com/projects.html">
-  <title>Projects | Gunjan Pawar</title>
-  <link rel="icon" type="image/x-icon" href="LOGO.SVG.svg">
+  <title>Engineering Projects | Gunjan Singh Pawar</title>
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
   <style>
     .page-header {
       padding-top: 150px;
-      padding-bottom: 50px;
+      padding-bottom: 30px;
       text-align: center;
     }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 3rem;
-    }
-
-    .project-card {
-      display: block;
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      aspect-ratio: 4/3;
-    }
-
-    .project-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .project-card:hover img {
-      transform: scale(1.05);
-    }
-
-    .project-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    .compare-bar {
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 2rem;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .project-card:hover .project-overlay {
-      opacity: 1;
-    }
-
-    .project-overlay h3 {
-      font-size: 2rem;
-      color: var(--text-primary);
-      margin-bottom: 0.5rem;
-      transform: translateY(20px);
-      transition: transform 0.4s ease;
-    }
-
-    .project-overlay p {
-      color: var(--text-secondary);
-      transform: translateY(20px);
-      transition: transform 0.4s ease;
-      transition-delay: 0.1s;
-      margin-bottom: 1rem;
-    }
-
-    .project-card:hover .project-overlay h3,
-    .project-card:hover .project-overlay p {
-      transform: translateY(0);
-    }
-
-    .tech-badges {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-      transform: translateY(20px);
-      transition: transform 0.4s ease;
-      transition-delay: 0.2s;
-    }
-
-    .project-card:hover .tech-badges {
-      transform: translateY(0);
-    }
-
-    @media (max-width: 768px) {
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project-overlay {
-        opacity: 1;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2));
-      }
-
-      .project-overlay h3,
-      .project-overlay p,
-      .tech-badges {
-        transform: translateY(0);
-      }
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.35rem;
+      background: rgba(16, 18, 24, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      margin-bottom: 2rem;
     }
   </style>
 </head>
 
 <body>
-  <div class="particles-bg"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
   <div class="custom-cursor"></div>
   <div class="page-transition">
     <div class="loader-text"><span>W</span><span>O</span><span>R</span><span>K</span></div>
   </div>
 
-  <nav class="navbar flex-between">
+  <!-- Navigation will be synced cleanly across all pages -->
+  <nav class="navbar flex-between" aria-label="Primary Navigation">
     <a href="index.html" class="nav-logo">Gunjan Singh Pawar</a>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="projects.html" class="active">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="special.html">Journey</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Engineering <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="services.html#fullstack"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-Stack
+            Development</a>
+          <a href="services.html#backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Engineering</a>
+          <a href="system-architecture.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System
+            Architecture</a>
+          <a href="application-security.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Application
+            Security</a>
+          <a href="skills.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technical Skills</a>
+          <a href="projects.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Engineering Projects</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Cybersecurity <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="cybersecurity.html" class="cyber-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Cybersecurity Overview</a>
+          <a href="soc-analyst.html" class="cyber-link"><i class="fa-solid fa-terminal" aria-hidden="true"></i> SOC Analyst
+            Portfolio</a>
+          <a href="security-projects.html" class="cyber-link"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Security Projects</a>
+          <a href="threat-intelligence.html" class="cyber-link"><i class="fa-solid fa-crosshairs"
+              aria-hidden="true"></i> Threat Intelligence</a>
+          <a href="digital-forensics.html" class="cyber-link"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
+            Digital Forensics</a>
+          <a href="malware-analysis.html" class="cyber-link"><i class="fa-solid fa-bug" aria-hidden="true"></i> Malware
+            Analysis</a>
+          <a href="osint.html" class="cyber-link"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> OSINT
+            Investigations</a>
+          <a href="security-research.html" class="cyber-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            Security Research</a>
+          <a href="security-labs.html" class="cyber-link"><i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Cybersecurity Labs</a>
+          <a href="soc-dashboard.html" class="cyber-link"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SOC
+            Dashboard Demo</a>
+          <a href="incident-reports.html" class="cyber-link"><i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            Incident Reports</a>
+        </div>
+      </div>
+      <a href="projects.html">Projects</a>
       <a href="experience.html">Experience</a>
-      <a href="services.html">Services</a>
+      <a href="education.html">Education</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Technical Blog</a>
+          <a href="certifications.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</a>
+          <a href="security-roadmap.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Learning Roadmap</a>
+          <a href="technical-documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Technical
+            Documentation</a>
+          <a href="index.html#github-activity"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            Activity</a>
+          <a href="resume.html"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume</a>
+        </div>
+      </div>
       <a href="contact.html">Contact</a>
     </div>
-    <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+    <div class="nav-actions">
+      <button type="button" class="nav-icon-btn" data-open-search aria-label="Search site (Ctrl + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
   </nav>
-
-  <div class="fs-menu">
+  <div class="fs-menu" aria-label="Mobile Fullscreen Menu">
     <div class="fs-menu-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="projects.html" class="active">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="special.html">Journey</a>
+      <span class="fs-menu-group-label">Engineering</span>
+      <a href="projects.html">Engineering Projects</a>
+      <a href="system-architecture.html">System Architecture</a>
+      <a href="application-security.html">Application Security</a>
+      <a href="skills.html">Technical Skills</a>
       <a href="experience.html">Experience</a>
       <a href="education.html">Education</a>
-      <a href="certifications.html">Certifications</a>
       <a href="services.html">Services</a>
-      <a href="blog.html">Blog</a>
+      <span class="fs-menu-group-label">Cybersecurity &amp; SOC</span>
+      <a href="cybersecurity.html">Cybersecurity Overview</a>
+      <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+      <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+      <a href="security-labs.html">Cybersecurity Labs</a>
+      <a href="security-projects.html">Security Projects</a>
+      <a href="threat-intelligence.html">Threat Intelligence</a>
+      <a href="digital-forensics.html">Digital Forensics</a>
+      <a href="malware-analysis.html">Malware Analysis</a>
+      <a href="osint.html">OSINT Investigations</a>
+      <a href="security-research.html">Security Research</a>
+      <a href="incident-reports.html">Incident Reports</a>
+      <span class="fs-menu-group-label">Resources &amp; Connect</span>
+      <a href="blog.html">Technical Blog</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="security-roadmap.html">Learning Roadmap</a>
+      <a href="technical-documentation.html">Technical Docs</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </div>
   </div>
 
-  <main>
+  <main id="main-content">
     <section class="page-header container fade-up">
-      <h1 class="title-lg">Selected <span class="text-accent">Works</span></h1>
-      <p style="color: var(--text-secondary); max-width: 600px; margin: 1rem auto;">A showcase of my recent frontend and
-        full-stack projects.</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb" style="justify-content:center;">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Projects</span>
+      </nav>
+      <h1 class="title-lg">Engineering <span class="text-accent">Projects</span></h1>
+      <p style="color: var(--text-secondary); max-width: 740px; margin: 0.9rem auto;">
+        Filter by domain or technology, compare architectures side-by-side, and open full 20+ section engineering &amp;
+        AppSec case studies.
+      </p>
+    </section>
+
+    <section class="container">
+      <div style="display:grid; grid-template-columns:1fr; gap:1rem; margin-bottom:1.25rem;">
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category"
+          style="justify-content:flex-start; margin-bottom:0;">
+          <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="featured">Featured</button>
+          <button type="button" class="filter-btn cyber" data-filter="cybersecurity">Cybersecurity</button>
+          <button type="button" class="filter-btn cyber" data-filter="network-security">Network Security</button>
+          <button type="button" class="filter-btn cyber" data-filter="python">Python Applications</button>
+          <button type="button" class="filter-btn" data-filter="saas">Enterprise SaaS &amp; CRM</button>
+          <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack &amp; ERP</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI &amp; Marketplaces</button>
+          <button type="button" class="filter-btn" data-filter="frontend">Frontend &amp; Editorial</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center; justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+            <input type="search" id="project-search" class="soc-input" placeholder="Search projects, WireGuard, Python, Prisma..." aria-label="Search projects" style="min-width:250px;">
+            <select id="tech-filter" class="soc-select" aria-label="Filter by technology" style="min-width:210px;">
+              <option value="all">All Technologies</option>
+              <option value="Python">Python</option>
+              <option value="PySide6">PySide6 / Qt6</option>
+              <option value="WireGuard">WireGuard</option>
+              <option value="SQLAlchemy">SQLAlchemy</option>
+              <option value="Next.js">Next.js</option>
+              <option value="TypeScript">TypeScript</option>
+              <option value="PostgreSQL">PostgreSQL</option>
+              <option value="Prisma">Prisma</option>
+              <option value="MongoDB">MongoDB</option>
+              <option value="Redis">Redis</option>
+              <option value="Supabase">Supabase</option>
+              <option value="Sanity">Sanity CMS</option>
+            </select>
+          </div>
+          <span id="project-count-label" class="status-pill status-featured" aria-live="polite">Showing projects...</span>
+        </div>
+      </div>
+
+      <div class="compare-bar">
+        <div style="font-size:0.9rem; color:var(--text-secondary);">
+          <strong style="color:var(--cyber-cyan);">Project Comparison:</strong>
+          <span id="compare-summary">Select up to 3 projects using "Compare" to inspect stack, DB, and security controls
+            side by side.</span>
+        </div>
+        <div style="display:flex; gap:0.6rem;">
+          <button type="button" id="open-compare-btn" class="btn btn-cyber btn-sm" disabled>Compare (0)</button>
+          <button type="button" id="clear-compare-btn" class="btn btn-outline btn-sm">Clear</button>
+        </div>
+      </div>
+
+      <div id="main-projects-grid" class="projects-showcase-grid"></div>
     </section>
 
     <section class="section container">
-      <div class="projects-grid">
-
-        <a href="project-detail.html?id=netflix" class="project-card fade-up">
-          <img src="netflix.png" alt="Netflix Clone">
-          <div class="project-overlay">
-            <div class="tech-badges">
-              <span class="badge">React.js</span>
-              <span class="badge">Tailwind CSS</span>
-              <span class="badge">TMDB API</span>
-            </div>
-            <h3>Netflix UI Clone</h3>
-            <p>A pixel-perfect, responsive UI clone of Netflix. Features dynamic fetching of movie data via the TMDB
-              API, seamless hover animations, and a customized video player overlay to replicate the true streaming
-              experience.</p>
-          </div>
-        </a>
-
-        <a href="project-detail.html?id=travel" class="project-card fade-up" style="animation-delay: 0.2s">
-          <img src="djtoursandtravels.png" alt="Travel Website">
-          <div class="project-overlay">
-            <div class="tech-badges">
-              <span class="badge">MongoDB</span>
-              <span class="badge">Express</span>
-              <span class="badge">React</span>
-              <span class="badge">Node.js</span>
-            </div>
-            <h3>DJ Tours & Travels</h3>
-            <p>A comprehensive travel booking platform with secure user authentication, an admin dashboard for managing
-              tours, dynamic pricing filters, and secure payment gateway integration.</p>
-          </div>
-        </a>
-
-        <a href="project-detail.html?id=music" class="project-card fade-up">
-          <img src="musicplayer.png" alt="Music Player">
-          <div class="project-overlay">
-            <div class="tech-badges">
-              <span class="badge">JavaScript</span>
-              <span class="badge">HTML5 Audio API</span>
-              <span class="badge">CSS3 Animations</span>
-            </div>
-            <h3>My Music Player</h3>
-            <p>A sleek, lightweight web application offering seamless audio playback. Features include a dynamic
-              progress bar, custom volume controls, playlist management, and responsive UI driven by pure JavaScript.
-            </p>
-          </div>
-        </a>
-
-        <a href="project-detail.html?id=library" class="project-card fade-up" style="animation-delay: 0.2s">
-          <img src="library.png" alt="Library System">
-          <div class="project-overlay">
-            <div class="tech-badges">
-              <span class="badge">Node.js</span>
-              <span class="badge">Express</span>
-              <span class="badge">MongoDB</span>
-              <span class="badge">JWT</span>
-            </div>
-            <h3>Library System</h3>
-            <p>A robust Library Management System designed for scale. Includes role-based access control (Admin vs
-              Student), real-time inventory tracking, late fee calculations, and automated email notifications for due
-              dates.</p>
-          </div>
-        </a>
-
+      <div class="fade-up" style="margin-bottom: 2rem;">
+        <span class="status-pill status-archived" style="margin-bottom: 0.75rem;">Learning Milestones</span>
+        <h2 class="title-md">Early Projects / <span class="text-accent">Learning Archive</span></h2>
+        <p style="color: var(--text-secondary); max-width: 680px; margin-top: 0.65rem;">
+          Foundational UI practice and early backend coursework preserved separately for transparency.
+        </p>
       </div>
+      <div id="archive-projects-grid" class="projects-showcase-grid"></div>
     </section>
   </main>
+
+  <div id="compare-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+    <div class="modal-card" style="width:min(1040px, 100%);">
+      <div class="flex-between" style="margin-bottom:1.25rem;">
+        <h2 id="compare-title" class="title-md" style="text-transform:none;">Side-by-Side Architecture Comparison</h2>
+        <button type="button" id="close-compare-modal" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <div id="compare-table-mount" class="table-scroll"></div>
+    </div>
+  </div>
 
   <footer class="footer container fade-up">
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="nav-logo">Gunjan Singh Pawar</div>
         <p
-          style="color: var(--text-secondary); margin-top: 1rem; max-width: 300px; font-size: 0.95rem; line-height: 1.6;">
-          Building scalable, high-performance digital experiences with modern web technologies. Transforming complex
-          problems into elegant solutions.
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 320px; font-size: 0.94rem; line-height: 1.6;">
+          Full-Stack Developer | Cybersecurity &amp; SOC Analyst Track. Building secure systems and defending digital
+          infrastructure from Ahmedabad, India.
         </p>
       </div>
       <div class="footer-links-col">
-        <h4>Navigation</h4>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Me</a>
-        <a href="projects.html">Projects</a>
-        <a href="skills.html">Skills</a>
-        <a href="special.html">Journey</a>
-      </div>
-      <div class="footer-links-col">
-        <h4>Experience</h4>
-        <a href="experience.html">Work Experience</a>
-        <a href="education.html">Education</a>
-        <a href="certifications.html">Certifications</a>
-        <a href="resume.html">Resume</a>
-      </div>
-      <div class="footer-links-col">
-        <h4>Connect</h4>
-        <a href="contact.html">Contact</a>
+        <h4>Engineering</h4>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="system-architecture.html">System Architecture</a>
+        <a href="application-security.html">Application Security</a>
+        <a href="skills.html">Skills Matrix</a>
         <a href="services.html">Services</a>
-        <a href="blog.html">Blog</a>
       </div>
       <div class="footer-links-col">
-        <h4>Socials</h4>
-        <a href="https://github.com/gunjansinghpawar" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/gunjansinghpawar/" target="_blank">LinkedIn</a>
-        <a href="mailto:gunjansinghpawar@gmail.com">Email</a>
+        <h4>Cybersecurity</h4>
+        <a href="cybersecurity.html">Cybersecurity Overview</a>
+        <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+        <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+        <a href="security-labs.html">Investigation Labs</a>
+        <a href="security-projects.html">Security Projects</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Research &amp; Docs</h4>
+        <a href="threat-intelligence.html">Threat Intelligence</a>
+        <a href="digital-forensics.html">Digital Forensics</a>
+        <a href="malware-analysis.html">Malware Analysis</a>
+        <a href="osint.html">30 Days of OSINT</a>
+        <a href="security-research.html">Research Hub</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Profile &amp; Connect</h4>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="resume.html">Resume PDF</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
     <div class="footer-bottom"
       style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
-      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved.</p>
+      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved. Static client-side site with zero exposed credentials.</p>
     </div>
   </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/mobile-nav.js"></script>
-  <script src="js/animations.js"></script>
-
-  <!-- Mobile Dock Navigation -->
-  <nav class="mobile-dock" id="mobileDock">
-    <a href="projects.html" class="dock-item" data-label="Work">
-      <i class="fa-solid fa-briefcase"></i>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
     </a>
-    <a href="skills.html" class="dock-item" data-label="Skills">
-      <i class="fa-solid fa-code"></i>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
     </a>
-    <a href="index.html" class="dock-explore" id="dockHome" aria-label="Home">
-      <i class="fa-solid fa-house"></i>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
     </a>
-    <a href="about.html" class="dock-item" data-label="About">
-      <i class="fa-solid fa-user"></i>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
     </a>
-    <a href="contact.html" class="dock-item" data-label="Contact">
-      <i class="fa-solid fa-envelope"></i>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
     </a>
   </nav>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="data/projects.js" defer></script>
+  <script src="data/articles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mainGrid = document.getElementById('main-projects-grid');
+      const archiveGrid = document.getElementById('archive-projects-grid');
+      const techSelect = document.getElementById('tech-filter');
+      const searchInput = document.getElementById('project-search');
+      const countLabel = document.getElementById('project-count-label');
+      const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+      const selectedCompare = new Set();
 
+      let currentCat = 'all';
+      let currentTech = 'all';
+      let searchQuery = '';
+
+      const statusBadgeClass = (status) => {
+        if (status === 'In Progress') return 'status-progress';
+        if (status === 'Archived') return 'status-archived';
+        return 'status-completed';
+      };
+
+      const updateCompareUI = () => {
+        const count = selectedCompare.size;
+        const btn = document.getElementById('open-compare-btn');
+        const sum = document.getElementById('compare-summary');
+        btn.disabled = count < 2;
+        btn.textContent = `Compare (${count})`;
+        if (!count) {
+          sum.textContent = 'Select 2 or 3 projects using "Compare" to inspect stack, DB, and security controls side by side.';
+        } else {
+          const names = [...selectedCompare].map((id) => (projects.find((p) => p.id === id) || {}).shortTitle).filter(Boolean);
+          sum.textContent = `Selected: ${names.join(', ')}${count < 2 ? ' (pick at least 1 more)' : ''}`;
+        }
+      };
+
+      const renderCard = (p, isPriority) => {
+        const badges = p.techStack.slice(0, 6).map((t) => `<span class="badge">${window.escapeHtml(t)}</span>`).join('');
+        const repoBtn = p.githubUrl
+          ? `<a href="${window.escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true" style="margin-right:6px;"></i>GitHub</a>`
+          : `<span class="status-pill status-private" title="${window.escapeHtml(p.repoNote || 'Private Repository')}">Private Repo</span>`;
+        const demoBtn = p.liveUrl
+          ? `<a href="${window.escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Live Demo</a>`
+          : '';
+        const isChecked = selectedCompare.has(p.id);
+
+        return `
+          <article class="eng-card ${isPriority ? 'featured-priority' : ''}">
+            <div class="eng-card-media">
+              <img src="${window.escapeHtml(p.thumbnail)}" alt="${window.escapeHtml(p.shortTitle)} visual" loading="lazy">
+              <div class="eng-card-badges-top">
+                ${p.featured ? `<span class="status-pill ${p.filterGroup === 'cybersecurity' ? 'status-learning' : 'status-featured'}">${p.priority === 1 ? 'Flagship #1' : p.filterGroup === 'cybersecurity' ? 'Cybersecurity Lab' : 'Featured'}</span>` : '<span></span>'}
+                <span class="status-pill ${statusBadgeClass(p.status)}">${window.escapeHtml(p.statusLabel || p.status)}</span>
+              </div>
+            </div>
+            <div class="eng-card-body">
+              <div class="flex-between" style="gap:0.5rem;">
+                <span class="eng-card-category">${window.escapeHtml(p.category)}</span>
+                <span style="font-size:0.72rem; color:var(--text-secondary);">${window.escapeHtml(p.visualType || 'Visual')}</span>
+              </div>
+              <h2 class="eng-card-title">${window.escapeHtml(p.title)}</h2>
+              <p class="eng-card-desc">${window.escapeHtml(p.summary)}</p>
+              <div class="tech-badges">${badges}</div>
+              <div class="eng-card-actions">
+                <a href="project-detail.html?id=${encodeURIComponent(p.id)}" class="btn btn-primary btn-sm">View Case Study</a>
+                ${repoBtn}
+                ${demoBtn}
+                <button type="button" class="btn btn-outline btn-sm ${isChecked ? 'btn-cyber' : ''}" data-compare-id="${window.escapeHtml(p.id)}">
+                  ${isChecked ? 'Added ✓' : 'Compare'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      };
+
+      const mainItems = projects.filter((p) => p.filterGroup !== 'archive');
+      const archiveItems = projects.filter((p) => p.filterGroup === 'archive');
+
+      const renderMain = () => {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = mainItems.filter((p) => {
+          const catOk = currentCat === 'all'
+            || (currentCat === 'featured' && p.featured)
+            || p.filterGroup === currentCat
+            || (Array.isArray(p.subCategories) && p.subCategories.includes(currentCat));
+          const techOk = currentTech === 'all' || p.techStack.some((t) => t.toLowerCase().includes(currentTech.toLowerCase()));
+          const textBlob = `${p.title} ${p.category} ${p.summary} ${p.techStack.join(' ')}`.toLowerCase();
+          const searchOk = !q || textBlob.includes(q);
+          return catOk && techOk && searchOk;
+        });
+        if (countLabel) {
+          countLabel.textContent = `Showing ${filtered.length} of ${mainItems.length} core projects (+${archiveItems.length} archive)`;
+        }
+        mainGrid.innerHTML = filtered.length
+          ? filtered.map((p) => renderCard(p, currentCat === 'all' && currentTech === 'all' && !q && p.priority === 1)).join('')
+          : `<p style="color:var(--text-secondary); grid-column:span 2; padding:2rem 0;">No projects matched the selected category, technology, or search query.</p>`;
+
+        mainGrid.querySelectorAll('[data-compare-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.compareId;
+            if (selectedCompare.has(id)) selectedCompare.delete(id);
+            else if (selectedCompare.size < 3) selectedCompare.add(id);
+            updateCompareUI();
+            renderMain();
+          });
+        });
+      };
+
+      renderMain();
+      archiveGrid.innerHTML = archiveItems.map((p) => renderCard(p, false)).join('');
+      archiveGrid.querySelectorAll('[data-compare-id]').forEach((btn) => btn.remove());
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCat = btn.dataset.filter;
+          renderMain();
+        });
+      });
+
+      techSelect.addEventListener('change', () => {
+        currentTech = techSelect.value;
+        renderMain();
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          searchQuery = searchInput.value;
+          renderMain();
+        });
+      }
+
+      const compareModal = document.getElementById('compare-modal');
+      document.getElementById('open-compare-btn').addEventListener('click', () => {
+        const chosen = [...selectedCompare].map((id) => projects.find((p) => p.id === id)).filter(Boolean);
+        document.getElementById('compare-table-mount').innerHTML = `
+          <table class="soc-table" style="min-width:680px;">
+            <thead>
+              <tr><th>Dimension</th>${chosen.map((c) => `<th>${window.escapeHtml(c.shortTitle)}</th>`).join('')}</tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Category</strong></td>${chosen.map((c) => `<td>${window.escapeHtml(c.category)}</td>`).join('')}</tr>
+              <tr><td><strong>Status &amp; Visibility</strong></td>${chosen.map((c) => `<td>${window.escapeHtml(c.status)} • ${window.escapeHtml(c.visibility)}</td>`).join('')}</tr>
+              <tr><td><strong>Tech Stack</strong></td>${chosen.map((c) => `<td>${window.escapeHtml(c.techStack.join(', '))}</td>`).join('')}</tr>
+              <tr><td><strong>Data Architecture</strong></td>${chosen.map((c) => `<td>${window.escapeHtml(c.dataArchitecture)}</td>`).join('')}</tr>
+              <tr><td><strong>Security Controls</strong></td>${chosen.map((c) => `<td>${window.escapeHtml(c.security)}</td>`).join('')}</tr>
+            </tbody>
+          </table>
+        `;
+        compareModal.classList.add('open');
+      });
+
+      document.getElementById('clear-compare-btn').addEventListener('click', () => {
+        selectedCompare.clear();
+        updateCompareUI();
+        renderMain();
+      });
+      document.getElementById('close-compare-modal').addEventListener('click', () => compareModal.classList.remove('open'));
+      compareModal.addEventListener('click', (e) => { if (e.target === compareModal) compareModal.classList.remove('open'); });
+    });
+  </script>
 </body>
 
 </html>

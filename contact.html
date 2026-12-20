@@ -5,21 +5,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Get in touch with Gunjan Singh Pawar for freelance web development projects or full-time software engineering opportunities.">
-  <meta name="keywords" content="Contact Gunjan Singh Pawar, Hire Web Developer India, Freelance React Developer">
+    content="Contact Gunjan Singh Pawar for Full-Stack Developer, Backend Engineer, or Junior SOC Analyst opportunities and project collaborations.">
+  <meta name="keywords"
+    content="Contact Gunjan Singh Pawar, Hire Full Stack Developer, Junior SOC Analyst, Ahmedabad India">
   <meta name="author" content="Gunjan Singh Pawar">
+  <link rel="canonical" href="https://gunjansinghpawar.vercel.com/contact.html">
   <meta property="og:title" content="Contact | Gunjan Singh Pawar">
-  <meta property="og:description" content="Reach out to discuss your next web application project.">
+  <meta property="og:description" content="Get in touch with Gunjan Singh Pawar.">
   <meta property="og:type" content="website">
-  <title>Contact | Gunjan Pawar</title>
-  <link rel="icon" type="image/x-icon" href="LOGO.SVG.svg">
+  <meta property="og:url" content="https://gunjansinghpawar.vercel.com/contact.html">
+  <title>Contact | Gunjan Singh Pawar</title>
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
   <style>
     .page-header {
       padding-top: 150px;
-      padding-bottom: 50px;
+      padding-bottom: 40px;
     }
 
     .contact-form-container {
@@ -29,7 +33,7 @@
     .info-item {
       display: flex;
       gap: 1.5rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
 
     .info-item i {
@@ -37,9 +41,10 @@
       color: var(--accent-color);
     }
 
-    .info-item h4 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
+    .info-item h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+      text-transform: none;
     }
 
     .info-item p {
@@ -49,14 +54,15 @@
     @media (max-width: 992px) {
       .contact-form-container {
         padding-right: 0;
-        margin-bottom: 4rem;
+        margin-bottom: 3rem;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="particles-bg"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
   <div class="custom-cursor"></div>
   <div class="page-transition">
     <div class="loader-text">
@@ -64,45 +70,137 @@
     </div>
   </div>
 
-  <nav class="navbar flex-between">
+  <nav class="navbar flex-between" aria-label="Primary Navigation">
     <a href="index.html" class="nav-logo">Gunjan Singh Pawar</a>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Engineering <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="services.html#fullstack"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-Stack
+            Development</a>
+          <a href="services.html#backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Engineering</a>
+          <a href="system-architecture.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System
+            Architecture</a>
+          <a href="application-security.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Application
+            Security</a>
+          <a href="skills.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technical Skills</a>
+          <a href="projects.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Engineering Projects</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Cybersecurity <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="cybersecurity.html" class="cyber-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Cybersecurity Overview</a>
+          <a href="soc-analyst.html" class="cyber-link"><i class="fa-solid fa-terminal" aria-hidden="true"></i> SOC Analyst
+            Portfolio</a>
+          <a href="security-projects.html" class="cyber-link"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Security Projects</a>
+          <a href="threat-intelligence.html" class="cyber-link"><i class="fa-solid fa-crosshairs"
+              aria-hidden="true"></i> Threat Intelligence</a>
+          <a href="digital-forensics.html" class="cyber-link"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
+            Digital Forensics</a>
+          <a href="malware-analysis.html" class="cyber-link"><i class="fa-solid fa-bug" aria-hidden="true"></i> Malware
+            Analysis</a>
+          <a href="osint.html" class="cyber-link"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> OSINT
+            Investigations</a>
+          <a href="security-research.html" class="cyber-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            Security Research</a>
+          <a href="security-labs.html" class="cyber-link"><i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Cybersecurity Labs</a>
+          <a href="soc-dashboard.html" class="cyber-link"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SOC
+            Dashboard Demo</a>
+          <a href="incident-reports.html" class="cyber-link"><i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            Incident Reports</a>
+        </div>
+      </div>
       <a href="projects.html">Projects</a>
       <a href="experience.html">Experience</a>
-      <a href="contact.html" class="active">Contact</a>
+      <a href="education.html">Education</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Technical Blog</a>
+          <a href="certifications.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</a>
+          <a href="security-roadmap.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Learning Roadmap</a>
+          <a href="technical-documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Technical
+            Documentation</a>
+          <a href="index.html#github-activity"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            Activity</a>
+          <a href="resume.html"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume</a>
+        </div>
+      </div>
+      <a href="contact.html">Contact</a>
     </div>
-    <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+    <div class="nav-actions">
+      <button type="button" class="nav-icon-btn" data-open-search aria-label="Search site (Ctrl + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
   </nav>
 
-  <div class="fs-menu">
+  <div class="fs-menu" aria-label="Mobile Fullscreen Menu">
     <div class="fs-menu-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="special.html">Journey</a>
+      <span class="fs-menu-group-label">Engineering</span>
+      <a href="projects.html">Engineering Projects</a>
+      <a href="system-architecture.html">System Architecture</a>
+      <a href="application-security.html">Application Security</a>
+      <a href="skills.html">Technical Skills</a>
       <a href="experience.html">Experience</a>
       <a href="education.html">Education</a>
-      <a href="certifications.html">Certifications</a>
       <a href="services.html">Services</a>
-      <a href="blog.html">Blog</a>
+      <span class="fs-menu-group-label">Cybersecurity &amp; SOC</span>
+      <a href="cybersecurity.html">Cybersecurity Overview</a>
+      <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+      <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+      <a href="security-labs.html">Cybersecurity Labs</a>
+      <a href="security-projects.html">Security Projects</a>
+      <a href="threat-intelligence.html">Threat Intelligence</a>
+      <a href="digital-forensics.html">Digital Forensics</a>
+      <a href="malware-analysis.html">Malware Analysis</a>
+      <a href="osint.html">OSINT Investigations</a>
+      <a href="security-research.html">Security Research</a>
+      <a href="incident-reports.html">Incident Reports</a>
+      <span class="fs-menu-group-label">Resources &amp; Connect</span>
+      <a href="blog.html">Technical Blog</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="security-roadmap.html">Learning Roadmap</a>
+      <a href="technical-documentation.html">Technical Docs</a>
       <a href="resume.html">Resume</a>
-      <a href="contact.html" class="active">Contact</a>
+      <a href="contact.html">Contact</a>
     </div>
   </div>
 
-  <main>
+  <main id="main-content">
     <section class="page-header container fade-up">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Contact</span>
+      </nav>
       <h1 class="title-lg">Let's <span class="text-accent">Connect</span></h1>
-      <p style="color: var(--text-secondary); max-width: 600px; margin: 1rem 0;">I'm currently available for freelance
-        work and full-time opportunities. Let's build something amazing together.</p>
+      <p style="color: var(--text-secondary); max-width: 650px; margin: 1rem 0;">
+        Open to Full-Stack Software Developer, Backend Engineer, and Junior SOC Analyst / Cybersecurity opportunities.
+      </p>
     </section>
 
-    <section class="section container">
+    <section class="section container" style="padding-top: 2rem;">
       <div class="grid">
-        <!-- Contact Form -->
         <div style="grid-column: span 7;" class="contact-form-container fade-up">
           <form action="https://formsubmit.co/gunjansinghpawar@gmail.com" method="POST" class="contact-form">
             <div class="floating-form">
@@ -118,68 +216,64 @@
               <label for="Message">Your Message</label>
             </div>
 
-            <!-- Honeypot for spam -->
-            <input type="text" name="_honey" style="display:none">
-            <!-- Next URL after submit -->
-            <input type="hidden" name="_next" value="https://gunjansinghpawar.com/contact.html">
-            <!-- Autoresponse -->
+            <input type="text" name="_honey" aria-hidden="true" tabindex="-1" style="display:none">
+            <input type="hidden" name="_next" value="https://gunjansinghpawar.vercel.com/contact.html">
             <input type="hidden" name="_autoresponse"
               value="Thank you for reaching out! I have received your message and will get back to you shortly.">
 
             <div class="magnetic-wrap" style="margin-top: 1rem;">
-              <button type="submit" class="btn btn-primary" style="cursor: none;">
-                Send Message <i class="fa-solid fa-paper-plane" style="margin-left: 10px;"></i>
+              <button type="submit" class="btn btn-primary">
+                Send Message <i class="fa-solid fa-paper-plane" aria-hidden="true" style="margin-left: 10px;"></i>
               </button>
             </div>
           </form>
         </div>
 
-        <!-- Premium Contact Card -->
-        <div style="grid-column: span 5;" class="fade-up" style="animation-delay: 0.2s">
+        <div style="grid-column: span 5;" class="fade-up">
           <div class="premium-contact-card">
             <div>
-              <h3>Contact Details</h3>
+              <h2>Contact Details</h2>
 
               <div class="info-item">
-                <i class="fa-solid fa-location-dot"></i>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                 <div>
-                  <h4>Location</h4>
+                  <h3>Location</h3>
                   <p>Ahmedabad, Gujarat, India</p>
                 </div>
               </div>
 
               <div class="info-item">
-                <i class="fa-solid fa-phone"></i>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
                 <div>
-                  <h4>Phone</h4>
-                  <p>+91 6356316676</p>
+                  <h3>Phone</h3>
+                  <p><a href="tel:+916356316676">+91 6356316676</a></p>
                 </div>
               </div>
 
               <div class="info-item">
-                <i class="fa-solid fa-envelope"></i>
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                 <div>
-                  <h4>Email</h4>
-                  <p>gunjansinghpawar@gmail.com</p>
+                  <h3>Email</h3>
+                  <p><a href="mailto:gunjansinghpawar@gmail.com">gunjansinghpawar@gmail.com</a></p>
                 </div>
               </div>
             </div>
 
             <div class="contact-socials">
-              <a href="https://github.com/gunjansinghpawar" target="_blank" class="contact-social-btn"
-                aria-label="GitHub">
-                <i class="fa-brands fa-github"></i>
+              <a href="https://github.com/gunjansinghpawar" target="_blank" rel="noopener noreferrer"
+                class="contact-social-btn" aria-label="GitHub">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
               </a>
-              <a href="https://www.linkedin.com/in/gunjansinghpawar/" target="_blank" class="contact-social-btn"
-                aria-label="LinkedIn">
-                <i class="fa-brands fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/in/gunjansinghpawar/" target="_blank" rel="noopener noreferrer"
+                class="contact-social-btn" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
               </a>
-              <a href="https://www.instagram.com/gunjansinghpawar" target="_blank" class="contact-social-btn"
-                aria-label="Instagram">
-                <i class="fa-brands fa-instagram"></i>
+              <a href="https://www.instagram.com/gunjansinghpawar" target="_blank" rel="noopener noreferrer"
+                class="contact-social-btn" aria-label="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
               </a>
               <a href="mailto:gunjansinghpawar@gmail.com" class="contact-social-btn" aria-label="Email">
-                <i class="fa-solid fa-envelope"></i>
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -189,45 +283,85 @@
   </main>
 
   <footer class="footer container fade-up">
-    <div class="footer-content">
-      <div class="nav-logo">Gunjan Singh Pawar</div>
-      <div class="footer-links">
-        <a href="https://github.com/gunjansinghpawar" class="magnetic-wrap" target="_blank">Github</a>
-        <a href="https://www.linkedin.com/in/gunjansinghpawar/" class="magnetic-wrap" target="_blank">LinkedIn</a>
-        <a href="https://www.instagram.com/gunjansinghpawar" class="magnetic-wrap" target="_blank">Instagram</a>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Gunjan Singh Pawar</div>
+        <p
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 320px; font-size: 0.94rem; line-height: 1.6;">
+          Full-Stack Developer | Cybersecurity &amp; SOC Analyst Track. Building secure systems and defending digital
+          infrastructure from Ahmedabad, India.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Engineering</h4>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="system-architecture.html">System Architecture</a>
+        <a href="application-security.html">Application Security</a>
+        <a href="skills.html">Skills Matrix</a>
+        <a href="services.html">Services</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Cybersecurity</h4>
+        <a href="cybersecurity.html">Cybersecurity Overview</a>
+        <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+        <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+        <a href="security-labs.html">Investigation Labs</a>
+        <a href="security-projects.html">Security Projects</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Research &amp; Docs</h4>
+        <a href="threat-intelligence.html">Threat Intelligence</a>
+        <a href="digital-forensics.html">Digital Forensics</a>
+        <a href="malware-analysis.html">Malware Analysis</a>
+        <a href="osint.html">30 Days of OSINT</a>
+        <a href="security-research.html">Research Hub</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Profile &amp; Connect</h4>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="resume.html">Resume PDF</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved.</p>
+    <div class="footer-bottom"
+      style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved. Static client-side site with zero exposed credentials.</p>
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/mobile-nav.js"></script>
-  <script src="js/animations.js"></script>
-
-  <!-- Mobile Dock Navigation -->
-  <nav class="mobile-dock" id="mobileDock">
-    <a href="projects.html" class="dock-item" data-label="Work">
-      <i class="fa-solid fa-briefcase"></i>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
     </a>
-    <a href="skills.html" class="dock-item" data-label="Skills">
-      <i class="fa-solid fa-code"></i>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
     </a>
-    <a href="index.html" class="dock-explore" id="dockHome" aria-label="Home">
-      <i class="fa-solid fa-house"></i>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
     </a>
-    <a href="about.html" class="dock-item" data-label="About">
-      <i class="fa-solid fa-user"></i>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
     </a>
-    <a href="contact.html" class="dock-item" data-label="Contact">
-      <i class="fa-solid fa-envelope"></i>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
     </a>
   </nav>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="data/articles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
 </body>
 
 </html>

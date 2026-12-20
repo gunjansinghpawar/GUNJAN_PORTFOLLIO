@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Interactive Security Investigation Labs by Gunjan Singh Pawar — 10 educational SOC and AppSec triage scenarios covering brute force, phishing, PowerShell, API IDOR, SSRF, and spoofed uploads.">
+  <meta name="keywords"
+    content="Cybersecurity Labs, SOC Investigation Exercises, Brute Force Triage, Phishing Analysis, Sysmon Lab, Gunjan Singh Pawar">
+  <meta name="author" content="Gunjan Singh Pawar">
+  <link rel="canonical" href="https://gunjansinghpawar.vercel.com/security-labs.html">
+  <meta property="og:title" content="Interactive Security Investigation Labs | Gunjan Singh Pawar">
+  <meta property="og:description"
+    content="10 controlled educational SOC & AppSec investigation labs with Beginner, Intermediate, and Advanced filters.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gunjansinghpawar.vercel.com/security-labs.html">
+  <title>Cybersecurity Investigation Labs | Gunjan Singh Pawar</title>
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
+  <style>
+    .page-header {
+      padding-top: 150px;
+      padding-bottom: 30px;
+    }
+
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--cyber-cyan);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--cyber-emerald);
+      background: rgba(52, 211, 153, 0.14);
+    }
+
+    .quiz-opt.incorrect {
+      border-color: var(--cyber-red);
+      background: rgba(248, 113, 113, 0.14);
+    }
+
+    @media (max-width: 900px) {
+      .labs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
+  <div class="custom-cursor"></div>
+  <div class="page-transition">
+    <div class="loader-text"><span>L</span><span>A</span><span>B</span><span>S</span></div>
+  </div>
+
+  <nav class="navbar flex-between" aria-label="Primary Navigation">
+    <a href="index.html" class="nav-logo">Gunjan Singh Pawar</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Engineering <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="services.html#fullstack"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-Stack
+            Development</a>
+          <a href="services.html#backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Engineering</a>
+          <a href="system-architecture.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System
+            Architecture</a>
+          <a href="application-security.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Application
+            Security</a>
+          <a href="skills.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technical Skills</a>
+          <a href="projects.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Engineering Projects</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Cybersecurity <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="cybersecurity.html" class="cyber-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Cybersecurity Overview</a>
+          <a href="soc-analyst.html" class="cyber-link"><i class="fa-solid fa-terminal" aria-hidden="true"></i> SOC Analyst
+            Portfolio</a>
+          <a href="security-projects.html" class="cyber-link"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Security Projects</a>
+          <a href="threat-intelligence.html" class="cyber-link"><i class="fa-solid fa-crosshairs"
+              aria-hidden="true"></i> Threat Intelligence</a>
+          <a href="digital-forensics.html" class="cyber-link"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
+            Digital Forensics</a>
+          <a href="malware-analysis.html" class="cyber-link"><i class="fa-solid fa-bug" aria-hidden="true"></i> Malware
+            Analysis</a>
+          <a href="osint.html" class="cyber-link"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> OSINT
+            Investigations</a>
+          <a href="security-research.html" class="cyber-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            Security Research</a>
+          <a href="security-labs.html" class="cyber-link"><i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Cybersecurity Labs</a>
+          <a href="soc-dashboard.html" class="cyber-link"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SOC
+            Dashboard Demo</a>
+          <a href="incident-reports.html" class="cyber-link"><i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            Incident Reports</a>
+        </div>
+      </div>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Technical Blog</a>
+          <a href="certifications.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</a>
+          <a href="security-roadmap.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Learning Roadmap</a>
+          <a href="technical-documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Technical
+            Documentation</a>
+          <a href="index.html#github-activity"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            Activity</a>
+          <a href="resume.html"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume</a>
+        </div>
+      </div>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="nav-icon-btn" data-open-search aria-label="Search site (Ctrl + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+  <div class="fs-menu" aria-label="Mobile Fullscreen Menu">
+    <div class="fs-menu-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <span class="fs-menu-group-label">Engineering</span>
+      <a href="projects.html">Engineering Projects</a>
+      <a href="system-architecture.html">System Architecture</a>
+      <a href="application-security.html">Application Security</a>
+      <a href="skills.html">Technical Skills</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <a href="services.html">Services</a>
+      <span class="fs-menu-group-label">Cybersecurity &amp; SOC</span>
+      <a href="cybersecurity.html">Cybersecurity Overview</a>
+      <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+      <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+      <a href="security-labs.html">Cybersecurity Labs</a>
+      <a href="security-projects.html">Security Projects</a>
+      <a href="threat-intelligence.html">Threat Intelligence</a>
+      <a href="digital-forensics.html">Digital Forensics</a>
+      <a href="malware-analysis.html">Malware Analysis</a>
+      <a href="osint.html">OSINT Investigations</a>
+      <a href="security-research.html">Security Research</a>
+      <a href="incident-reports.html">Incident Reports</a>
+      <span class="fs-menu-group-label">Resources &amp; Connect</span>
+      <a href="blog.html">Technical Blog</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="security-roadmap.html">Learning Roadmap</a>
+      <a href="technical-documentation.html">Technical Docs</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <main id="main-content" class="container" style="padding-bottom:4rem;">
+    <section class="page-header fade-up">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="cybersecurity.html">Cybersecurity</a> <span aria-hidden="true">/</span>
+        <span>Cybersecurity Labs</span>
+      </nav>
+      <div class="sim-banner" role="status">
+        <div>
+          <strong>Controlled Educational Simulations:</strong> All 10 investigation scenarios below use synthetic logs
+          and reserved documentation indicators. They never target external systems.
+        </div>
+        <span class="status-pill status-planned">10 Scenarios</span>
+      </div>
+      <h1 class="title-lg">Interactive Security <span style="color:var(--cyber-cyan);">Investigation Labs</span></h1>
+      <p style="color:var(--text-secondary); max-width:760px; margin-top:0.85rem;">
+        Inspect synthetic evidence, review timelines, classify incidents, and verify defensive containment across
+        Beginner, Intermediate, and Advanced scenarios.
+      </p>
+      <div class="filter-bar" style="justify-content:flex-start; margin-top:1.5rem; margin-bottom:0;">
+        <button type="button" class="filter-btn cyber active" data-diff="all">All Difficulties (10)</button>
+        <button type="button" class="filter-btn cyber" data-diff="Beginner">Beginner</button>
+        <button type="button" class="filter-btn cyber" data-diff="Intermediate">Intermediate</button>
+        <button type="button" class="filter-btn cyber" data-diff="Advanced">Advanced</button>
+      </div>
+    </section>
+
+    <section id="labs-grid" class="labs-grid"></section>
+  </main>
+
+  <div id="lab-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lab-modal-title">
+    <div class="modal-card">
+      <div class="flex-between" style="margin-bottom:1rem; gap:1rem;">
+        <span id="lab-modal-diff" class="cyber-badge">Difficulty</span>
+        <button type="button" id="close-lab-modal" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <h2 id="lab-modal-title" class="title-md" style="text-transform:none; margin-bottom:1rem;"></h2>
+      <div id="lab-modal-body" style="display:flex; flex-direction:column; gap:1rem;"></div>
+    </div>
+  </div>
+
+  <footer class="footer container fade-up">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Gunjan Singh Pawar</div>
+        <p
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 320px; font-size: 0.94rem; line-height: 1.6;">
+          Full-Stack Developer | Cybersecurity &amp; SOC Analyst Track. Building secure systems and defending digital
+          infrastructure from Ahmedabad, India.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Engineering</h4>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="system-architecture.html">System Architecture</a>
+        <a href="application-security.html">Application Security</a>
+        <a href="skills.html">Skills Matrix</a>
+        <a href="services.html">Services</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Cybersecurity</h4>
+        <a href="cybersecurity.html">Cybersecurity Overview</a>
+        <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+        <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+        <a href="security-labs.html">Investigation Labs</a>
+        <a href="security-projects.html">Security Projects</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Research &amp; Docs</h4>
+        <a href="threat-intelligence.html">Threat Intelligence</a>
+        <a href="digital-forensics.html">Digital Forensics</a>
+        <a href="malware-analysis.html">Malware Analysis</a>
+        <a href="osint.html">30 Days of OSINT</a>
+        <a href="security-research.html">Research Hub</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Profile &amp; Connect</h4>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="resume.html">Resume PDF</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom"
+      style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved. Static client-side site with zero exposed credentials.</p>
+    </div>
+  </footer>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
+    </a>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
+    </a>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
+    </a>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="data/labs.js" defer></script>
+  <script src="data/articles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const labs = Array.isArray(window.SECURITY_LABS) ? window.SECURITY_LABS : [];
+      const grid = document.getElementById('labs-grid');
+      const modal = document.getElementById('lab-modal');
+      const closeModal = () => modal.classList.remove('open');
+      document.getElementById('close-lab-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+      const diffCls = (d) => d === 'Beginner' ? 'status-completed' : d === 'Intermediate' ? 'status-learning' : 'status-planned';
+
+      const openLab = (id) => {
+        const lab = labs.find((l) => l.id === id);
+        if (!lab) return;
+        document.getElementById('lab-modal-diff').textContent = `${lab.difficulty} • ${lab.category}`;
+        document.getElementById('lab-modal-title').textContent = lab.title;
+        document.getElementById('lab-modal-body').innerHTML = `
+          <div><h3 style="color:var(--cyber-cyan); font-size:0.95rem;">Scenario Background</h3><p style="color:var(--text-secondary);">${window.escapeHtml(lab.background)}</p></div>
+          <div><h3 style="color:var(--cyber-cyan); font-size:0.95rem;">Investigation Objectives</h3><ul class="case-list">${lab.objectives.map((o) => `<li>${window.escapeHtml(o)}</li>`).join('')}</ul></div>
+          <div><h3 style="color:var(--cyber-cyan); font-size:0.95rem;">Synthetic Evidence &amp; Timeline</h3><ul class="case-list">${lab.evidence.concat(lab.timeline).map((e) => `<li>${window.escapeHtml(e)}</li>`).join('')}</ul></div>
+          <div class="code-wrap">
+            <button type="button" class="copy-code-btn">Copy Logs</button>
+            <pre style="background:#06080b; border:1px solid var(--border-color); border-radius:12px; padding:1rem; font-size:0.78rem; color:#cbd5e1; overflow-x:auto;">${window.escapeHtml(lab.logs)}</pre>
+          </div>
+          <div>
+            <h3 style="color:var(--cyber-cyan); font-size:0.95rem; margin-bottom:0.5rem;">Classify This Scenario</h3>
+            ${lab.classificationOptions.map((o, idx) => `<button type="button" class="quiz-opt" data-opt="${idx}">${window.escapeHtml(o.label)}</button>`).join('')}
+            <p id="lab-quiz-fb" style="font-size:0.88rem; margin-top:0.35rem;"></p>
+          </div>
+          <div><h3 style="color:var(--cyber-cyan); font-size:0.95rem;">Analyst Findings</h3><p style="color:var(--text-secondary);">${window.escapeHtml(lab.findings)}</p></div>
+          <div><h3 style="color:var(--cyber-cyan); font-size:0.95rem;">Recommended Defensive Response</h3><ul class="case-list">${lab.defensiveResponse.map((r) => `<li>${window.escapeHtml(r)}</li>`).join('')}</ul></div>
+          <div><h3 style="color:var(--cyber-cyan); font-size:0.95rem;">MITRE ATT&amp;CK References &amp; Outcomes</h3><div class="tech-badges">${lab.mitreReferences.map((m) => `<span class="badge">${window.escapeHtml(m)}</span>`).join('')}</div><p style="color:var(--text-secondary); margin-top:0.65rem;">${window.escapeHtml(lab.learningOutcomes.join(' '))}</p></div>
+        `;
+
+        document.querySelectorAll('#lab-modal-body .quiz-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const opt = lab.classificationOptions[Number(btn.dataset.opt)];
+            document.querySelectorAll('#lab-modal-body .quiz-opt').forEach((b) => b.classList.remove('correct', 'incorrect'));
+            btn.classList.add(opt.correct ? 'correct' : 'incorrect');
+            const fb = document.getElementById('lab-quiz-fb');
+            fb.style.color = opt.correct ? 'var(--cyber-emerald)' : '#fca5a5';
+            fb.textContent = opt.feedback;
+          });
+        });
+
+        modal.classList.add('open');
+      };
+
+      const render = (diff) => {
+        const list = diff === 'all' ? labs : labs.filter((l) => l.difficulty === diff);
+        grid.innerHTML = list.map((l) => `
+          <article class="sec-lab-card">
+            <div class="flex-between" style="gap:0.5rem;">
+              <span style="font-size:0.78rem; color:var(--cyber-cyan); text-transform:uppercase;">${window.escapeHtml(l.category)}</span>
+              <span class="status-pill ${diffCls(l.difficulty)}">${window.escapeHtml(l.difficulty)}</span>
+            </div>
+            <h2 style="font-size:1.25rem; text-transform:none;">${window.escapeHtml(l.title)}</h2>
+            <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.65; flex:1;">${window.escapeHtml(l.background)}</p>
+            <div class="tech-badges">${l.mitreReferences.slice(0, 2).map((m) => `<span class="badge">${window.escapeHtml(m)}</span>`).join('')}</div>
+            <button type="button" class="btn btn-cyber btn-sm" data-lab-id="${window.escapeHtml(l.id)}" style="align-self:flex-start;">Launch Lab Exercise</button>
+          </article>
+        `).join('');
+        grid.querySelectorAll('[data-lab-id]').forEach((b) => b.addEventListener('click', () => openLab(b.dataset.labId)));
+      };
+
+      render('all');
+      document.querySelectorAll('[data-diff]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-diff]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          render(btn.dataset.diff);
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

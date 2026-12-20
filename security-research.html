@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Cybersecurity Research & Knowledge Hub by Gunjan Singh Pawar — OWASP notes, MITRE ATT&CK studies, SOC case studies, digital forensics, malware notes, and 30 Days of OSINT.">
+  <meta name="keywords"
+    content="Cybersecurity Research, OWASP Notes, MITRE ATT&CK Studies, SOC Investigation Case Studies, 30 Days of OSINT, Gunjan Singh Pawar">
+  <meta name="author" content="Gunjan Singh Pawar">
+  <link rel="canonical" href="https://gunjansinghpawar.vercel.com/security-research.html">
+  <meta property="og:title" content="Cybersecurity Research &amp; Knowledge Hub | Gunjan Singh Pawar">
+  <meta property="og:description"
+    content="Technical write-ups, OWASP & MITRE ATT&CK notes, and structured OSINT curriculum.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gunjansinghpawar.vercel.com/security-research.html">
+  <title>Cybersecurity Research &amp; Knowledge Hub | Gunjan Singh Pawar</title>
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
+  <style>
+    .page-header {
+      padding-top: 150px;
+      padding-bottom: 35px;
+    }
+
+    .osint-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .osint-card {
+      background: rgba(15, 17, 22, 0.92);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
+  <div class="custom-cursor"></div>
+  <div class="page-transition">
+    <div class="loader-text">
+      <span>R</span><span>E</span><span>S</span><span>E</span><span>A</span><span>R</span><span>C</span><span>H</span>
+    </div>
+  </div>
+
+  <nav class="navbar flex-between" aria-label="Primary Navigation">
+    <a href="index.html" class="nav-logo">Gunjan Singh Pawar</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Engineering <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="services.html#fullstack"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-Stack
+            Development</a>
+          <a href="services.html#backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Engineering</a>
+          <a href="system-architecture.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System
+            Architecture</a>
+          <a href="application-security.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Application
+            Security</a>
+          <a href="skills.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technical Skills</a>
+          <a href="projects.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Engineering Projects</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Cybersecurity <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="cybersecurity.html" class="cyber-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Cybersecurity Overview</a>
+          <a href="soc-analyst.html" class="cyber-link"><i class="fa-solid fa-terminal" aria-hidden="true"></i> SOC Analyst
+            Portfolio</a>
+          <a href="security-projects.html" class="cyber-link"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Security Projects</a>
+          <a href="threat-intelligence.html" class="cyber-link"><i class="fa-solid fa-crosshairs"
+              aria-hidden="true"></i> Threat Intelligence</a>
+          <a href="digital-forensics.html" class="cyber-link"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
+            Digital Forensics</a>
+          <a href="malware-analysis.html" class="cyber-link"><i class="fa-solid fa-bug" aria-hidden="true"></i> Malware
+            Analysis</a>
+          <a href="osint.html" class="cyber-link"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> OSINT
+            Investigations</a>
+          <a href="security-research.html" class="cyber-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            Security Research</a>
+          <a href="security-labs.html" class="cyber-link"><i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Cybersecurity Labs</a>
+          <a href="soc-dashboard.html" class="cyber-link"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SOC
+            Dashboard Demo</a>
+          <a href="incident-reports.html" class="cyber-link"><i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            Incident Reports</a>
+        </div>
+      </div>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Technical Blog</a>
+          <a href="certifications.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</a>
+          <a href="security-roadmap.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Learning Roadmap</a>
+          <a href="technical-documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Technical
+            Documentation</a>
+          <a href="index.html#github-activity"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            Activity</a>
+          <a href="resume.html"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume</a>
+        </div>
+      </div>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="nav-icon-btn" data-open-search aria-label="Search site (Ctrl + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+  <div class="fs-menu" aria-label="Mobile Fullscreen Menu">
+    <div class="fs-menu-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <span class="fs-menu-group-label">Engineering</span>
+      <a href="projects.html">Engineering Projects</a>
+      <a href="system-architecture.html">System Architecture</a>
+      <a href="application-security.html">Application Security</a>
+      <a href="skills.html">Technical Skills</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <a href="services.html">Services</a>
+      <span class="fs-menu-group-label">Cybersecurity &amp; SOC</span>
+      <a href="cybersecurity.html">Cybersecurity Overview</a>
+      <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+      <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+      <a href="security-labs.html">Cybersecurity Labs</a>
+      <a href="security-projects.html">Security Projects</a>
+      <a href="threat-intelligence.html">Threat Intelligence</a>
+      <a href="digital-forensics.html">Digital Forensics</a>
+      <a href="malware-analysis.html">Malware Analysis</a>
+      <a href="osint.html">OSINT Investigations</a>
+      <a href="security-research.html">Security Research</a>
+      <a href="incident-reports.html">Incident Reports</a>
+      <span class="fs-menu-group-label">Resources &amp; Connect</span>
+      <a href="blog.html">Technical Blog</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="security-roadmap.html">Learning Roadmap</a>
+      <a href="technical-documentation.html">Technical Docs</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header container fade-up">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="cybersecurity.html">Cybersecurity</a> <span aria-hidden="true">/</span>
+        <span>Research &amp; Knowledge Hub</span>
+      </nav>
+      <span class="cyber-badge" style="margin-bottom:1rem;">PhD-Track Study &amp; Knowledge Hub</span>
+      <h1 class="title-lg">Cybersecurity Research &amp; <span style="color:var(--cyber-cyan);">Knowledge Hub</span></h1>
+      <p style="color:var(--text-secondary); max-width:780px; margin-top:0.9rem;">
+        Security research articles, OWASP &amp; MITRE ATT&amp;CK notes, digital forensics &amp; malware notes, and my 30
+        Days of OSINT curriculum.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem;">
+        <a href="osint.html" class="btn btn-cyber btn-sm">Open Full 30 Days of OSINT</a>
+        <a href="incident-reports.html" class="btn btn-outline btn-sm">Incident Reports</a>
+        <a href="technical-documentation.html" class="btn btn-outline btn-sm">Technical Documentation</a>
+      </div>
+    </section>
+
+    <section class="container" style="margin-bottom:4rem;">
+      <div style="display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:center; margin-bottom:1.5rem;">
+        <div class="filter-bar" id="hub-filters" style="justify-content:flex-start; margin-bottom:0;"></div>
+        <input type="search" id="hub-search" class="soc-input" placeholder="Search research notes..."
+          aria-label="Search research articles" style="min-width:240px;">
+      </div>
+      <div id="hub-articles-grid" class="osint-grid"></div>
+    </section>
+  </main>
+
+  <div id="research-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="res-modal-title">
+    <div class="modal-card">
+      <div class="flex-between" style="margin-bottom:1rem; gap:1rem;">
+        <span id="res-modal-cat" class="cyber-badge">Category</span>
+        <button type="button" id="close-res-modal" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <h2 id="res-modal-title" class="title-md" style="text-transform:none; margin-bottom:0.75rem;"></h2>
+      <div id="res-modal-body" style="display:flex; flex-direction:column; gap:1rem;"></div>
+    </div>
+  </div>
+
+  <footer class="footer container fade-up">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Gunjan Singh Pawar</div>
+        <p
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 320px; font-size: 0.94rem; line-height: 1.6;">
+          Full-Stack Developer | Cybersecurity &amp; SOC Analyst Track. Building secure systems and defending digital
+          infrastructure from Ahmedabad, India.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Engineering</h4>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="system-architecture.html">System Architecture</a>
+        <a href="application-security.html">Application Security</a>
+        <a href="skills.html">Skills Matrix</a>
+        <a href="services.html">Services</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Cybersecurity</h4>
+        <a href="cybersecurity.html">Cybersecurity Overview</a>
+        <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+        <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+        <a href="security-labs.html">Investigation Labs</a>
+        <a href="security-projects.html">Security Projects</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Research &amp; Docs</h4>
+        <a href="threat-intelligence.html">Threat Intelligence</a>
+        <a href="digital-forensics.html">Digital Forensics</a>
+        <a href="malware-analysis.html">Malware Analysis</a>
+        <a href="osint.html">30 Days of OSINT</a>
+        <a href="security-research.html">Research Hub</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Profile &amp; Connect</h4>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="resume.html">Resume PDF</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom"
+      style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved. Static client-side site with zero exposed credentials.</p>
+    </div>
+  </footer>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
+    </a>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
+    </a>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
+    </a>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="data/articles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const articles = Array.isArray(window.PORTFOLIO_ARTICLES) ? window.PORTFOLIO_ARTICLES : [];
+      const cats = ['All', 'Cybersecurity', 'SOC Analysis', 'Digital Forensics', 'Threat Intelligence', 'SaaS Engineering', 'Backend Architecture'];
+      let activeCat = 'All';
+
+      const modal = document.getElementById('research-modal');
+      const closeModal = () => modal.classList.remove('open');
+      document.getElementById('close-res-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      const openArticle = (id) => {
+        const a = articles.find((x) => x.id === id);
+        if (!a) return;
+        document.getElementById('res-modal-cat').textContent = a.category;
+        document.getElementById('res-modal-title').textContent = a.title;
+        document.getElementById('res-modal-body').innerHTML = `
+          <p style="color:var(--text-primary); line-height:1.7;">${window.escapeHtml(a.summary)}</p>
+          ${(a.sections || []).map((s) => `<div><h3 style="color:var(--cyber-cyan); font-size:1rem; margin-bottom:0.35rem;">${window.escapeHtml(s.heading)}</h3><p style="color:var(--text-secondary); line-height:1.7;">${window.escapeHtml(s.body)}</p></div>`).join('')}
+          ${Array.isArray(a.references) ? `<div><h4 style="font-size:0.85rem; margin-bottom:0.35rem;">References</h4><ul class="case-list">${a.references.map((r) => `<li>${window.escapeHtml(r)}</li>`).join('')}</ul></div>` : ''}
+        `;
+        modal.classList.add('open');
+      };
+
+      const render = () => {
+        const q = (document.getElementById('hub-search').value || '').trim().toLowerCase();
+        const list = articles.filter((a) => {
+          const cOk = activeCat === 'All' || a.category === activeCat;
+          const qOk = !q || `${a.title} ${a.summary} ${(a.tags || []).join(' ')}`.toLowerCase().includes(q);
+          return cOk && qOk;
+        });
+
+        document.getElementById('hub-articles-grid').innerHTML = list.map((a) => `
+          <article class="osint-card">
+            <div class="flex-between" style="gap:0.5rem; flex-wrap:wrap;">
+              <span class="cyber-badge">${window.escapeHtml(a.category)}</span>
+              <span style="font-size:0.78rem; color:var(--text-secondary);">${window.escapeHtml(a.readTime)}</span>
+            </div>
+            <h2 style="font-size:1.22rem; text-transform:none;">${window.escapeHtml(a.title)}</h2>
+            <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.65; flex:1;">${window.escapeHtml(a.summary)}</p>
+            <button type="button" class="read-more" data-art-id="${window.escapeHtml(a.id)}" style="align-self:flex-start;">Read Write-Up</button>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('[data-art-id]').forEach((b) => b.addEventListener('click', () => openArticle(b.dataset.artId)));
+      };
+
+      const fMount = document.getElementById('hub-filters');
+      fMount.innerHTML = cats.map((c, i) => `<button type="button" class="filter-btn cyber ${i === 0 ? 'active' : ''}" data-c="${window.escapeHtml(c)}">${window.escapeHtml(c)}</button>`).join('');
+      fMount.querySelectorAll('[data-c]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          fMount.querySelectorAll('[data-c]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCat = btn.dataset.c;
+          render();
+        });
+      });
+      document.getElementById('hub-search').addEventListener('input', render);
+      render();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,71 +1,59 @@
 document.addEventListener('DOMContentLoaded', () => {
-  
-  // Only initialize on mobile screens
-  if (window.innerWidth > 1200) return;
-
   const mobileDock = document.getElementById('mobileDock');
-  const dockExplore = document.getElementById('dockExplore');
-  const exploreMenu = document.getElementById('mobileExploreMenu');
-  const dockItems = document.querySelectorAll('.dock-item');
-  let isMenuOpen = false;
+  if (!mobileDock) return;
+
+  const dockItems = mobileDock.querySelectorAll('.dock-item, .dock-explore');
   let lastScrollY = window.scrollY;
   let scrollTimeout;
 
-  if (!mobileDock || !dockExplore || !exploreMenu) return;
-
-  // 1. Set Active Link in Dock
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  
-  dockItems.forEach(item => {
+  const securityPages = new Set([
+    'cybersecurity.html',
+    'soc-analyst.html',
+    'security-projects.html',
+    'security-labs.html',
+    'threat-intelligence.html',
+    'digital-forensics.html',
+    'malware-analysis.html',
+    'osint.html',
+    'security-research.html',
+    'application-security.html',
+    'security-roadmap.html',
+    'soc-dashboard.html',
+    'incident-reports.html'
+  ]);
+  const workPages = new Set(['projects.html', 'project-detail.html', 'system-architecture.html']);
+
+  dockItems.forEach((item) => {
     const href = item.getAttribute('href');
-    if (href === currentPath) {
+    const isMatch =
+      href === currentPath ||
+      (workPages.has(currentPath) && href === 'projects.html') ||
+      (securityPages.has(currentPath) && href === 'cybersecurity.html');
+
+    if (isMatch) {
       item.classList.add('active');
     } else {
       item.classList.remove('active');
     }
   });
 
-  // Also set active state in explore menu cards
-  const exploreCards = document.querySelectorAll('.explore-card');
-  exploreCards.forEach(card => {
-      const href = card.getAttribute('href');
-      if (href === currentPath) {
-          card.classList.add('active-page');
-      }
-  });
-
-
-  // 2. Smart Scroll Hide/Show for Dock
   window.addEventListener('scroll', () => {
+    if (window.innerWidth > 1200) return;
 
     const currentScrollY = window.scrollY;
-    
-    // Clear the timeout
     clearTimeout(scrollTimeout);
 
-    // If scrolling down and past 100px, hide dock
     if (currentScrollY > lastScrollY && currentScrollY > 100) {
       mobileDock.classList.add('dock-hidden');
-    } 
-    // If scrolling up, show dock
-    else if (currentScrollY < lastScrollY) {
+    } else if (currentScrollY < lastScrollY) {
       mobileDock.classList.remove('dock-hidden');
     }
 
     lastScrollY = currentScrollY;
 
-    // Optional: show dock when scrolling stops for a while
     scrollTimeout = setTimeout(() => {
       mobileDock.classList.remove('dock-hidden');
-    }, 1500); // Reappear after 1.5s of no scrolling
-    
+    }, 1500);
   }, { passive: true });
-
-  // Handle window resize (destroy/reinit conceptually)
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 1200 && isMenuOpen) {
-      closeMenu();
-    }
-  });
-
 });

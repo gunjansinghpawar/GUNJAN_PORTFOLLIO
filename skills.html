@@ -5,176 +5,205 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Technical skills and expertise of Gunjan Singh Pawar, featuring deep knowledge in React.js, Next.js, Node.js, Express, MongoDB, and Tailwind CSS.">
+    content="Searchable and filterable 13-category technical skills matrix of Gunjan Singh Pawar connecting engineering and cybersecurity competencies directly to verified projects and labs.">
   <meta name="keywords"
-    content="Gunjan Singh Pawar Skills, React Developer Skills, Node.js Expertise, Web Development Tech Stack">
+    content="Gunjan Singh Pawar Skills Matrix, Frontend, Backend, Database Engineering, System Architecture, Application Security, SOC, Forensics">
   <meta name="author" content="Gunjan Singh Pawar">
-  <meta property="og:title" content="Skills | Gunjan Singh Pawar">
+  <link rel="canonical" href="https://gunjansinghpawar.vercel.com/skills.html">
+  <meta property="og:title" content="Technical Competency Matrix | Gunjan Singh Pawar">
   <meta property="og:description"
-    content="Explore the tech stack and tools used by Gunjan Singh Pawar to build premium web applications.">
+    content="13-category engineering and cybersecurity competency matrix linked to verified projects and labs.">
   <meta property="og:type" content="website">
-  <title>Skills | Gunjan Pawar</title>
-  <link rel="icon" type="image/x-icon" href="LOGO.SVG.svg">
+  <meta property="og:url" content="https://gunjansinghpawar.vercel.com/skills.html">
+  <title>Technical Competency Matrix | Gunjan Singh Pawar</title>
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
   <style>
     .page-header {
       padding-top: 150px;
-      padding-bottom: 50px;
+      padding-bottom: 35px;
     }
 
-    /* Responsive adjustments for modern skills grid are handled by auto-fill in style.css */
-    @media (max-width: 768px) {
-      .skills-category-title {
-        font-size: 1.2rem;
-      }
+    .skill-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
 
-      .skills-marquee span {
-        font-size: 2rem;
-      }
+    .skill-item-card {
+      background: rgba(18, 18, 22, 0.88);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .skill-item-card:hover {
+      border-color: rgba(209, 255, 66, 0.4);
+    }
+
+    .skill-item-card.cyber:hover {
+      border-color: rgba(56, 189, 248, 0.45);
     }
   </style>
 </head>
 
 <body>
-  <div class="particles-bg"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
   <div class="custom-cursor"></div>
   <div class="page-transition">
     <div class="loader-text"><span>S</span><span>K</span><span>I</span><span>L</span><span>L</span><span>S</span></div>
   </div>
 
-  <nav class="navbar flex-between">
+  <nav class="navbar flex-between" aria-label="Primary Navigation">
     <a href="index.html" class="nav-logo">Gunjan Singh Pawar</a>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Engineering <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="services.html#fullstack"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-Stack
+            Development</a>
+          <a href="services.html#backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Engineering</a>
+          <a href="system-architecture.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System
+            Architecture</a>
+          <a href="application-security.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Application
+            Security</a>
+          <a href="skills.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technical Skills</a>
+          <a href="projects.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Engineering Projects</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Cybersecurity <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="cybersecurity.html" class="cyber-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Cybersecurity Overview</a>
+          <a href="soc-analyst.html" class="cyber-link"><i class="fa-solid fa-terminal" aria-hidden="true"></i> SOC Analyst
+            Portfolio</a>
+          <a href="security-projects.html" class="cyber-link"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Security Projects</a>
+          <a href="threat-intelligence.html" class="cyber-link"><i class="fa-solid fa-crosshairs"
+              aria-hidden="true"></i> Threat Intelligence</a>
+          <a href="digital-forensics.html" class="cyber-link"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
+            Digital Forensics</a>
+          <a href="malware-analysis.html" class="cyber-link"><i class="fa-solid fa-bug" aria-hidden="true"></i> Malware
+            Analysis</a>
+          <a href="osint.html" class="cyber-link"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> OSINT
+            Investigations</a>
+          <a href="security-research.html" class="cyber-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            Security Research</a>
+          <a href="security-labs.html" class="cyber-link"><i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Cybersecurity Labs</a>
+          <a href="soc-dashboard.html" class="cyber-link"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SOC
+            Dashboard Demo</a>
+          <a href="incident-reports.html" class="cyber-link"><i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            Incident Reports</a>
+        </div>
+      </div>
       <a href="projects.html">Projects</a>
-      <a href="skills.html" class="active">Skills</a>
-      <a href="special.html">Journey</a>
       <a href="experience.html">Experience</a>
-      <a href="services.html">Services</a>
+      <a href="education.html">Education</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Technical Blog</a>
+          <a href="certifications.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</a>
+          <a href="security-roadmap.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Learning Roadmap</a>
+          <a href="technical-documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Technical
+            Documentation</a>
+          <a href="index.html#github-activity"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            Activity</a>
+          <a href="resume.html"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume</a>
+        </div>
+      </div>
       <a href="contact.html">Contact</a>
     </div>
-    <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+    <div class="nav-actions">
+      <button type="button" class="nav-icon-btn" data-open-search aria-label="Search site (Ctrl + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
   </nav>
-
-  <div class="fs-menu">
+  <div class="fs-menu" aria-label="Mobile Fullscreen Menu">
     <div class="fs-menu-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="skills.html" class="active">Skills</a>
-      <a href="special.html">Journey</a>
+      <span class="fs-menu-group-label">Engineering</span>
+      <a href="projects.html">Engineering Projects</a>
+      <a href="system-architecture.html">System Architecture</a>
+      <a href="application-security.html">Application Security</a>
+      <a href="skills.html">Technical Skills</a>
       <a href="experience.html">Experience</a>
       <a href="education.html">Education</a>
-      <a href="certifications.html">Certifications</a>
       <a href="services.html">Services</a>
-      <a href="blog.html">Blog</a>
+      <span class="fs-menu-group-label">Cybersecurity &amp; SOC</span>
+      <a href="cybersecurity.html">Cybersecurity Overview</a>
+      <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+      <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+      <a href="security-labs.html">Cybersecurity Labs</a>
+      <a href="security-projects.html">Security Projects</a>
+      <a href="threat-intelligence.html">Threat Intelligence</a>
+      <a href="digital-forensics.html">Digital Forensics</a>
+      <a href="malware-analysis.html">Malware Analysis</a>
+      <a href="osint.html">OSINT Investigations</a>
+      <a href="security-research.html">Security Research</a>
+      <a href="incident-reports.html">Incident Reports</a>
+      <span class="fs-menu-group-label">Resources &amp; Connect</span>
+      <a href="blog.html">Technical Blog</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="security-roadmap.html">Learning Roadmap</a>
+      <a href="technical-documentation.html">Technical Docs</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </div>
   </div>
 
-  <main>
+  <main id="main-content">
     <section class="page-header container fade-up">
-      <h1 class="title-lg">Tech <span class="text-accent">Stack</span></h1>
-      <p style="color: var(--text-secondary); max-width: 600px; margin: 1rem 0;">Technologies and tools I use to bring
-        ideas to life, from pixel-perfect frontends to robust backend architectures.</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Skills Matrix</span>
+      </nav>
+      <h1 class="title-lg">Technical <span class="text-accent">Competency Matrix</span></h1>
+      <p style="color: var(--text-secondary); max-width: 780px; margin: 0.9rem 0;">
+        13 engineering and cybersecurity categories using factual proficiency labels (<em>Hands-on Experience</em>,
+        <em>Currently Learning</em>, <em>Familiar With</em>, <em>Planned Learning</em>) linked directly to source
+        evidence.
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:center; margin-top:1.75rem;">
+        <div class="filter-bar" style="justify-content:flex-start; margin-bottom:0;">
+          <button type="button" class="filter-btn active" data-skill-filter="all">All 13 Categories</button>
+          <button type="button" class="filter-btn" data-skill-filter="engineering">Software &amp; AI
+            Engineering</button>
+          <button type="button" class="filter-btn cyber" data-skill-filter="security">Cybersecurity &amp; SOC</button>
+        </div>
+        <input type="search" id="skill-search" class="soc-input" placeholder="Search skills or projects..."
+          aria-label="Search skills" style="min-width:250px;">
+      </div>
     </section>
 
-    <!-- Infinite Scrolling Marquee -->
-    <div class="skills-marquee-container fade-up" style="animation-delay: 0.1s">
-      <div class="skills-marquee">
-        <span>React.js</span>
-        <span>Node.js</span>
-        <span>Next.js</span>
-        <span>MongoDB</span>
-        <span>TypeScript</span>
-        <span>TailwindCSS</span>
-        <span>PostgreSQL</span>
-        <span>Docker</span>
-        <!-- Duplicated for infinite scroll effect -->
-        <span>React.js</span>
-        <span>Node.js</span>
-        <span>Next.js</span>
-        <span>MongoDB</span>
-        <span>TypeScript</span>
-        <span>TailwindCSS</span>
-        <span>PostgreSQL</span>
-        <span>Docker</span>
-      </div>
-    </div>
-
-    <section class="section container">
-
-      <!-- Category 1: Frontend -->
-      <div class="skills-category fade-up" style="animation-delay: 0.2s">
-        <h2 class="skills-category-title">
-          <i class="fa-solid fa-desktop"></i> Frontend Engineering
-        </h2>
-        <div class="skills-category-grid">
-          <div class="modern-skill-card" data-color="react">
-            <i class="fa-brands fa-react"></i>
-            <h3>React.js</h3>
-          </div>
-          <div class="modern-skill-card" data-color="next">
-            <i class="fa-brands fa-react"></i>
-            <h3>Next.js</h3>
-          </div>
-          <div class="modern-skill-card" data-color="ts">
-            <i class="fa-brands fa-js"></i>
-            <h3>TypeScript</h3>
-          </div>
-          <div class="modern-skill-card" data-color="tailwind">
-            <i class="fa-solid fa-wind"></i>
-            <h3>Tailwind CSS</h3>
-          </div>
-        </div>
-      </div>
-
-      <!-- Category 2: Backend -->
-      <div class="skills-category fade-up" style="animation-delay: 0.3s">
-        <h2 class="skills-category-title">
-          <i class="fa-solid fa-server"></i> Backend & Database
-        </h2>
-        <div class="skills-category-grid">
-          <div class="modern-skill-card" data-color="node">
-            <i class="fa-brands fa-node-js"></i>
-            <h3>Node.js & Express</h3>
-          </div>
-          <div class="modern-skill-card" data-color="mongo">
-            <i class="fa-solid fa-leaf"></i>
-            <h3>MongoDB</h3>
-          </div>
-          <div class="modern-skill-card" data-color="postgres">
-            <i class="fa-solid fa-database"></i>
-            <h3>PostgreSQL / Prisma</h3>
-          </div>
-        </div>
-      </div>
-
-      <!-- Category 3: Tools -->
-      <div class="skills-category fade-up" style="animation-delay: 0.4s">
-        <h2 class="skills-category-title">
-          <i class="fa-solid fa-toolbox"></i> Tools & Platforms
-        </h2>
-        <div class="skills-category-grid">
-          <div class="modern-skill-card" data-color="git">
-            <i class="fa-brands fa-git-alt"></i>
-            <h3>Git & GitHub</h3>
-          </div>
-          <div class="modern-skill-card" data-color="docker">
-            <i class="fa-brands fa-docker"></i>
-            <h3>Docker</h3>
-          </div>
-          <div class="modern-skill-card" data-color="figma">
-            <i class="fa-brands fa-figma"></i>
-            <h3>Figma</h3>
-          </div>
-        </div>
-      </div>
-
+    <section class="section container" style="padding-top: 1.5rem;">
+      <div id="skills-mount"></div>
     </section>
   </main>
 
@@ -183,71 +212,148 @@
       <div class="footer-brand">
         <div class="nav-logo">Gunjan Singh Pawar</div>
         <p
-          style="color: var(--text-secondary); margin-top: 1rem; max-width: 300px; font-size: 0.95rem; line-height: 1.6;">
-          Building scalable, high-performance digital experiences with modern web technologies. Transforming complex
-          problems into elegant solutions.
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 320px; font-size: 0.94rem; line-height: 1.6;">
+          Full-Stack Developer | Cybersecurity &amp; SOC Analyst Track. Building secure systems and defending digital
+          infrastructure from Ahmedabad, India.
         </p>
       </div>
       <div class="footer-links-col">
-        <h4>Navigation</h4>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Me</a>
-        <a href="projects.html">Projects</a>
-        <a href="skills.html">Skills</a>
-        <a href="special.html">Journey</a>
-      </div>
-      <div class="footer-links-col">
-        <h4>Experience</h4>
-        <a href="experience.html">Work Experience</a>
-        <a href="education.html">Education</a>
-        <a href="certifications.html">Certifications</a>
-        <a href="resume.html">Resume</a>
-      </div>
-      <div class="footer-links-col">
-        <h4>Connect</h4>
-        <a href="contact.html">Contact</a>
+        <h4>Engineering</h4>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="system-architecture.html">System Architecture</a>
+        <a href="application-security.html">Application Security</a>
+        <a href="skills.html">Skills Matrix</a>
         <a href="services.html">Services</a>
-        <a href="blog.html">Blog</a>
       </div>
       <div class="footer-links-col">
-        <h4>Socials</h4>
-        <a href="https://github.com/gunjansinghpawar" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/gunjansinghpawar/" target="_blank">LinkedIn</a>
-        <a href="mailto:gunjansinghpawar@gmail.com">Email</a>
+        <h4>Cybersecurity</h4>
+        <a href="cybersecurity.html">Cybersecurity Overview</a>
+        <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+        <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+        <a href="security-labs.html">Investigation Labs</a>
+        <a href="security-projects.html">Security Projects</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Research &amp; Docs</h4>
+        <a href="threat-intelligence.html">Threat Intelligence</a>
+        <a href="digital-forensics.html">Digital Forensics</a>
+        <a href="malware-analysis.html">Malware Analysis</a>
+        <a href="osint.html">30 Days of OSINT</a>
+        <a href="security-research.html">Research Hub</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Profile &amp; Connect</h4>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="resume.html">Resume PDF</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
     <div class="footer-bottom"
       style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
-      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved.</p>
+      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved. Static client-side site with zero exposed credentials.</p>
     </div>
   </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/mobile-nav.js"></script>
-  <script src="js/animations.js"></script>
-
-  <!-- Mobile Dock Navigation -->
-  <nav class="mobile-dock" id="mobileDock">
-    <a href="projects.html" class="dock-item" data-label="Work">
-      <i class="fa-solid fa-briefcase"></i>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
     </a>
-    <a href="skills.html" class="dock-item" data-label="Skills">
-      <i class="fa-solid fa-code"></i>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
     </a>
-    <a href="index.html" class="dock-explore" id="dockHome" aria-label="Home">
-      <i class="fa-solid fa-house"></i>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
     </a>
-    <a href="about.html" class="dock-item" data-label="About">
-      <i class="fa-solid fa-user"></i>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
     </a>
-    <a href="contact.html" class="dock-item" data-label="Contact">
-      <i class="fa-solid fa-envelope"></i>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
     </a>
   </nav>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="data/skills.js" defer></script>
+  <script src="data/articles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('skills-mount');
+      const searchInput = document.getElementById('skill-search');
+      const categories = Array.isArray(window.PORTFOLIO_SKILLS) ? window.PORTFOLIO_SKILLS : [];
+      let activeDomain = 'all';
+
+      const render = () => {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const filteredCats = categories
+          .filter((cat) => activeDomain === 'all' || cat.domain === activeDomain)
+          .map((cat) => {
+            if (!q) return cat;
+            const matchingItems = cat.items.filter(
+              (it) =>
+                it.name.toLowerCase().includes(q) ||
+                it.evidence.toLowerCase().includes(q) ||
+                cat.title.toLowerCase().includes(q)
+            );
+            return matchingItems.length ? { ...cat, items: matchingItems } : null;
+          })
+          .filter(Boolean);
+
+        if (!filteredCats.length) {
+          mount.innerHTML = `<p style="color:var(--text-secondary);">No matching skills found for "${window.escapeHtml(searchInput.value)}".</p>`;
+          return;
+        }
+
+        mount.innerHTML = filteredCats.map((cat) => `
+          <div class="skills-category">
+            <h2 class="skills-category-title" style="${cat.domain === 'security' ? 'border-bottom-color: rgba(56,189,248,0.25);' : ''}">
+              <i class="${window.escapeHtml(cat.icon)}" aria-hidden="true" style="${cat.domain === 'security' ? 'color:var(--cyber-cyan);' : ''}"></i>
+              ${window.escapeHtml(cat.title)}
+            </h2>
+            <p style="color:var(--text-secondary); margin-bottom:1.35rem; max-width:760px;">${window.escapeHtml(cat.description)}</p>
+            <div class="skill-matrix-grid">
+              ${cat.items.map((item) => `
+                <article class="skill-item-card ${cat.domain === 'security' ? 'cyber' : ''}">
+                  <div class="flex-between" style="gap:0.5rem; flex-wrap:wrap;">
+                    <h3 style="font-size:1rem; text-transform:none; color:var(--text-primary);">${window.escapeHtml(item.name)}</h3>
+                    <span class="status-pill ${window.escapeHtml(item.badgeClass)}">${window.escapeHtml(item.level)}</span>
+                  </div>
+                  <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.55; flex:1;">${window.escapeHtml(item.evidence)}</p>
+                  ${Array.isArray(item.related) && item.related.length ? `
+                    <div style="display:flex; flex-wrap:wrap; gap:0.4rem; padding-top:0.5rem; border-top:1px solid var(--border-color);">
+                      ${item.related.map((r) => `<a href="${window.escapeHtml(r.url)}" class="btn btn-outline btn-sm" style="padding:0.25rem 0.65rem; font-size:0.7rem;">${window.escapeHtml(r.label)}</a>`).join('')}
+                    </div>
+                  ` : ''}
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      };
+
+      render();
+      searchInput.addEventListener('input', render);
+      document.querySelectorAll('[data-skill-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-skill-filter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeDomain = btn.dataset.skillFilter;
+          render();
+        });
+      });
+    });
+  </script>
 </body>
 
 </html>

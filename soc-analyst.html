@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="SOC Analyst Portfolio of Gunjan Singh Pawar — SOC responsibilities, 8-step investigation lifecycle, 8 security frameworks, categorized 7-group security toolkit, and SOC career roadmap.">
+  <meta name="keywords"
+    content="SOC Analyst Portfolio, Security Operations, MITRE ATT&CK, NIST CSF, Cyber Kill Chain, Splunk, Wazuh, Wireshark, Sysmon">
+  <meta name="author" content="Gunjan Singh Pawar">
+  <link rel="canonical" href="https://gunjansinghpawar.vercel.com/soc-analyst.html">
+  <meta property="og:title" content="SOC Analyst Portfolio | Gunjan Singh Pawar">
+  <meta property="og:description"
+    content="Real-world SOC workflows, security frameworks, categorized toolkit, and learning roadmap.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gunjansinghpawar.vercel.com/soc-analyst.html">
+  <title>SOC Analyst Portfolio | Gunjan Singh Pawar</title>
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
+  <style>
+    .page-header {
+      padding-top: 150px;
+      padding-bottom: 35px;
+    }
+
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .toolkit-card {
+      background: rgba(16, 18, 23, 0.9);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.6rem;
+    }
+
+    .toolkit-item {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .toolkit-item:last-child {
+      border-bottom: none;
+    }
+
+    .resp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
+  <div class="custom-cursor"></div>
+  <div class="page-transition">
+    <div class="loader-text"><span>S</span><span>O</span><span>C</span> &nbsp;
+      <span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span>O</span>
+    </div>
+  </div>
+
+  <nav class="navbar flex-between" aria-label="Primary Navigation">
+    <a href="index.html" class="nav-logo">Gunjan Singh Pawar</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Engineering <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="services.html#fullstack"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-Stack
+            Development</a>
+          <a href="services.html#backend"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Engineering</a>
+          <a href="system-architecture.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System
+            Architecture</a>
+          <a href="application-security.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Application
+            Security</a>
+          <a href="skills.html"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Technical Skills</a>
+          <a href="projects.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Engineering Projects</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Cybersecurity <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="cybersecurity.html" class="cyber-link"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Cybersecurity Overview</a>
+          <a href="soc-analyst.html" class="cyber-link"><i class="fa-solid fa-terminal" aria-hidden="true"></i> SOC Analyst
+            Portfolio</a>
+          <a href="security-projects.html" class="cyber-link"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Security Projects</a>
+          <a href="threat-intelligence.html" class="cyber-link"><i class="fa-solid fa-crosshairs"
+              aria-hidden="true"></i> Threat Intelligence</a>
+          <a href="digital-forensics.html" class="cyber-link"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
+            Digital Forensics</a>
+          <a href="malware-analysis.html" class="cyber-link"><i class="fa-solid fa-bug" aria-hidden="true"></i> Malware
+            Analysis</a>
+          <a href="osint.html" class="cyber-link"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> OSINT
+            Investigations</a>
+          <a href="security-research.html" class="cyber-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            Security Research</a>
+          <a href="security-labs.html" class="cyber-link"><i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Cybersecurity Labs</a>
+          <a href="soc-dashboard.html" class="cyber-link"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SOC
+            Dashboard Demo</a>
+          <a href="incident-reports.html" class="cyber-link"><i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            Incident Reports</a>
+        </div>
+      </div>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Technical Blog</a>
+          <a href="certifications.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</a>
+          <a href="security-roadmap.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Learning Roadmap</a>
+          <a href="technical-documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Technical
+            Documentation</a>
+          <a href="index.html#github-activity"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            Activity</a>
+          <a href="resume.html"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume</a>
+        </div>
+      </div>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="nav-icon-btn" data-open-search aria-label="Search site (Ctrl + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+  <div class="fs-menu" aria-label="Mobile Fullscreen Menu">
+    <div class="fs-menu-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <span class="fs-menu-group-label">Engineering</span>
+      <a href="projects.html">Engineering Projects</a>
+      <a href="system-architecture.html">System Architecture</a>
+      <a href="application-security.html">Application Security</a>
+      <a href="skills.html">Technical Skills</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <a href="services.html">Services</a>
+      <span class="fs-menu-group-label">Cybersecurity &amp; SOC</span>
+      <a href="cybersecurity.html">Cybersecurity Overview</a>
+      <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+      <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+      <a href="security-labs.html">Cybersecurity Labs</a>
+      <a href="security-projects.html">Security Projects</a>
+      <a href="threat-intelligence.html">Threat Intelligence</a>
+      <a href="digital-forensics.html">Digital Forensics</a>
+      <a href="malware-analysis.html">Malware Analysis</a>
+      <a href="osint.html">OSINT Investigations</a>
+      <a href="security-research.html">Security Research</a>
+      <a href="incident-reports.html">Incident Reports</a>
+      <span class="fs-menu-group-label">Resources &amp; Connect</span>
+      <a href="blog.html">Technical Blog</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="security-roadmap.html">Learning Roadmap</a>
+      <a href="technical-documentation.html">Technical Docs</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header container fade-up">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="cybersecurity.html">Cybersecurity</a> <span aria-hidden="true">/</span>
+        <span>SOC Analyst Portfolio</span>
+      </nav>
+      <span class="cyber-badge" style="margin-bottom:1rem;">Independent SOC Track — Honest Non-Employment
+        Portfolio</span>
+      <h1 class="title-lg">SOC Analyst <span style="color:var(--cyber-cyan);">Portfolio &amp; Workflows</span></h1>
+      <p style="color:var(--text-secondary); max-width:780px; margin-top:0.9rem; font-size:1.08rem; line-height:1.75;">
+        Modeled after Security Operations Center workflows—combining developer-level understanding of APIs,
+        authentication, and logs with structured alert triage, frameworks, and defensive tooling.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.5rem;">
+        <a href="soc-dashboard.html" class="btn btn-cyber btn-sm">Launch SOC Dashboard Simulation</a>
+        <a href="security-labs.html" class="btn btn-primary btn-sm">Open 10 Investigation Labs</a>
+        <a href="incident-reports.html" class="btn btn-outline btn-sm">Incident Report Samples</a>
+      </div>
+    </section>
+
+    <!-- SOC Responsibilities -->
+    <section class="container fade-up" style="margin-bottom:4rem;">
+      <h2 class="title-md" style="margin-bottom:1.25rem;">SOC Analyst Responsibilities Studied &amp; Practiced</h2>
+      <div id="soc-resp-grid" class="resp-grid"></div>
+    </section>
+
+    <!-- SOC Investigation Lifecycle -->
+    <section class="container fade-up" style="margin-bottom:4rem;">
+      <h2 class="title-md" style="margin-bottom:0.65rem;">SOC Investigation Lifecycle</h2>
+      <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+        Security Event &rarr; Alert Generation &rarr; Triage &rarr; Investigation &rarr; Classification &rarr;
+        Containment &rarr; Remediation &rarr; Reporting
+      </p>
+      <div id="soc-workflow-steps" class="workflow-steps"></div>
+      <div id="soc-workflow-detail" class="workflow-detail-box" aria-live="polite"></div>
+    </section>
+
+    <!-- 8 Security Frameworks -->
+    <section class="container fade-up" style="margin-bottom:4rem;">
+      <span class="status-pill status-planned" style="margin-bottom:0.65rem;">Educational Reference Modules</span>
+      <h2 class="title-md" style="margin-bottom:1.35rem;">Core Security Frameworks</h2>
+      <div id="frameworks-grid" class="mitre-grid"></div>
+      <div id="framework-detail-box" class="workflow-detail-box" aria-live="polite" style="margin-top:1.25rem;"></div>
+    </section>
+
+    <!-- 7-Category Security Tools -->
+    <section id="toolkit" class="container fade-up" style="margin-bottom:4rem;">
+      <h2 class="title-md" style="margin-bottom:0.65rem;">Security Tools &amp; Technologies</h2>
+      <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+        Categorized across 7 operational areas with factual proficiency tags (<em>Hands-on Experience</em>,
+        <em>Currently Learning</em>, <em>Familiar With</em>, <em>Planned Learning</em>).
+      </p>
+      <div id="soc-toolkit-grid" class="toolkit-grid"></div>
+    </section>
+
+    <!-- SOC Career Roadmap -->
+    <section id="roadmap" class="container fade-up" style="margin-bottom:4rem;">
+      <div class="flex-between" style="flex-wrap:wrap; gap:1rem; margin-bottom:1.35rem;">
+        <h2 class="title-md">SOC Career Roadmap</h2>
+        <a href="security-roadmap.html" class="btn btn-outline btn-sm">Full PhD &amp; Security Roadmap</a>
+      </div>
+      <div id="soc-roadmap-grid"
+        style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:1.25rem;"></div>
+    </section>
+
+    <!-- Supporting Network Security & Defensive Engineering Projects -->
+    <section class="container fade-up" style="margin-bottom:4rem;">
+      <div class="cyber-hero-panel">
+        <div class="flex-between" style="flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <span class="status-pill status-learning" style="margin-bottom:0.5rem;">Research &amp; Tooling Support</span>
+            <h2 class="title-md">Supporting Network Security &amp; <span style="color:var(--cyber-cyan);">Defensive Engineering Projects</span></h2>
+          </div>
+          <span class="status-pill status-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Private Repo • Not a Production SIEM/EDR</span>
+        </div>
+        <div class="grid" style="align-items:center;">
+          <div style="grid-column: span 7;">
+            <h3 style="font-size:1.2rem; text-transform:none; margin-bottom:0.65rem;">NETSHIELD X — Network Privacy &amp; VPN Protocol Laboratory</h3>
+            <p style="color:var(--text-secondary); line-height:1.75; margin-bottom:0.9rem;">
+              While NETSHIELD X is an educational desktop protocol laboratory (rather than a production SIEM, EDR, or SOC incident platform), building its networking, proxy health, and diagnostic modules directly reinforces defensive security operations:
+            </p>
+            <ul class="case-list" style="margin-bottom:1.15rem;">
+              <li><strong>DNS &amp; Resolver Anomaly Visibility:</strong> Inspects configured vs observed resolvers (`dnspython`) to spot split-DNS leaks—directly applicable to DNS exfiltration and resolver triage.</li>
+              <li><strong>Dual-Stack IPv6 &amp; Route Consistency:</strong> Detects when IPv6 traffic bypasses IPv4-only tunnels (`socket.AF_INET6`, `psutil`, `netifaces2`).</li>
+              <li><strong>Cryptographic &amp; TLS Metadata Literacy:</strong> Hands-on Curve25519 key lifecycle, `AllowedIPs` CryptoKey Routing, and read-only Python `ssl` X.509 certificate chain verification.</li>
+              <li><strong>Proxy Telemetry &amp; Health State Modeling:</strong> Event logging (`SQLAlchemy`), latency/RTT baselining, and application-level kill switch state coordination.</li>
+            </ul>
+            <a href="project-detail.html?id=netshield-x" class="btn btn-cyber btn-sm">Inspect NETSHIELD X Case Study</a>
+          </div>
+          <div style="grid-column: 8 / span 5;">
+            <img src="assets/netshield-x.png" alt="NETSHIELD X PySide6 Desktop Application Screenshot" style="width:100%; border-radius:14px; border:1px solid var(--border-color);" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container fade-up">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Gunjan Singh Pawar</div>
+        <p
+          style="color: var(--text-secondary); margin-top: 1rem; max-width: 320px; font-size: 0.94rem; line-height: 1.6;">
+          Full-Stack Developer | Cybersecurity &amp; SOC Analyst Track. Building secure systems and defending digital
+          infrastructure from Ahmedabad, India.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Engineering</h4>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="system-architecture.html">System Architecture</a>
+        <a href="application-security.html">Application Security</a>
+        <a href="skills.html">Skills Matrix</a>
+        <a href="services.html">Services</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Cybersecurity</h4>
+        <a href="cybersecurity.html">Cybersecurity Overview</a>
+        <a href="soc-analyst.html">SOC Analyst Portfolio</a>
+        <a href="soc-dashboard.html">SOC Dashboard Demo</a>
+        <a href="security-labs.html">Investigation Labs</a>
+        <a href="security-projects.html">Security Projects</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Research &amp; Docs</h4>
+        <a href="threat-intelligence.html">Threat Intelligence</a>
+        <a href="digital-forensics.html">Digital Forensics</a>
+        <a href="malware-analysis.html">Malware Analysis</a>
+        <a href="osint.html">30 Days of OSINT</a>
+        <a href="security-research.html">Research Hub</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Profile &amp; Connect</h4>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="resume.html">Resume PDF</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom"
+      style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+      <p>&copy; 2026 Gunjan Singh Pawar. All rights reserved. Static client-side site with zero exposed credentials.</p>
+    </div>
+  </footer>
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Quick Navigation">
+    <a href="projects.html" class="dock-item" data-label="Work" aria-label="Projects">
+      <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+      <span>Work</span>
+    </a>
+    <a href="cybersecurity.html" class="dock-item dock-cyber" data-label="Security" aria-label="Cybersecurity">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Security</span>
+    </a>
+    <a href="index.html" class="dock-explore" id="dockHome" data-label="Home" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
+    </a>
+    <a href="soc-dashboard.html" class="dock-item dock-cyber" data-label="SOC" aria-label="SOC Dashboard">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span>SOC</span>
+    </a>
+    <a href="contact.html" class="dock-item" data-label="Contact" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" defer></script>
+  <script src="data/tools.js" defer></script>
+  <script src="data/articles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/mobile-nav.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const responsibilities = [
+        'Security event monitoring', 'Alert triage', 'Log correlation', 'Incident classification',
+        'Threat investigation', 'IOC analysis', 'False-positive identification', 'Incident escalation',
+        'Investigation documentation', 'Detection improvement'
+      ];
+      document.getElementById('soc-resp-grid').innerHTML = responsibilities.map((r, i) => `
+        <div class="glass-card" style="padding:1.15rem 1.35rem;">
+          <span style="font-family:monospace; color:var(--cyber-cyan); font-size:0.78rem;">0${i + 1 === 10 ? '' : ''}${i + 1}</span>
+          <h3 style="font-size:1rem; text-transform:none; margin-top:0.25rem;">${window.escapeHtml(r)}</h3>
+        </div>
+      `).join('');
+
+      const lifecycle = [
+        { step: '01', title: 'Security Event', detail: 'Raw telemetry generated by authentication gateways, web APIs, endpoints (Sysmon/Windows/Linux), or DNS resolvers.' },
+        { step: '02', title: 'Alert Generation', detail: 'SIEM correlation rule matches anomalous thresholds (e.g., 15+ 401 failures followed by 200 OK) and queues an alert.' },
+        { step: '03', title: 'Triage', detail: 'Assess severity, impacted asset criticality, and obvious benign noise before deep diving.' },
+        { step: '04', title: 'Investigation', detail: 'Enrich surrounding logs (+/- 15m), inspect process/HTTP context, and check defanged IOCs against passive TI.' },
+        { step: '05', title: 'Classification', detail: 'Classify clearly as True Positive, Benign True Positive, or False Positive based on factual evidence.' },
+        { step: '06', title: 'Containment', detail: 'Execute approved immediate containment: revoke compromised JWT/sessions, isolate host, or block abusive IP.' },
+        { step: '07', title: 'Remediation', detail: 'Patch root causes in code or IAM (e.g., enforce MFA, add Zod validation or rate limits) and verify clean recovery.' },
+        { step: '08', title: 'Reporting', detail: 'Publish structured incident timeline, ATT&CK references, and detection tuning recommendations.' }
+      ];
+
+      const wfGrid = document.getElementById('soc-workflow-steps');
+      const wfDetail = document.getElementById('soc-workflow-detail');
+      const selectWf = (idx) => {
+        wfGrid.querySelectorAll('.workflow-step-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+        const item = lifecycle[idx];
+        wfDetail.innerHTML = `<div style="font-size:0.8rem; color:var(--cyber-cyan); text-transform:uppercase;">Stage ${item.step}</div><h3 style="font-size:1.25rem; text-transform:none; margin:0.35rem 0 0.65rem;">${window.escapeHtml(item.title)}</h3><p style="color:var(--text-secondary); line-height:1.7;">${window.escapeHtml(item.detail)}</p>`;
+      };
+      wfGrid.innerHTML = lifecycle.map((w, idx) => `<button type="button" class="workflow-step-btn ${idx === 0 ? 'active' : ''}" data-wf="${idx}"><div class="workflow-step-num">STAGE ${w.step}</div><div style="font-family:var(--font-heading); font-size:0.96rem;">${window.escapeHtml(w.title)}</div></button>`).join('');
+      wfGrid.querySelectorAll('.workflow-step-btn').forEach((b) => b.addEventListener('click', () => selectWf(Number(b.dataset.wf))));
+      selectWf(0);
+
+      const frameworks = [
+        { name: 'MITRE ATT&CK', tag: 'Tactics & Techniques', summary: 'Adversary behavior matrix mapping Initial Access, Execution, Persistence, Privilege Escalation, Credential Access, C2, Exfiltration, and Impact to detections.' },
+        { name: 'NIST Cybersecurity Framework', tag: 'Govern • Identify • Protect • Detect • Respond • Recover', summary: 'Structured lifecycle aligning asset visibility, protective controls (IAM/AppSec), continuous monitoring, and recovery.' },
+        { name: 'Cyber Kill Chain', tag: '7 Intrusion Stages', summary: 'Reconnaissance through Actions on Objectives—helping defenders break intrusion chains before exfiltration or impact.' },
+        { name: 'CIA Triad', tag: 'Confidentiality • Integrity • Availability', summary: 'Foundational security model balancing encryption/RBAC (C), validation/hashes (I), and resilient uptime/rate limits (A).' },
+        { name: 'OWASP Top 10', tag: 'Web Application Risks', summary: 'Broken Access Control, Cryptographic Failures, Injection, SSRF, and Auth failures applied directly in CommerceX & Trusted HR.' },
+        { name: 'Defense in Depth', tag: 'Layered Controls', summary: 'Stacking CORS, rate limiting, validation, ORM tenant scoping, DB RLS, and SIEM monitoring so single-layer failures do not cause compromise.' },
+        { name: 'Zero Trust Architecture', tag: 'Never Trust, Always Verify', summary: 'Per-request authentication, short-lived signed URLs, strict tenant scopes, and least-privilege access checks.' },
+        { name: 'Incident Response Lifecycle', tag: 'NIST SP 800-61', summary: 'Preparation, Detection & Analysis, Containment/Eradication/Recovery, and Post-Incident Activity.' }
+      ];
+
+      const fwGrid = document.getElementById('frameworks-grid');
+      const fwBox = document.getElementById('framework-detail-box');
+      const selectFw = (idx) => {
+        fwGrid.querySelectorAll('.mitre-tactic-card').forEach((c, i) => c.classList.toggle('active', i === idx));
+        const f = frameworks[idx];
+        fwBox.innerHTML = `<div class="mitre-id">${window.escapeHtml(f.tag)}</div><h3 style="font-size:1.25rem; text-transform:none; margin:0.3rem 0 0.6rem;">${window.escapeHtml(f.name)}</h3><p style="color:var(--text-secondary); line-height:1.7;">${window.escapeHtml(f.summary)}</p>`;
+      };
+      fwGrid.innerHTML = frameworks.map((f, idx) => `<button type="button" class="mitre-tactic-card ${idx === 0 ? 'active' : ''}" data-fw="${idx}"><div class="mitre-id">${window.escapeHtml(f.tag)}</div><div style="font-family:var(--font-heading); font-size:1rem;">${window.escapeHtml(f.name)}</div></button>`).join('');
+      fwGrid.querySelectorAll('[data-fw]').forEach((b) => b.addEventListener('click', () => selectFw(Number(b.dataset.fw))));
+      selectFw(0);
+
+      if (Array.isArray(window.SECURITY_TOOLS)) {
+        document.getElementById('soc-toolkit-grid').innerHTML = window.SECURITY_TOOLS.map((cat) => `
+          <article class="toolkit-card">
+            <h3 style="font-size:1.1rem; text-transform:none; color:var(--cyber-cyan); margin-bottom:1rem; display:flex; align-items:center; gap:0.6rem;">
+              <i class="${window.escapeHtml(cat.icon)}" aria-hidden="true"></i> ${window.escapeHtml(cat.category)}
+            </h3>
+            ${cat.tools.map((t) => `
+              <div class="toolkit-item">
+                <div class="flex-between" style="gap:0.5rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+                  <strong style="font-size:0.96rem;">${window.escapeHtml(t.name)}</strong>
+                  <span class="status-pill ${window.escapeHtml(t.badgeClass)}">${window.escapeHtml(t.level)}</span>
+                </div>
+                <div style="font-size:0.84rem; color:var(--text-secondary);">${window.escapeHtml(t.purpose)}</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); opacity:0.85; margin-top:0.2rem;"><em>Use case:</em> ${window.escapeHtml(t.useCase)}</div>
+              </div>
+            `).join('')}
+          </article>
+        `).join('');
+      }
+
+      const roadmap = [
+        { stage: 'Phase 1 • Completed Foundation', title: 'Full-Stack, Networking & AppSec Basics', cls: 'status-completed', desc: 'HTTP, REST APIs, JWT/RBAC, PostgreSQL/Prisma tenant isolation, XSS/SSRF validation, and Linux server usage.' },
+        { stage: 'Phase 2 • Ongoing Learning', title: 'SOC Analyst L1 Foundations', cls: 'status-learning', desc: 'Alert triage, Splunk/Wazuh/Sysmon log correlation, MITRE ATT&CK mapping, and 30 Days of OSINT.' },
+        { stage: 'Phase 3 • Practical Labs', title: 'Honeypot, APK Forensics & Detection Labs', cls: 'status-progress', desc: '10 interactive investigation simulations live; Python auth analyzer, Sentinel X honeypot, and Android APK static triage planned.' },
+        { stage: 'Phase 4 • Future Objective', title: 'Detection Engineering & PhD in Cybersecurity', cls: 'status-planned', desc: 'Advanced threat hunting, forensic research, and academic specialization toward a PhD in Cybersecurity.' }
+      ];
+      document.getElementById('soc-roadmap-grid').innerHTML = roadmap.map((r) => `
+        <article class="roadmap-stage">
+          <span class="status-pill ${r.cls}" style="margin-bottom:0.65rem;">${window.escapeHtml(r.stage)}</span>
+          <h3 style="font-size:1.15rem; text-transform:none; margin-bottom:0.45rem;">${window.escapeHtml(r.title)}</h3>
+          <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.65;">${window.escapeHtml(r.desc)}</p>
+        </article>
+      `).join('');
+    });
+  </script>
+</body>
+
+</html>
