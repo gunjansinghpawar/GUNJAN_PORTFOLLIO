@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="description" content="Private authenticated mail dispatch console.">
+  <meta name="theme-color" content="#050505">
+  <title>Private Mail Console | Gunjan Singh Pawar</title>
+  <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/cyber.css">
+  <style>
+    .mail-shell {
+      min-height: 100vh;
+      padding: 4.5rem 4% 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .mail-card {
+      width: min(860px, 100%);
+      background: rgba(14, 17, 24, 0.92);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] .mail-card {
+      background: #ffffff;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    .mail-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .mail-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cyber-cyan);
+    }
+
+    .mail-input,
+    .mail-textarea,
+    .mail-select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.78rem 0.95rem;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    html[data-theme="light"] .mail-input,
+    html[data-theme="light"] .mail-textarea,
+    html[data-theme="light"] .mail-select {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .mail-input:-webkit-autofill,
+    .mail-input:-webkit-autofill:hover,
+    .mail-input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #0d121d inset;
+      -webkit-text-fill-color: #f8fafc;
+      caret-color: #f8fafc;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    html[data-theme="light"] .mail-input:-webkit-autofill,
+    html[data-theme="light"] .mail-input:-webkit-autofill:hover,
+    html[data-theme="light"] .mail-input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #f8fafc inset;
+      -webkit-text-fill-color: #0f172a;
+      caret-color: #0f172a;
+    }
+
+    .mail-input:focus,
+    .mail-textarea:focus,
+    .mail-select:focus {
+      border-color: var(--accent-color);
+    }
+
+    .mail-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .mail-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .mail-card {
+        padding: 1.35rem;
+      }
+    }
+
+    .status-box {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="particles-bg subtle-grid-bg"></div>
+  <div class="custom-cursor"></div>
+
+  <main id="main-content" class="mail-shell">
+    <div style="width:min(860px, 100%); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.5rem;">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <a href="index.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left" aria-hidden="true" style="margin-right:6px;"></i>Portfolio</a>
+        <span class="status-pill status-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Unlisted • Private Mail Console</span>
+      </div>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Switch theme">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="logout-btn" class="btn btn-outline btn-sm" style="display:none;">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true" style="margin-right:6px;"></i>Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Login Gate View -->
+    <section id="auth-gate" class="mail-card" style="max-width:480px;">
+      <span class="cyber-badge" style="margin-bottom:0.85rem;">Restricted Access • Resend API</span>
+      <h1 class="title-md" style="margin-bottom:0.5rem; text-transform:none;">Private Mail <span class="text-accent">Console</span></h1>
+      <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.6; margin-bottom:1.4rem;">
+        Sign in with your configured Vercel admin credentials to dispatch custom emails securely via Resend using an
+        <code>HttpOnly</code> HMAC-signed session cookie.
+      </p>
+
+      <div id="auth-status" class="status-box" role="status" aria-live="polite"></div>
+
+      <form id="mail-login-form" autocomplete="on">
+        <div class="mail-field">
+          <label for="login-email">Admin Email</label>
+          <input type="email" id="login-email" class="mail-input" placeholder="pawargunjan36@gmail.com" required autocomplete="username">
+        </div>
+        <div class="mail-field">
+          <label for="login-password">Password</label>
+          <div style="position:relative; display:flex; align-items:center;">
+            <input type="password" id="login-password" class="mail-input" placeholder="Enter admin password" required autocomplete="current-password" style="padding-right:3rem;">
+            <button type="button" id="toggle-pw-btn" aria-label="Show password" style="position:absolute; right:0.75rem; background:none; border:none; color:var(--text-secondary); cursor:pointer;">
+              <i class="fa-solid fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">
+          Authenticate &amp; Unlock Console <i class="fa-solid fa-shield-halved" aria-hidden="true" style="margin-left:8px;"></i>
+        </button>
+      </form>
+    </section>
+
+    <!-- Authenticated Composer View -->
+    <section id="composer-panel" class="mail-card" style="display:none;">
+      <div class="flex-between" style="flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px solid var(--border-color);">
+        <div>
+          <span class="status-pill status-completed" style="margin-bottom:0.4rem;">Authenticated Session</span>
+          <h2 class="title-md" style="text-transform:none;">Compose Custom Email</h2>
+          <p id="session-user-label" style="color:var(--text-secondary); font-size:0.84rem; margin-top:0.2rem;"></p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" class="btn btn-outline btn-sm" id="test-self-btn">Fill Self (pawargunjan36@gmail.com)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="toggle-cc-btn">+ CC / BCC</button>
+        </div>
+      </div>
+
+      <!-- Quick Templates -->
+      <div style="margin-bottom:1.25rem;">
+        <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.8px; color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Quick Templates</span>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" class="filter-btn cyber" data-tpl="followup">Interview Follow-Up</button>
+          <button type="button" class="filter-btn cyber" data-tpl="proposal">Project / Freelance</button>
+          <button type="button" class="filter-btn cyber" data-tpl="collab">Security Research</button>
+          <button type="button" class="filter-btn" data-tpl="blank">Blank Email</button>
+        </div>
+      </div>
+
+      <div id="composer-status" class="status-box" role="status" aria-live="polite"></div>
+
+      <form id="custom-mail-form">
+        <div class="mail-grid-2">
+          <div class="mail-field">
+            <label for="mail-to">To (comma-separated, max 5)</label>
+            <input type="text" id="mail-to" class="mail-input" placeholder="recipient@example.com" required>
+          </div>
+          <div class="mail-field">
+            <label for="mail-reply-to">Reply-To</label>
+            <input type="email" id="mail-reply-to" class="mail-input" value="pawargunjan36@gmail.com" required>
+          </div>
+        </div>
+
+        <div id="cc-bcc-row" class="mail-grid-2" style="display:none;">
+          <div class="mail-field">
+            <label for="mail-cc">CC (optional)</label>
+            <input type="text" id="mail-cc" class="mail-input" placeholder="cc@example.com">
+          </div>
+          <div class="mail-field">
+            <label for="mail-bcc">BCC (optional)</label>
+            <input type="text" id="mail-bcc" class="mail-input" placeholder="bcc@example.com">
+          </div>
+        </div>
+
+        <div class="mail-grid-2">
+          <div class="mail-field">
+            <label for="mail-subject">Subject</label>
+            <input type="text" id="mail-subject" class="mail-input" placeholder="Subject line" maxlength="200" required>
+          </div>
+          <div class="mail-field">
+            <label for="mail-format">Delivery Format</label>
+            <select id="mail-format" class="mail-select">
+              <option value="styled">Branded Portfolio HTML + Plain Text</option>
+              <option value="text">Plain Text Only</option>
+              <option value="html">Custom Raw HTML + Auto Text Fallback</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mail-grid-2">
+          <div class="mail-field">
+            <label for="mail-badge">Template Badge</label>
+            <input type="text" id="mail-badge" class="mail-input" value="Direct Dispatch" maxlength="40" placeholder="Direct Dispatch">
+          </div>
+          <div class="mail-field">
+            <label for="mail-cta-label">Button Label (leave blank to omit)</label>
+            <input type="text" id="mail-cta-label" class="mail-input" value="View Portfolio &amp; Case Studies" maxlength="50" placeholder="View Portfolio &amp; Case Studies">
+          </div>
+        </div>
+
+        <div class="mail-field">
+          <label for="mail-cta-url">Button URL</label>
+          <input type="url" id="mail-cta-url" class="mail-input" value="https://gunjansinghpawar.vercel.com/projects.html" placeholder="https://gunjansinghpawar.vercel.com/projects.html">
+        </div>
+
+        <div class="mail-field">
+          <div class="flex-between">
+            <label for="mail-body">Message Body</label>
+            <button type="button" id="preview-toggle-btn" style="background:none; border:none; color:var(--cyber-cyan); font-size:0.8rem; cursor:pointer;">Toggle Preview</button>
+          </div>
+          <textarea id="mail-body" class="mail-textarea" rows="8" placeholder="Write your message here..." required></textarea>
+          <div id="mail-preview-box" style="display:none; padding:1rem; border-radius:10px; border:1px solid var(--border-color); background:#07090e; color:#cbd5e1; font-size:0.9rem; line-height:1.65;"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:space-between; align-items:center;">
+          <button type="submit" id="send-custom-btn" class="btn btn-primary">
+            Dispatch Email via Resend <i class="fa-solid fa-paper-plane" aria-hidden="true" style="margin-left:8px;"></i>
+          </button>
+          <span style="font-size:0.78rem; color:var(--text-secondary);">Unlisted • Rate-limited • Server-verified HMAC Cookie</span>
+        </div>
+      </form>
+
+      <div id="sent-log-wrap" style="margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border-color); display:none;">
+        <h3 style="font-size:0.95rem; color:var(--cyber-cyan); margin-bottom:0.6rem; text-transform:none;">Current Session Dispatch Log</h3>
+        <ul id="sent-log-list" style="display:flex; flex-direction:column; gap:0.45rem; font-size:0.84rem; color:var(--text-secondary);"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const authGate = document.getElementById('auth-gate');
+      const composer = document.getElementById('composer-panel');
+      const logoutBtn = document.getElementById('logout-btn');
+      const authStatus = document.getElementById('auth-status');
+      const compStatus = document.getElementById('composer-status');
+      const userLabel = document.getElementById('session-user-label');
+
+      const showBox = (box, ok, text) => {
+        box.style.display = 'block';
+        box.style.background = ok ? 'rgba(52, 211, 153, 0.12)' : 'rgba(248, 113, 113, 0.14)';
+        box.style.border = ok ? '1px solid rgba(52, 211, 153, 0.4)' : '1px solid rgba(248, 113, 113, 0.4)';
+        box.style.color = ok ? 'var(--cyber-emerald)' : 'var(--cyber-red)';
+        box.textContent = text;
+      };
+
+      const setAuthedView = (isAuthed, email = '') => {
+        authGate.style.display = isAuthed ? 'none' : 'block';
+        composer.style.display = isAuthed ? 'block' : 'none';
+        logoutBtn.style.display = isAuthed ? 'inline-flex' : 'none';
+        if (isAuthed && userLabel) {
+          userLabel.textContent = `Signed in as ${email}`;
+        }
+      };
+
+      // Check existing HttpOnly session on load
+      fetch('/api/mail-auth', { credentials: 'same-origin' })
+        .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+        .then(({ ok, d }) => {
+          if (ok && d.authenticated) setAuthedView(true, d.user);
+          else setAuthedView(false);
+        })
+        .catch(() => setAuthedView(false));
+
+      document.getElementById('toggle-pw-btn').addEventListener('click', () => {
+        const pw = document.getElementById('login-password');
+        const icon = document.querySelector('#toggle-pw-btn i');
+        const isPw = pw.type === 'password';
+        pw.type = isPw ? 'text' : 'password';
+        icon.className = isPw ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+      });
+
+      document.getElementById('mail-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+        const btn = document.getElementById('login-submit-btn');
+        btn.disabled = true;
+        authStatus.style.display = 'none';
+        try {
+          const resp = await fetch('/api/mail-auth', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.status === 405) {
+            throw new Error('Static preview server (e.g. Live Server :5500) cannot run /api/mail-auth. Run "node dev-server.js" (http://localhost:3000) locally or deploy on Vercel.');
+          }
+          if (!resp.ok || !data.ok) throw new Error(data.error || `Login failed (${resp.status})`);
+          document.getElementById('login-password').value = '';
+          setAuthedView(true, data.user);
+        } catch (err) {
+          showBox(authStatus, false, err.message);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      logoutBtn.addEventListener('click', async () => {
+        await fetch('/api/mail-auth', { method: 'DELETE', credentials: 'same-origin' }).catch(() => {});
+        setAuthedView(false);
+      });
+
+      document.getElementById('test-self-btn').addEventListener('click', () => {
+        document.getElementById('mail-to').value = 'pawargunjan36@gmail.com';
+      });
+
+      document.getElementById('toggle-cc-btn').addEventListener('click', () => {
+        const row = document.getElementById('cc-bcc-row');
+        row.style.display = row.style.display === 'none' ? 'grid' : 'none';
+      });
+
+      const templates = {
+        followup: {
+          subject: 'Follow-Up: Full-Stack / Cybersecurity Role — Gunjan Singh Pawar',
+          body: 'Hi,\n\nThank you for your time reviewing my background in Full-Stack Engineering (Next.js, TypeScript, PostgreSQL/Prisma, MongoDB) and Cybersecurity / SOC Analyst workflows (including NETSHIELD X).\n\nPlease let me know if any additional project details or walkthroughs would be helpful.\n\nBest regards,\nGunjan Singh Pawar\nhttps://gunjansinghpawar.vercel.com/'
+        },
+        proposal: {
+          subject: 'Project Scope & Engineering Proposal — Gunjan Singh Pawar',
+          body: 'Hi,\n\nThank you for sharing your requirements. Below is a quick overview of how we can structure the architecture, timeline, and security controls.\n\nLet me know a convenient slot for a quick call.\n\nBest regards,\nGunjan Singh Pawar'
+        },
+        collab: {
+          subject: 'Cybersecurity & Defensive Engineering Discussion — Gunjan Singh Pawar',
+          body: 'Hi,\n\nI wanted to share notes regarding defensive network/application security diagnostics and our recent engineering work.\n\nBest regards,\nGunjan Singh Pawar'
+        },
+        blank: { subject: '', body: '' }
+      };
+
+      document.querySelectorAll('[data-tpl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = templates[btn.dataset.tpl];
+          if (!t) return;
+          document.getElementById('mail-subject').value = t.subject;
+          document.getElementById('mail-body').value = t.body;
+        });
+      });
+
+      document.getElementById('preview-toggle-btn').addEventListener('click', () => {
+        const box = document.getElementById('mail-preview-box');
+        const bodyVal = document.getElementById('mail-body').value;
+        const subjectVal = document.getElementById('mail-subject').value || 'Preview Subject';
+        const badgeVal = document.getElementById('mail-badge').value || 'Direct Dispatch';
+        const ctaVal = document.getElementById('mail-cta-label').value.trim();
+        const fmt = document.getElementById('mail-format').value;
+        if (box.style.display === 'none') {
+          box.style.display = 'block';
+          if (fmt === 'html') {
+            box.innerHTML = '<em>Raw HTML preview escaped in browser for safety:</em><br><pre style="white-space:pre-wrap;">' + window.escapeHtml(bodyVal) + '</pre>';
+          } else if (fmt === 'text') {
+            box.innerHTML = '<pre style="white-space:pre-wrap; margin:0;">' + window.escapeHtml(bodyVal) + '</pre>';
+          } else {
+            const paraHtml = window.escapeHtml(bodyVal).replace(/\n/g, '<br>');
+            box.innerHTML = `
+              <div style="background:#ffffff;color:#0f172a;border-radius:12px;overflow:hidden;border:1px solid #cbd5e1;">
+                <div style="background:#090d16;padding:14px 18px;border-bottom:3px solid #38bdf8;display:flex;justify-content:space-between;align-items:center;">
+                  <div><strong style="color:#ffffff;font-size:13px;letter-spacing:1px;">GUNJAN SINGH PAWAR</strong><div style="color:#94a3b8;font-size:11px;">Full-Stack Developer &bull; Cybersecurity &amp; SOC</div></div>
+                  <span style="padding:3px 9px;border-radius:999px;background:#0f293a;border:1px solid #38bdf8;color:#7dd3fc;font-size:10px;font-weight:700;text-transform:uppercase;">${window.escapeHtml(badgeVal)}</span>
+                </div>
+                <div style="padding:18px;">
+                  <h3 style="margin:0 0 12px;color:#0f172a;font-size:16px;">${window.escapeHtml(subjectVal)}</h3>
+                  <div style="font-size:13.5px;line-height:1.65;color:#1e293b;">${paraHtml || '<em style="color:#64748b;">Message body preview...</em>'}</div>
+                  ${ctaVal ? `<div style="margin-top:14px;"><span style="display:inline-block;padding:8px 14px;background:#0f172a;color:#d1ff42;border-radius:6px;font-size:12px;font-weight:600;">${window.escapeHtml(ctaVal)} &rarr;</span></div>` : ''}
+                </div>
+              </div>`;
+          }
+        } else {
+          box.style.display = 'none';
+        }
+      });
+
+      document.getElementById('custom-mail-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const to = document.getElementById('mail-to').value.trim();
+        const cc = document.getElementById('mail-cc').value.trim();
+        const bcc = document.getElementById('mail-bcc').value.trim();
+        const replyTo = document.getElementById('mail-reply-to').value.trim();
+        const subject = document.getElementById('mail-subject').value.trim();
+        const format = document.getElementById('mail-format').value;
+        const badge = document.getElementById('mail-badge').value.trim();
+        const ctaLabel = document.getElementById('mail-cta-label').value.trim();
+        const ctaUrl = document.getElementById('mail-cta-url').value.trim();
+        const message = document.getElementById('mail-body').value.trim();
+        const btn = document.getElementById('send-custom-btn');
+
+        btn.disabled = true;
+        compStatus.style.display = 'none';
+
+        try {
+          const resp = await fetch('/api/send-custom-mail', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ to, cc, bcc, replyTo, subject, format, badge, ctaLabel, ctaUrl, message })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.status === 401) {
+            setAuthedView(false);
+            showBox(authStatus, false, 'Session expired. Please sign in again.');
+            return;
+          }
+          if (!resp.ok || !data.ok) throw new Error(data.error || `Failed (${resp.status})`);
+          showBox(compStatus, true, `Email dispatched to ${data.to.join(', ')} (Resend ID: ${data.id || 'accepted'}).`);
+          const wrap = document.getElementById('sent-log-wrap');
+          const list = document.getElementById('sent-log-list');
+          wrap.style.display = 'block';
+          const li = document.createElement('li');
+          li.textContent = `[${data.sentAt}] To: ${data.to.join(', ')} | Subject: "${subject}" | ID: ${data.id || 'ok'}`;
+          list.prepend(li);
+          document.getElementById('mail-subject').value = '';
+          document.getElementById('mail-body').value = '';
+        } catch (err) {
+          showBox(compStatus, false, err.message);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "gunjan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gunjan Singh Pawar Full-Stack & Cybersecurity Portfolio with Vercel Resend Mail Endpoints",
+  "scripts": {
+    "dev": "node dev-server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

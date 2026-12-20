@@ -251,30 +251,32 @@
     <section class="section container" style="padding-top: 2rem;">
       <div class="grid">
         <div style="grid-column: span 7;" class="contact-form-container fade-up">
-          <form action="https://formsubmit.co/gunjansinghpawar@gmail.com" method="POST" class="contact-form">
+          <form id="contact-resend-form" action="/api/contact" method="POST" class="contact-form" novalidate>
             <div class="floating-form">
-              <input type="text" name="name" id="name" placeholder=" " required />
+              <input type="text" name="name" id="name" placeholder=" " required minlength="2" maxlength="100" autocomplete="name" />
               <label for="name">Your Name</label>
             </div>
             <div class="floating-form">
-              <input type="email" name="email" id="email" placeholder=" " required />
+              <input type="email" name="email" id="email" placeholder=" " required maxlength="254" autocomplete="email" />
               <label for="email">Your Email</label>
             </div>
             <div class="floating-form">
-              <textarea name="Message" rows="5" id="Message" placeholder=" " required></textarea>
+              <textarea name="message" rows="5" id="Message" placeholder=" " required minlength="10" maxlength="4000"></textarea>
               <label for="Message">Your Message</label>
             </div>
 
-            <input type="text" name="_honey" aria-hidden="true" tabindex="-1" style="display:none">
-            <input type="hidden" name="_next" value="https://gunjansinghpawar.vercel.com/contact.html">
-            <input type="hidden" name="_autoresponse"
-              value="Thank you for reaching out! I have received your message and will get back to you shortly.">
+            <input type="text" name="_honey" id="_honey" aria-hidden="true" tabindex="-1" autocomplete="off" style="display:none">
+
+            <div id="contact-status-banner" role="status" aria-live="polite" style="display:none; margin: 1rem 0; padding: 0.9rem 1.1rem; border-radius: 12px; font-size: 0.92rem; line-height: 1.55;"></div>
 
             <div class="magnetic-wrap" style="margin-top: 1rem;">
-              <button type="submit" class="btn btn-primary">
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary">
                 Send Message <i class="fa-solid fa-paper-plane" aria-hidden="true" style="margin-left: 10px;"></i>
               </button>
             </div>
+            <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.85rem;">
+              Delivered via encrypted HTTPS + Resend directly to Gunjan&apos;s inbox with an automatic confirmation sent to your email.
+            </p>
           </form>
         </div>
 
@@ -303,7 +305,7 @@
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                 <div>
                   <h3>Email</h3>
-                  <p><a href="mailto:gunjansinghpawar@gmail.com">gunjansinghpawar@gmail.com</a></p>
+                  <p><a href="mailto:pawargunjan36@gmail.com">pawargunjan36@gmail.com</a></p>
                 </div>
               </div>
             </div>
@@ -321,7 +323,7 @@
                 class="contact-social-btn" aria-label="Instagram">
                 <i class="fa-brands fa-instagram" aria-hidden="true"></i>
               </a>
-              <a href="mailto:gunjansinghpawar@gmail.com" class="contact-social-btn" aria-label="Email">
+              <a href="mailto:pawargunjan36@gmail.com" class="contact-social-btn" aria-label="Email">
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
               </a>
             </div>
@@ -411,6 +413,73 @@
   <script src="js/mobile-nav.js" defer></script>
   <script src="js/animations.js" defer></script>
   <script src="js/command-palette.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contact-resend-form');
+      const banner = document.getElementById('contact-status-banner');
+      const submitBtn = document.getElementById('contact-submit-btn');
+      if (!form || !banner || !submitBtn) return;
+
+      const showBanner = (ok, msg) => {
+        banner.style.display = 'block';
+        banner.style.background = ok ? 'rgba(52, 211, 153, 0.12)' : 'rgba(248, 113, 113, 0.14)';
+        banner.style.border = ok ? '1px solid rgba(52, 211, 153, 0.4)' : '1px solid rgba(248, 113, 113, 0.4)';
+        banner.style.color = ok ? 'var(--cyber-emerald)' : 'var(--cyber-red)';
+        banner.textContent = msg;
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = (document.getElementById('name').value || '').trim();
+        const email = (document.getElementById('email').value || '').trim();
+        const message = (document.getElementById('Message').value || '').trim();
+        const honey = (document.getElementById('_honey').value || '').trim();
+
+        if (name.length < 2) {
+          showBanner(false, 'Please enter your full name (at least 2 characters).');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          showBanner(false, 'Please enter a valid email address.');
+          return;
+        }
+        if (message.length < 10) {
+          showBanner(false, 'Please write a message of at least 10 characters.');
+          return;
+        }
+
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin" aria-hidden="true" style="margin-left: 10px;"></i>';
+        banner.style.display = 'none';
+
+        try {
+          const resp = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, message, _honey: honey })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.status === 405) {
+            throw new Error('Static preview server cannot run /api/contact. Run "node dev-server.js" (http://localhost:3000) locally or deploy on Vercel.');
+          }
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || `Server responded with status ${resp.status}. Note: /api/contact runs on Vercel or "node dev-server.js" with RESEND_API_KEY configured.`);
+          }
+          const receiptText = data.visitorDelivered
+            ? 'Thank you! Your message has been sent to Gunjan and a confirmation email has been delivered to your inbox.'
+            : 'Thank you! Your message was delivered to Gunjan. (Visitor confirmation email requires a verified custom Resend domain.)';
+          showBanner(true, receiptText);
+          form.reset();
+        } catch (err) {
+          showBanner(false, err.message || 'Unable to send message right now. You can also email pawargunjan36@gmail.com directly.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      });
+    });
+  </script>
 </body>
 
 </html>
