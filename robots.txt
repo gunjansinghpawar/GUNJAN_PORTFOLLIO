@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Disallow error fallback route from search indexing
+Disallow: /404.html
+
 Sitemap: https://gunjansinghpawar.vercel.com/sitemap.xml

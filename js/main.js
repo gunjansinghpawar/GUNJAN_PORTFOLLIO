@@ -8,6 +8,51 @@ window.escapeHtml = function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 };
 
+// Proactive image loader: ensures above-the-fold and dynamically injected images load cleanly without lazy-stall
+window.promotePortfolioImages = function promotePortfolioImages(root = document) {
+  const imgs = root.querySelectorAll('img');
+  if (!imgs.length) return;
+
+  const warmImage = (img) => {
+    if (img.dataset.imgWarm) return;
+    img.dataset.imgWarm = '1';
+    if (img.getAttribute('loading') === 'lazy') {
+      img.setAttribute('loading', 'eager');
+    }
+    if (!img.getAttribute('decoding')) {
+      img.setAttribute('decoding', 'async');
+    }
+    img.addEventListener('error', () => {
+      const fallback = img.getAttribute('data-fallback');
+      if (fallback && img.getAttribute('src') !== fallback) {
+        img.setAttribute('src', fallback);
+      }
+    }, { once: true });
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          warmImage(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '650px 0px' });
+
+    imgs.forEach((img) => {
+      const rect = img.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 650 || img.getAttribute('loading') !== 'lazy') {
+        warmImage(img);
+      } else {
+        observer.observe(img);
+      }
+    });
+  } else {
+    imgs.forEach(warmImage);
+  }
+};
+
 // Apply saved theme as early as possible to avoid flash
 (function () {
   try {
@@ -251,4 +296,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+
+  if (typeof window.promotePortfolioImages === 'function') {
+    window.promotePortfolioImages(document);
+  }
 });

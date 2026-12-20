@@ -14,7 +14,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2026',
     role: 'Full-Stack & Systems Architect',
     contribution: 'Architected the Turborepo workspace boundaries, polyglot database layer (PostgreSQL/Prisma + MongoDB + Redis), Prisma tenant-scoped client extension, Zod XSS/SSRF validators, and Vitest tenant-isolation security tests.',
-    thumbnail: 'assets/gunjanelitestore.png',
+    thumbnail: 'assets/gunjanelitestore.webp',
     githubUrl: 'https://github.com/gunjansinghpawar/Multi-Tenant-Ecommerce-SaaS',
     liveUrl: null,
     techStack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'MongoDB', 'Redis', 'BullMQ', 'Supabase', 'Turborepo', 'Zod', 'Vitest'],
@@ -76,7 +76,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     testing: 'Includes Vitest security unit tests (`vitest run tests/security`), `scripts/security-check.js`, TypeScript type checking, and ESLint.',
     limitations: 'Platform is under active development (`In Progress`); no public live production URL is deployed yet.',
-    screenshots: ['assets/gunjanelitestore.png', 'assets/projects/commercex.svg'],
+    screenshots: ['assets/gunjanelitestore.webp', 'assets/projects/commercex.svg'],
     futureImprovements: [
       'Expand end-to-end integration tests across storefront checkout and webhook idempotency flows.',
       'Publish live staging deployments and enforce automated CI security gates.'
@@ -97,7 +97,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2025–2026',
     role: 'Full-Stack Developer',
     contribution: 'Engineered public recruitment pages, candidate intake & resume parsing workflows, admin CRM endpoints, private Supabase storage signed URLs, Redis-backed email queueing, and technical SEO.',
-    thumbnail: 'assets/trusted-hr-consultancy.png',
+    thumbnail: 'assets/trusted-hr-consultancy.webp',
     githubUrl: null,
     repoNote: 'Private Client Repository (hetvora-website-development — inspected locally with zero secrets exposed)',
     liveUrl: null,
@@ -160,7 +160,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     testing: 'TypeScript check (`tsc --noEmit`), `18/18` unit assertions, `48/48` Next.js build routes, and `11/11` unauthenticated HTTP `401` endpoint probes verified.',
     limitations: 'No standalone `/employer-dashboard`, no candidate self-edit/re-upload portal, and no `/blog` routes exist in the current codebase (managed internally by Admin CRM). Repository remains private.',
-    screenshots: ['assets/trusted-hr-consultancy.png', 'assets/projects/trusted-hr.svg'],
+    screenshots: ['assets/trusted-hr-consultancy.webp', 'assets/projects/trusted-hr.svg'],
     futureImprovements: [
       'Build authenticated employer inquiry tracking portal if requested in a future release.',
       'Add end-to-end Playwright browser tests for Admin CRM workflows.'
@@ -259,7 +259,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2025–2026',
     role: 'Full-Stack & AI Integration Developer',
     contribution: 'Built the Next.js App Router platform, Genkit AI reasoning flows, Jarvis-style voice interaction mode, PDF/DOCX report summarization, JWT cookie middleware, encrypted chat persistence, and emergency safety filter.',
-    thumbnail: 'assets/medico-ai.png',
+    thumbnail: 'assets/medico-ai.webp',
     githubUrl: 'https://github.com/gunjansinghpawar/medico-ai',
     liveUrl: 'https://chatbot-alpha-navy-13.vercel.app',
     techStack: ['Next.js 15', 'TypeScript', 'MongoDB', 'Mongoose', 'Genkit', 'Google GenAI', 'Zustand', 'Tailwind CSS', 'JWT', 'Redis'],
@@ -318,7 +318,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     testing: 'Verified `npm run typecheck`, `npm run lint`, and live deployment on Vercel (`chatbot-alpha-navy-13.vercel.app`).',
     limitations: 'Health information assistant only—not clinically validated or approved for medical diagnosis. Automated safety-prompt unit tests are a planned enhancement.',
-    screenshots: ['assets/medico-ai.png', 'assets/projects/medico-ai.svg'],
+    screenshots: ['assets/medico-ai.webp', 'assets/projects/medico-ai.svg'],
     futureImprovements: [
       'Add automated safety-filter unit tests and MIME/magic-byte file upload verification.'
     ]
@@ -338,7 +338,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2025–2026',
     role: 'Full-Stack Developer',
     contribution: 'Developed organization-scoped event and task management workflows backed by PostgreSQL & Prisma, authentication middleware, subscription limit enforcement, and Socket.IO real-time updates.',
-    thumbnail: 'assets/event-lo.png',
+    thumbnail: 'assets/event-lo.webp',
     githubUrl: null,
     repoNote: 'Private Repository (Eventlo — architecture verified per project records: PostgreSQL + Prisma + Socket.IO)',
     liveUrl: null,
@@ -396,7 +396,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     testing: 'Verified event CRUD, task flows, and quota guards during private project development.',
     limitations: 'Private repository—source files are not publicly exposed on GitHub.',
-    screenshots: ['assets/event-lo.png', 'assets/projects/eventlo.svg'],
+    screenshots: ['assets/event-lo.webp', 'assets/projects/eventlo.svg'],
     futureImprovements: [
       'Add automated CI integration tests for Socket.IO room authorization and quota edge cases.'
     ]
@@ -418,7 +418,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2026',
     role: 'Cybersecurity Project Developer / Python & Network Security Engineer',
     contribution: 'Architected the modular Python/PySide6 desktop laboratory covering WireGuard multi-peer configuration & X25519 keygen, OpenVPN/WireGuard tunnel wrappers, proxy pool state management & rotation, traffic/DNS/IPv6/WebRTC/TLS privacy diagnostics, SQLAlchemy persistence, and 58 passing unit tests.',
-    thumbnail: 'assets/netshield-x.png',
+    thumbnail: 'assets/netshield-x.webp',
     githubUrl: null,
     privateRepoDisplay: 'github.com/gunjansinghpawar/Netsheild-X (Private)',
     repoNote: 'Private Repository (gunjansinghpawar/Netsheild-X — verified locally; source private to unauthenticated visitors)',
@@ -634,7 +634,7 @@ window.PORTFOLIO_PROJECTS = [
       ]
     },
     limitations: 'Active Development / Research Project in a Private GitHub repository; live kernel VPN tunnels require external WireGuard/OpenVPN runtimes with elevated OS privileges, and proxy probe testing currently defaults to `verify=False`.',
-    screenshots: ['assets/netshield-x.png', 'assets/projects/netshield-x.svg'],
+    screenshots: ['assets/netshield-x.webp', 'assets/projects/netshield-x.svg'],
     interactiveDemos: true,
     futureImprovements: [
       'Implement full `pytest-qt` headless UI tests across `ui/vpn_manager.py` and `ui/network_monitor.py`.',
@@ -657,7 +657,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2025',
     role: 'Full-Stack Developer',
     contribution: 'Developed decoupled property listing UI and backend REST APIs for property discovery and management.',
-    thumbnail: 'assets/hommies.png',
+    thumbnail: 'assets/hommies.webp',
     githubUrl: null,
     repoNote: 'Private Repositories (Hommies-Frontend & Hommies-Backend)',
     liveUrl: null,
@@ -684,7 +684,7 @@ window.PORTFOLIO_PROJECTS = [
     decisions: ['Separated frontend and backend codebases for independent deployment.'],
     testing: 'Verified end-to-end API integration during development; repositories remain private.',
     limitations: 'Private repositories limit public code-level auditability.',
-    screenshots: ['assets/hommies.png', 'assets/projects/hommies.svg'],
+    screenshots: ['assets/hommies.webp', 'assets/projects/hommies.svg'],
     futureImprovements: ['Prepare sanitized architecture notes when authorized.']
   },
   {
@@ -702,7 +702,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2025',
     role: 'Full-Stack Developer',
     contribution: 'Built React + Vite Redux frontend and hardened Express/MongoDB backend with Passport OAuth, Helmet, rate limiting, express-validator, and Winston logging.',
-    thumbnail: 'assets/djtoursandtravels.png',
+    thumbnail: 'assets/djtoursandtravels.webp',
     githubUrl: 'https://github.com/gunjansinghpawar/frontend-djtoursandtravels',
     secondaryGithubUrl: 'https://github.com/gunjansinghpawar/backend-djtoursandtravels',
     liveUrl: 'https://frontend-djtoursandtravels.vercel.app',
@@ -733,7 +733,7 @@ window.PORTFOLIO_PROJECTS = [
     decisions: ['Added Winston structured logging and express-rate-limit early in the middleware pipeline.'],
     testing: 'Live frontend and backend deployed on Vercel; route handlers and form validation verified.',
     limitations: 'Legacy jQuery UI plugins in frontend dependencies could be refactored to pure React.',
-    screenshots: ['assets/djtoursandtravels.png', 'assets/djtoursandtravel.png'],
+    screenshots: ['assets/djtoursandtravels.webp', 'assets/djtoursandtravel.webp'],
     futureImprovements: ['Add Jest/Supertest API integration tests and remove legacy jQuery dependencies.']
   },
   {
@@ -751,7 +751,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2026',
     role: 'Frontend & SEO Engineer',
     contribution: 'Engineered Next.js 16 editorial architecture, Framer Motion interactions, dynamic portfolio/destination/service routes, and JSON-LD structured SEO.',
-    thumbnail: 'assets/anc-events.png',
+    thumbnail: 'assets/anc-events.webp',
     githubUrl: 'https://github.com/gunjansinghpawar/anc-events',
     liveUrl: 'https://anc-events.vercel.app',
     techStack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion', 'JSON-LD SEO'],
@@ -777,7 +777,7 @@ window.PORTFOLIO_PROJECTS = [
     decisions: ['Used Next.js App Router metadata APIs and typed data files for consistent canonical URLs.'],
     testing: 'Production build and live Vercel deployment verified (`anc-events.vercel.app`).',
     limitations: 'Static content layer requires repo commit for editorial updates unless paired with a CMS.',
-    screenshots: ['assets/anc-events.png', 'assets/projects/anc-events.svg'],
+    screenshots: ['assets/anc-events.webp', 'assets/projects/anc-events.svg'],
     futureImprovements: ['Integrate headless CMS previews if editorial cadence scales.']
   },
   {
@@ -795,7 +795,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2026',
     role: 'Frontend / Full-Stack Developer',
     contribution: 'Inspected local repository (`56a411b`): built Next.js TypeScript storefront routes (`categories`, `services`, `dashboard`, `my-orders`, `my-wallet`, `(auth)`) integrated with Sanity CMS.',
-    thumbnail: 'assets/clippet.png',
+    thumbnail: 'assets/clippet.webp',
     githubUrl: null,
     repoNote: 'Private Repository (Clippet-AI — inspected locally at commit 56a411b)',
     liveUrl: null,
@@ -822,7 +822,7 @@ window.PORTFOLIO_PROJECTS = [
     decisions: ['Adopted Sanity CMS (`studio/`) so non-technical operators can manage service listings.'],
     testing: 'Source structure and dependencies verified locally at commit `56a411b`.',
     limitations: 'Private repository without public deployment URL.',
-    screenshots: ['assets/clippet.png', 'assets/projects/clippet-ai.svg'],
+    screenshots: ['assets/clippet.webp', 'assets/projects/clippet-ai.svg'],
     futureImprovements: ['Add server-side payment and order-state audit logs before public launch.']
   },
   {
@@ -840,7 +840,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2025',
     role: 'Full-Stack & Frontend Developer',
     contribution: 'Engineered responsive client-facing service showcase, SEO structure, and inquiry flows during tenure at ApnaWebX.',
-    thumbnail: 'assets/apnawebx.png',
+    thumbnail: 'assets/apnawebx.webp',
     githubUrl: null,
     repoNote: 'Private Repository (ApnaWebX)',
     liveUrl: null,
@@ -867,7 +867,7 @@ window.PORTFOLIO_PROJECTS = [
     decisions: ['Prioritized reusable UI sections and clean SEO semantics.'],
     testing: 'Cross-device responsiveness verified during agency delivery.',
     limitations: 'Private repository.',
-    screenshots: ['assets/apnawebx.png', 'assets/projects/apnawebx.svg'],
+    screenshots: ['assets/apnawebx.webp', 'assets/projects/apnawebx.svg'],
     futureImprovements: ['Add public case study screenshots when cleared by the organization.']
   },
   {
@@ -930,7 +930,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2025',
     role: 'Full-Stack Developer',
     contribution: 'Developed Next.js 15 + MongoDB invoice persistence, number-to-words formatting, and jsPDF/Puppeteer PDF rendering.',
-    thumbnail: 'assets/billingsystem.png',
+    thumbnail: 'assets/billingsystem.webp',
     githubUrl: 'https://github.com/gunjansinghpawar/Bill-System',
     liveUrl: null,
     techStack: ['Next.js 15', 'TypeScript', 'MongoDB', 'Mongoose', 'Tailwind CSS v4', 'jsPDF', 'Puppeteer'],
@@ -956,7 +956,7 @@ window.PORTFOLIO_PROJECTS = [
     decisions: ['Combined `jsPDF`/`html2canvas` with Puppeteer support for reliable print exports.'],
     testing: 'Verified invoice calculations and PDF export locally.',
     limitations: 'Single-tenant utility without user authentication.',
-    screenshots: ['assets/billingsystem.png', 'assets/projects/bill-system.svg'],
+    screenshots: ['assets/billingsystem.webp', 'assets/projects/bill-system.svg'],
     futureImprovements: ['Add user authentication and multi-company tax profile templates.']
   },
   {
@@ -974,7 +974,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2025',
     role: 'Frontend Developer',
     contribution: 'Built modular React components and pages deployed live on Vercel (`drona-hq.vercel.app`).',
-    thumbnail: 'assets/drona.png',
+    thumbnail: 'assets/drona.webp',
     githubUrl: 'https://github.com/gunjansinghpawar/Drona-HQ',
     liveUrl: 'https://drona-hq.vercel.app',
     techStack: ['React', 'JavaScript', 'React Router', 'Axios', 'CSS3', 'Vercel'],
@@ -1000,7 +1000,7 @@ window.PORTFOLIO_PROJECTS = [
     decisions: ['Organized UI into clean page-level and component-level modules.'],
     testing: 'Live deployment verified at `drona-hq.vercel.app`.',
     limitations: 'Uses Create React App build pipeline.',
-    screenshots: ['assets/drona.png', 'assets/projects/drona-hq.svg'],
+    screenshots: ['assets/drona.webp', 'assets/projects/drona-hq.svg'],
     futureImprovements: ['Migrate build tooling from CRA to Vite or Next.js.']
   },
   // Early Projects / Learning Archive
@@ -1019,7 +1019,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2024',
     role: 'Backend & Full-Stack Student Project',
     contribution: 'Implemented Express server, JWT auth middleware, Mongoose schemas, Multer file uploads, and input validation.',
-    thumbnail: 'assets/library.png',
+    thumbnail: 'assets/library.webp',
     githubUrl: 'https://github.com/gunjansinghpawar/librarySystem',
     liveUrl: null,
     techStack: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'bcryptjs', 'express-validator', 'Multer'],
@@ -1045,7 +1045,7 @@ window.PORTFOLIO_PROJECTS = [
     decisions: ['Separated route definitions, models, and auth middleware into dedicated directories.'],
     testing: 'Manual API testing during coursework.',
     limitations: 'Early academic milestone.',
-    screenshots: ['assets/library.png'],
+    screenshots: ['assets/library.webp'],
     futureImprovements: ['Preserved as an early learning archive milestone.']
   },
   {
@@ -1063,7 +1063,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2024–2025',
     role: 'Frontend Learner',
     contribution: 'Built custom HTML5 Audio API playback controls, playlist switching, and responsive CSS layout.',
-    thumbnail: 'assets/musicplayer.png',
+    thumbnail: 'assets/musicplayer.webp',
     githubUrl: 'https://github.com/gunjansinghpawar/Spotify--refrence',
     liveUrl: null,
     techStack: ['HTML5', 'CSS3', 'JavaScript', 'HTML5 Audio API'],
@@ -1089,7 +1089,7 @@ window.PORTFOLIO_PROJECTS = [
     decisions: ['Built without external libraries to master core Web APIs.'],
     testing: 'Verified playback across desktop and mobile browsers.',
     limitations: 'Early static practice project.',
-    screenshots: ['assets/musicplayer.png'],
+    screenshots: ['assets/musicplayer.webp'],
     futureImprovements: ['Preserved in the Early Projects Archive.']
   },
   {
@@ -1107,7 +1107,7 @@ window.PORTFOLIO_PROJECTS = [
     year: '2024–2025',
     role: 'Frontend Learner',
     contribution: 'Practiced responsive streaming UI layout, category carousels, and card hover styling.',
-    thumbnail: 'assets/netflix.png',
+    thumbnail: 'assets/netflix.webp',
     githubUrl: 'https://github.com/gunjansinghpawar/Netflix--UI',
     liveUrl: null,
     techStack: ['React.js', 'Tailwind CSS', 'TMDB API'],
@@ -1133,7 +1133,7 @@ window.PORTFOLIO_PROJECTS = [
     decisions: ['Used utility CSS styling for rapid layout iteration.'],
     testing: 'Visual responsiveness check.',
     limitations: 'Early static UI practice project.',
-    screenshots: ['assets/netflix.png'],
+    screenshots: ['assets/netflix.webp'],
     futureImprovements: ['Preserved in the Early Projects Archive.']
   },
   {

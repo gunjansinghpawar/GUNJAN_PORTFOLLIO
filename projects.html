@@ -16,6 +16,55 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gunjansinghpawar.vercel.com/projects.html">
   <title>Engineering Projects | Gunjan Singh Pawar</title>
+    <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050505">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <meta property="og:image" content="https://gunjansinghpawar.vercel.com/myphoto.png">
+  <meta property="og:image:alt" content="Gunjan Singh Pawar — Full-Stack Developer and Cybersecurity Portfolio">
+  <meta property="og:site_name" content="Gunjan Singh Pawar Portfolio">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Engineering Projects | Gunjan Singh Pawar">
+  <meta name="twitter:description" content="Filterable engineering portfolio with technology filters, comparison tool, and security engineering case studies.">
+  <meta name="twitter:image" content="https://gunjansinghpawar.vercel.com/myphoto.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Engineering Projects | Gunjan Singh Pawar",
+        "description": "Engineering projects portfolio of Gunjan Singh Pawar \u2014 CommerceX Multi-Tenant SaaS, Trusted HR Consultancy, Brainstax ERP, Medico AI, Eventlo (PostgreSQL/Prisma), and full-stack case studies.",
+        "url": "https://gunjansinghpawar.vercel.com/projects.html",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "name": "Gunjan Singh Pawar",
+          "url": "https://gunjansinghpawar.vercel.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://gunjansinghpawar.vercel.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Engineering Projects",
+            "item": "https://gunjansinghpawar.vercel.com/projects.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -369,7 +418,7 @@
         }
       };
 
-      const renderCard = (p, isPriority) => {
+      const renderCard = (p, isPriority, idx = 0) => {
         const badges = p.techStack.slice(0, 6).map((t) => `<span class="badge">${window.escapeHtml(t)}</span>`).join('');
         const repoBtn = p.githubUrl
           ? `<a href="${window.escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true" style="margin-right:6px;"></i>GitHub</a>`
@@ -378,11 +427,13 @@
           ? `<a href="${window.escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Live Demo</a>`
           : '';
         const isChecked = selectedCompare.has(p.id);
+        const loadAttr = idx < 6 ? 'loading="eager"' : 'loading="lazy"';
+        const prioAttr = idx < 2 ? 'fetchpriority="high"' : '';
 
         return `
           <article class="eng-card ${isPriority ? 'featured-priority' : ''}">
             <div class="eng-card-media">
-              <img src="${window.escapeHtml(p.thumbnail)}" alt="${window.escapeHtml(p.shortTitle)} visual" loading="lazy">
+              <img src="${window.escapeHtml(p.thumbnail)}" alt="${window.escapeHtml(p.shortTitle)} visual" ${loadAttr} decoding="async" ${prioAttr}>
               <div class="eng-card-badges-top">
                 ${p.featured ? `<span class="status-pill ${p.filterGroup === 'cybersecurity' ? 'status-learning' : 'status-featured'}">${p.priority === 1 ? 'Flagship #1' : p.filterGroup === 'cybersecurity' ? 'Cybersecurity Lab' : 'Featured'}</span>` : '<span></span>'}
                 <span class="status-pill ${statusBadgeClass(p.status)}">${window.escapeHtml(p.statusLabel || p.status)}</span>
@@ -428,8 +479,12 @@
           countLabel.textContent = `Showing ${filtered.length} of ${mainItems.length} core projects (+${archiveItems.length} archive)`;
         }
         mainGrid.innerHTML = filtered.length
-          ? filtered.map((p) => renderCard(p, currentCat === 'all' && currentTech === 'all' && !q && p.priority === 1)).join('')
+          ? filtered.map((p, idx) => renderCard(p, currentCat === 'all' && currentTech === 'all' && !q && p.priority === 1, idx)).join('')
           : `<p style="color:var(--text-secondary); grid-column:span 2; padding:2rem 0;">No projects matched the selected category, technology, or search query.</p>`;
+
+        if (typeof window.promotePortfolioImages === 'function') {
+          window.promotePortfolioImages(mainGrid);
+        }
 
         mainGrid.querySelectorAll('[data-compare-id]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -443,8 +498,11 @@
       };
 
       renderMain();
-      archiveGrid.innerHTML = archiveItems.map((p) => renderCard(p, false)).join('');
+      archiveGrid.innerHTML = archiveItems.map((p, idx) => renderCard(p, false, idx + 8)).join('');
       archiveGrid.querySelectorAll('[data-compare-id]').forEach((btn) => btn.remove());
+      if (typeof window.promotePortfolioImages === 'function') {
+        window.promotePortfolioImages(archiveGrid);
+      }
 
       document.querySelectorAll('.filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {

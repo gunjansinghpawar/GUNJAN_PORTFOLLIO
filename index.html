@@ -23,6 +23,13 @@
     content="Building Secure Systems. Engineering Scalable Solutions. Defending Digital Infrastructure.">
   <meta name="twitter:image" content="https://gunjansinghpawar.vercel.com/myphoto.png">
   <title>Gunjan Singh Pawar | Full-Stack Developer, Cybersecurity &amp; SOC Analyst</title>
+    <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050505">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <meta property="og:image:alt" content="Gunjan Singh Pawar — Full-Stack Developer and Cybersecurity Portfolio">
+  <meta property="og:locale" content="en_IN">
   <link rel="icon" type="image/svg+xml" href="LOGO.SVG.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -487,8 +494,8 @@
         <div style="grid-column: span 5;" class="fade-up">
           <div
             style="border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 20px 45px rgba(0,0,0,0.45);">
-            <img src="myphoto.png" alt="Gunjan Singh Pawar professional portrait" loading="lazy"
-              style="width: 100%; height: auto; object-fit: cover;">
+            <img src="myphoto.webp" alt="Gunjan Singh Pawar professional portrait" width="900" height="900"
+              loading="eager" decoding="async" style="width: 100%; height: auto; object-fit: cover;">
           </div>
         </div>
         <div style="grid-column: 7 / span 6;" class="fade-up">
@@ -798,7 +805,7 @@
           return `
             <article class="eng-card ${isWideSpotlight ? 'featured-priority' : ''}" ${isCyber ? 'style="border-color: rgba(56, 189, 248, 0.35);"' : ''}>
               <div class="eng-card-media">
-                <img src="${window.escapeHtml(p.thumbnail)}" alt="${window.escapeHtml(p.shortTitle)} preview" loading="lazy">
+                <img src="${window.escapeHtml(p.thumbnail)}" alt="${window.escapeHtml(p.shortTitle)} preview" loading="eager" decoding="async" ${idx === 0 ? 'fetchpriority="high"' : ''}>
                 <div class="eng-card-badges-top">
                   <span class="status-pill ${isCyber ? 'status-learning' : 'status-featured'}">${isCyber ? 'Featured Cybersecurity Lab' : idx === 0 ? 'Flagship Priority' : 'Featured'}</span>
                   <span class="status-pill ${statusClass}">${window.escapeHtml(p.statusLabel || p.status)}</span>
@@ -818,6 +825,9 @@
             </article>
           `;
         }).join('');
+        if (typeof window.promotePortfolioImages === 'function') {
+          window.promotePortfolioImages(mount);
+        }
       }
     });
   </script>
