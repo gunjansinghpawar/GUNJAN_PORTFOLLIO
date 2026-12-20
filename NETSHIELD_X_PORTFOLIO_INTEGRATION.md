@@ -23,7 +23,7 @@ Project Case Study Route: `project-detail.html?id=netshield-x`
 - `data/security-projects.js` — Added `netshield-x-network-lab` under `SECURITY_PROJECTS` so `security-projects.html` also showcases NETSHIELD X alongside AppSec audits and planned labs.
 - `data/skills.js` — Connected NETSHIELD X (`project-detail.html?id=netshield-x`) to Python Development & PySide6 Desktop Engineering, Network Security & Cryptography Fundamentals, VPN Protocols (`WireGuard` / `OpenVPN`), Proxy Routing & Network Monitoring, Security Diagnostics, and Python Pytest Security Automation.
 - `js/command-palette.js` — Added `NETSHIELD X — Network Privacy & VPN Security Lab` to the `Ctrl + K` global search index.
-- `sitemap.xml` — Added `https://gunjansinghpawar.vercel.com/project-detail.html?id=netshield-x`.
+- `sitemap.xml` — Added `https://gunjansinghpawar.website/project-detail.html?id=netshield-x`.
 
 ---
 

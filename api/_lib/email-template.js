@@ -2,7 +2,7 @@
 
 const { escapeHtml, stripCrLf, isValidEmail } = require('./security');
 
-const DEFAULT_PORTFOLIO_URL = 'https://gunjansinghpawar.vercel.com/';
+const DEFAULT_PORTFOLIO_URL = 'https://gunjansinghpawar.website/';
 const DEFAULT_GITHUB_URL = 'https://github.com/gunjansinghpawar';
 const DEFAULT_LINKEDIN_URL = 'https://www.linkedin.com/in/gunjansinghpawar/';
 const DEFAULT_REPLY_TO = process.env.CONTACT_TO_EMAIL || 'pawargunjan36@gmail.com';
@@ -93,14 +93,14 @@ function renderPortfolioEmail({
         <tr>
           <td style="padding:14px 18px;">
             ${metaRows
-              .map((row) => {
-                const k = escapeHtml(row.label || '');
-                const v = row.href
-                  ? `<a href="${escapeHtml(row.href)}" style="color:#0369a1;text-decoration:none;font-weight:600;">${escapeHtml(row.value || '')}</a>`
-                  : `<span style="color:#0f172a;font-weight:500;">${escapeHtml(row.value || '')}</span>`;
-                return `<p style="margin:0 0 6px 0;font-size:13.5px;line-height:1.5;color:#475569;"><strong style="color:#0f172a;">${k}:</strong> ${v}</p>`;
-              })
-              .join('')}
+      .map((row) => {
+        const k = escapeHtml(row.label || '');
+        const v = row.href
+          ? `<a href="${escapeHtml(row.href)}" style="color:#0369a1;text-decoration:none;font-weight:600;">${escapeHtml(row.value || '')}</a>`
+          : `<span style="color:#0f172a;font-weight:500;">${escapeHtml(row.value || '')}</span>`;
+        return `<p style="margin:0 0 6px 0;font-size:13.5px;line-height:1.5;color:#475569;"><strong style="color:#0f172a;">${k}:</strong> ${v}</p>`;
+      })
+      .join('')}
           </td>
         </tr>
       </table>`
@@ -141,12 +141,21 @@ function renderPortfolioEmail({
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td align="left" style="vertical-align:middle;">
-                    <div style="font-size:16px;font-weight:800;letter-spacing:1.2px;color:#ffffff;text-transform:uppercase;">
-                      GUNJAN SINGH PAWAR
-                    </div>
-                    <div style="font-size:12px;color:#94a3b8;margin-top:4px;">
-                      Full-Stack Developer &bull; Cybersecurity &amp; SOC Analyst Track
-                    </div>
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="vertical-align:middle;padding-right:12px;">
+                          <img src="${DEFAULT_PORTFOLIO_URL}apple-touch-icon.png" width="36" height="36" alt="GSP" style="display:block;border-radius:8px;background-color:#ffffff;padding:2px;border:1px solid #38bdf8;">
+                        </td>
+                        <td style="vertical-align:middle;">
+                          <div style="font-size:16px;font-weight:800;letter-spacing:1.2px;color:#ffffff;text-transform:uppercase;">
+                            GUNJAN SINGH PAWAR
+                          </div>
+                          <div style="font-size:12px;color:#94a3b8;margin-top:3px;">
+                            Full-Stack Developer &bull; Cybersecurity &amp; SOC Analyst Track
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                   <td align="right" style="vertical-align:middle;">
                     <span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:#0f293a;border:1px solid #38bdf8;color:#7dd3fc;font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;">

@@ -2,7 +2,7 @@
 
 Static HTML5, CSS3, and modular vanilla JavaScript portfolio showcasing Full-Stack Software Engineering, Backend & Multi-Tenant SaaS Architecture, Application Security, and Cybersecurity / SOC Analyst Track work.
 
-Live URL: https://gunjansinghpawar.vercel.com/  
+Live URL: https://gunjansinghpawar.website/  
 GitHub: https://github.com/gunjansinghpawar
 
 ## Architecture

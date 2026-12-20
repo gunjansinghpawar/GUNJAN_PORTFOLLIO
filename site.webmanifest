@@ -1,0 +1,24 @@
+{
+  "name": "Gunjan Singh Pawar | Full-Stack & Cybersecurity Portfolio",
+  "short_name": "Gunjan Pawar",
+  "description": "Full-Stack Software Developer, Backend Architect, and Cybersecurity & SOC Analyst Track portfolio.",
+  "start_url": "/",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#050505",
+  "background_color": "#050505",
+  "display": "standalone"
+}

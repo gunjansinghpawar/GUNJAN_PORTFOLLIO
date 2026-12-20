@@ -27,7 +27,7 @@ function buildOwnerEmailHtml({ name, email, message, submittedAt }) {
     ctaLabel: 'Reply to Visitor',
     ctaUrl: `mailto:${email}`,
     replyToEmail: email,
-    footerNote: 'Portfolio Contact Notification • gunjansinghpawar.vercel.com'
+    footerNote: 'Portfolio Contact Notification • gunjansinghpawar.website'
   });
 }
 
@@ -35,10 +35,10 @@ function buildVisitorReceiptHtml({ name, message }) {
   return renderPortfolioEmail({
     badge: 'Message Confirmation',
     heading: `Thank you for reaching out, ${name}.`,
-    preheader: 'We received your message via gunjansinghpawar.vercel.com and will reply shortly.',
-    messageText: `Hi ${name},\n\nThank you for connecting through gunjansinghpawar.vercel.com. I have received your message and will respond shortly.\n\nYour message copy:\n${message}`,
+    preheader: 'We received your message via gunjansinghpawar.website and will reply shortly.',
+    messageText: `Hi ${name},\n\nThank you for connecting through gunjansinghpawar.website. I have received your message and will respond shortly.\n\nYour message copy:\n${message}`,
     ctaLabel: 'Explore Engineering & Security Projects',
-    ctaUrl: 'https://gunjansinghpawar.vercel.com/projects.html',
+    ctaUrl: 'https://gunjansinghpawar.website/projects.html',
     replyToEmail: OWNER_EMAIL,
     footerNote: `Automated confirmation from Gunjan Singh Pawar (${OWNER_EMAIL}).`
   });
@@ -108,7 +108,7 @@ module.exports = async function handler(req, res) {
         replyTo: OWNER_EMAIL,
         subject: 'Thank you for contacting Gunjan Singh Pawar',
         html: buildVisitorReceiptHtml({ name, message }),
-        text: `Hi ${name},\n\nThank you for contacting Gunjan Singh Pawar via gunjansinghpawar.vercel.com. I have received your message and will reply shortly.\n\nYour message:\n${message}\n\nBest regards,\nGunjan Singh Pawar\n${OWNER_EMAIL}`
+        text: `Hi ${name},\n\nThank you for contacting Gunjan Singh Pawar via gunjansinghpawar.website. I have received your message and will reply shortly.\n\nYour message:\n${message}\n\nBest regards,\nGunjan Singh Pawar\n${OWNER_EMAIL}`
       });
       visitorDelivered = true;
     } catch (visitorErr) {

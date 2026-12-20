@@ -36,7 +36,7 @@ function wrapPortfolioEmailTemplate({ subject, messageText, replyTo, badge, ctaL
     preheader: messageText,
     messageText,
     ctaLabel: ctaLabel === '' ? '' : (ctaLabel || 'View Portfolio & Case Studies'),
-    ctaUrl: ctaUrl || 'https://gunjansinghpawar.vercel.com/projects.html',
+    ctaUrl: ctaUrl || 'https://gunjansinghpawar.website/projects.html',
     replyToEmail: replyTo || DEFAULT_REPLY_TO,
     footerNote: `Direct message from Gunjan Singh Pawar • Reply to ${replyTo || DEFAULT_REPLY_TO}`
   });
@@ -92,7 +92,7 @@ module.exports = async function handler(req, res) {
   const format = String(body.format || 'styled'); // 'styled' | 'text' | 'html'
   const badge = stripCrLf(body.badge || 'Direct Dispatch').slice(0, 40);
   const ctaLabel = body.ctaLabel === '' ? '' : stripCrLf(body.ctaLabel || 'View Portfolio & Case Studies').slice(0, 50);
-  const ctaUrl = stripCrLf(body.ctaUrl || 'https://gunjansinghpawar.vercel.com/projects.html');
+  const ctaUrl = stripCrLf(body.ctaUrl || 'https://gunjansinghpawar.website/projects.html');
 
   if (!subject || subject.length > 200) {
     return sendJson(res, 400, { ok: false, error: 'Subject is required (max 200 chars).' });

@@ -7,4 +7,4 @@ Disallow: /mail-console.html
 Disallow: /api/
 Disallow: /dev-server.js
 
-Sitemap: https://gunjansinghpawar.vercel.com/sitemap.xml
+Sitemap: https://gunjansinghpawar.website/sitemap.xml
